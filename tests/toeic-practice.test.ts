@@ -36,7 +36,7 @@ describe('practice page recovery', () => {
     page = new PracticePage(root,data,store,new URL('/toeic/',location.href),new URLSearchParams('form=prac01'));
     await page.start(); fail=true;
     (root.querySelector('#answer-101-B') as HTMLInputElement).click();
-    await vi.waitFor(() => expect(root.querySelector('[role=alert]')?.textContent).toContain('空間不足'));
+    await vi.waitFor(() => expect(root.querySelector('[role=alert]')?.textContent).toContain('暫時無法完成操作'));
     expect((root.querySelector('#answer-101-B') as HTMLInputElement).checked).toBe(true);
     expect(root.textContent).toContain('尚未保存');
     expect((await store.list())[0]?.answers).toEqual({});

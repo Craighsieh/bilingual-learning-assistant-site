@@ -3,108 +3,68 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="DualCue 一鍵翻譯英文網頁與影片字幕，建立雙語對照與學習講義，適合 TOEFL、IELTS、TOEIC 閱讀、聽力與單字練習。">
-    <title>DualCue｜AI 雙語字幕、網頁翻譯與英語考試學習</title>
+    <title data-copy="home.metaTitle">CraigTEC Studio｜學習與研究工具</title>
+    <meta name="description" content="CraigTEC Studio 是專注於雙語閱讀、考前練習與研究工具的工作室。認識 DualCue、Toeic 多益考前站與開發中的 CraigQuant，直接使用雙語閱讀器與三套免費 TOEIC 練習。" data-copy-content="home.metaDescription">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CraigTEC Studio｜學習與研究工具" data-copy-content="home.metaTitle">
+    <meta property="og:description" content="CraigTEC Studio 是專注於雙語閱讀、考前練習與研究工具的工作室。認識 DualCue、Toeic 多益考前站與開發中的 CraigQuant，直接使用雙語閱讀器與三套免費 TOEIC 練習。" data-copy-content="home.metaDescription">
     <link rel="canonical" href="https://craighsieh.github.io/bilingual-learning-assistant-site/">
-    <link rel="icon" href="assets/icon.svg">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="toeic.css">
+    <link rel="icon" href="assets/studio/craigtec-studio-icon-v2.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="studio-theme.css">
+    <link rel="stylesheet" href="portfolio.css">
   </head>
-  <body>
-    <header>
-      <nav class="shell" aria-label="Primary">
-        <a class="brand" href="index.html"><img src="assets/icon.svg" alt=""><span>DualCue - AI 雙語字幕與學習講義下載</span></a>
-        <a href="#reader" data-i18n="nav.reader">雙語閱讀器</a>
-        <a href="#features" data-i18n="nav.features">功能</a>
-        <a href="#exams" data-i18n="nav.exams">考試學習</a>
-        <a class="exam-nav" href="toeic/">免費 TOEIC 練習</a>
-        <a href="faq.html" data-i18n="nav.faq">常見問題</a>
-        <a href="privacy.html" data-i18n="nav.privacy">隱私政策</a>
-        <label class="locale-picker"><span class="sr-only">Language</span><select id="ui-locale" aria-label="Interface language"><option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label>
-      </nav>
-    </header>
-    <main>
-      <section class="hero">
-        <div class="shell">
-          <p class="eyebrow">LOCAL-FIRST BILINGUAL LEARNING</p>
-          <h1 data-i18n="hero.title">把英文影片與文章變成雙語考試學習材料</h1>
-          <p class="hero-copy" data-i18n="hero.body">一鍵翻譯英文網頁、YouTube 與 Bilibili 字幕，輔助 TOEFL、IELTS、TOEIC 閱讀、聽力與單字練習；內容不經過 DualCue 伺服器，也不建立閱讀歷史。</p>
-          <div class="trust"><span data-i18n="trust.local">預設本機翻譯</span><span data-i18n="trust.noAccount">無帳號</span><span data-i18n="trust.noHistory">重新整理即清除</span><span data-i18n="trust.noKey">官網看不到 API Key</span></div>
-        </div>
-      </section>
+  <body data-portfolio-page="home">
+    <a class="portfolio-skip" href="#main" data-copy="nav.skip">跳到主要內容</a>
+    <header class="portfolio-header"><nav class="portfolio-nav portfolio-shell " aria-label="主要導覽" data-copy-aria-label="nav.aria">
+      <div class="portfolio-nav-links"><a class="portfolio-text-link" href="#projects" ><span data-copy="nav.projects">作品</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-text-link" href="#about" ><span data-copy="nav.about">關於</span><span class="ui-arrow" aria-hidden="true"></span></a></div><a class="portfolio-brand" href="index.html" aria-label="CraigTEC Studio"><img src="assets/studio/craigtec-studio-icon-v2.svg" width="40" height="40" alt=""><strong>CraigTEC <span>Studio</span></strong></a>
+      <label class="portfolio-locale"><span class="ui-globe" aria-hidden="true"></span><span class="portfolio-sr-only" data-copy="locale.label">網站語言</span><select data-site-locale aria-label="網站語言" data-copy-aria-label="locale.label"><option value="auto" data-copy="locale.auto">跟隨瀏覽器</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label>
+    </nav></header>
+    <main id="main"><section class="studio-hero"><div class="portfolio-shell"><div class="studio-hero-copy"><h1><span data-copy="home.titleLead">把好奇心，</span><span data-copy="home.titleEnd">做成好用的工具。</span></h1><p data-copy="home.intro" class="portfolio-intro">從雙語閱讀、考前練習到市場研究。</p><div class="portfolio-actions"><a class="portfolio-button portfolio-button-primary" href="#projects" ><span data-copy="home.viewProjects">探索作品</span><span class="ui-arrow" aria-hidden="true"></span></a></div></div></div><img class="studio-family" src="assets/studio/hero-family.png" width="2172" height="724" alt="" fetchpriority="high"></section>
+    <section class="portfolio-work portfolio-shell" id="projects"><h2 class="portfolio-sr-only" data-copy="home.projectsTitle">從學習到研究，讓想法成為工具。</h2><div data-showcase>
+    <div class="showcase-tabs" data-product-tabs aria-label="選擇作品" data-copy-aria-label="showcase.label">
+      <button id="tab-dualcue" type="button" data-product-tab="dualcue" aria-controls="panel-dualcue"><img class="" src="assets/studio/dualcue-character.png" width="96" height="96" alt="" decoding="async"><span><strong data-copy="product.dualcue.name">DualCue</strong><small data-copy="product.dualcue.status">擴充功能已上線</small></span></button><button id="tab-toeic" type="button" data-product-tab="toeic" aria-controls="panel-toeic"><img class="" src="assets/studio/toeic-character.png" width="96" height="96" alt="" decoding="async"><span><strong data-copy="product.toeic.name">Toeic 多益考前站</strong><small data-copy="product.toeic.status">App 準備上架</small></span></button><button id="tab-craigquant" type="button" data-product-tab="craigquant" aria-controls="panel-craigquant"><img class="" src="assets/studio/craigquant-character.png" width="96" height="96" alt="" decoding="async"><span><strong data-copy="product.craigquant.name">CraigQuant</strong><small data-copy="product.craigquant.status">開發中</small></span></button>
+    </div>
+    <div class="showcase-stage"><canvas data-stage-canvas aria-hidden="true" hidden></canvas>
+    <article id="panel-dualcue" class="showcase-panel portfolio-product-dualcue" data-product-panel="dualcue" aria-labelledby="tab-dualcue">
+      <div class="showcase-top"><div class="showcase-copy"><div class="showcase-identity"><img src="assets/studio/dualcue-character.png" width="64" height="64" alt="DualCue 圖示" data-copy-alt="product.dualcue.iconAlt"><h2 data-copy="product.dualcue.name">DualCue</h2></div>
+        <p data-copy="product.dualcue.status" class="portfolio-status">擴充功能已上線</p>
+        <h3 data-copy="product.dualcue.tagline" class="showcase-title">讓原文與理解，同時在眼前。</h3>
+        <p data-copy="product.dualcue.description" class="showcase-description">翻譯英文網頁與影片字幕，把當下正在看的內容整理成雙語對照。搭配乾淨的閱讀器，專心讀，也方便複製、匯出與列印。</p>
+        <div class="portfolio-actions"><a class="portfolio-button portfolio-button-mint" href="dualcue/" ><span data-copy="product.dualcue.details">認識 DualCue</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-button portfolio-button-outline" href="reader.html#reader" ><span data-copy="tools.readerAction">開啟雙語閱讀器</span><span class="ui-arrow" aria-hidden="true"></span></a></div>
+      </div>
+      <img class="showcase-art" src="assets/studio/dualcue-stage.png" width="540" height="540" alt="" decoding="async"></div>
+      <div class="showcase-flow"><div class="showcase-flow-heading"><span data-copy="showcase.input">從這裡開始</span><span data-copy="showcase.output">讓想法往前一步</span></div>
+      <div class="showcase-flow-row"><p lang="en"><span data-copy="showcase.dualcue.input1">A little learning, every day.</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.dualcue.output1">每天，留一點時間給學習。</span></p></div><div class="showcase-flow-row"><p lang="en"><span data-copy="showcase.dualcue.input2">Read with curiosity.</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.dualcue.output2">帶著好奇心，讀懂原文。</span></p></div><div class="showcase-flow-row"><p lang="en"><span data-copy="showcase.dualcue.input3">Keep what inspires you.</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.dualcue.output3">把喜歡的內容，好好留下。</span></p></div>
+      <p data-copy="showcase.demo" class="showcase-demo-label">流程示意</p></div>
+    </article><article id="panel-toeic" class="showcase-panel portfolio-product-toeic" data-product-panel="toeic" aria-labelledby="tab-toeic">
+      <div class="showcase-top"><div class="showcase-copy"><div class="showcase-identity"><img src="assets/toeic-prepstation-icon.png?v=a690cb64" width="64" height="64" alt="Toeic 多益考前站 App 圖示" data-copy-alt="product.toeic.iconAlt"><h2 data-copy="product.toeic.name">Toeic 多益考前站</h2></div>
+        <p data-copy="product.toeic.status" class="portfolio-status">App 準備上架</p>
+        <h3 data-copy="product.toeic.tagline" class="showcase-title">每一次練習，都讀懂為什麼。</h3>
+        <p data-copy="product.toeic.description" class="showcase-description">完整七個 Part 的聽力與閱讀練習，每題附繁中解題說明。App 準備上架，預計提供兩套練習與 15 套模考；網站可先免費體驗三套、共 600 題。</p>
+        <div class="portfolio-actions"><a class="portfolio-button portfolio-button-mint" href="toeic/app/" ><span data-copy="product.toeic.details">認識 Toeic 多益考前站</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-button portfolio-button-outline" href="toeic/" ><span data-copy="home.startPractice">開始免費練習</span><span class="ui-arrow" aria-hidden="true"></span></a></div>
+      </div>
+      <img class="showcase-art" src="assets/studio/toeic-character.png" width="540" height="540" alt="" decoding="async"></div>
+      <div class="showcase-flow"><div class="showcase-flow-heading"><span data-copy="showcase.input">從這裡開始</span><span data-copy="showcase.output">讓想法往前一步</span></div>
+      <div class="showcase-flow-row"><p ><span data-copy="showcase.toeic.input1">聽力 · 閱讀</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.toeic.output1">依照自己的步調練習</span></p></div><div class="showcase-flow-row"><p ><span data-copy="showcase.toeic.input2">七個 Part · 600 題</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.toeic.output2">英文逐字稿 · 繁中解析</span></p></div><div class="showcase-flow-row"><p ><span data-copy="showcase.toeic.input3">從每一題開始</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.toeic.output3">儲存進度，隨時續答</span></p></div>
+      <p data-copy="showcase.demo" class="showcase-demo-label">流程示意</p></div>
+    </article><article id="panel-craigquant" class="showcase-panel portfolio-product-craigquant" data-product-panel="craigquant" aria-labelledby="tab-craigquant">
+      <div class="showcase-top"><div class="showcase-copy"><div class="showcase-identity"><img src="assets/studio/craigquant-character.png" width="64" height="64" alt="CraigQuant 圖示" data-copy-alt="product.craigquant.iconAlt"><h2 data-copy="product.craigquant.name">CraigQuant</h2></div>
+        <p data-copy="product.craigquant.status" class="portfolio-status">開發中</p>
+        <h3 data-copy="product.craigquant.tagline" class="showcase-title">跨市場觀察與策略研究工作台。</h3>
+        <p data-copy="product.craigquant.description" class="showcase-description">規劃整合 Freeman 與開源 QuantDinger，串起美股、台股與台指期的市場觀察、技術分析及策略回測。目前開發中。</p>
+        <div class="portfolio-actions"><a class="portfolio-button portfolio-button-mint" href="craigquant/" ><span data-copy="product.craigquant.details">認識 CraigQuant</span><span class="ui-arrow" aria-hidden="true"></span></a></div>
+      </div>
+      <img class="showcase-art" src="assets/studio/craigquant-character.png" width="540" height="540" alt="" decoding="async"></div>
+      <div class="showcase-flow"><div class="showcase-flow-heading"><span data-copy="showcase.input">從這裡開始</span><span data-copy="showcase.output">讓想法往前一步</span></div>
+      <div class="showcase-flow-row"><p ><span data-copy="showcase.craigquant.input1">市場觀察</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.craigquant.output1">規劃整合跨市場資料</span></p></div><div class="showcase-flow-row"><p ><span data-copy="showcase.craigquant.input2">策略假設</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.craigquant.output2">規劃連接分析與回測</span></p></div><div class="showcase-flow-row"><p ><span data-copy="showcase.craigquant.input3">研究紀錄</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.craigquant.output3">開發中</span></p></div>
+      <p data-copy="showcase.demo" class="showcase-demo-label">流程示意</p></div>
+    </article>
 
-      <section class="toeic-home-teaser" aria-labelledby="free-toeic-title"><div class="shell"><img class="teaser-app-icon" src="assets/toeic-prepstation-icon.png" width="72" height="72" alt="Toeic 多益考前站 App 圖示"><p class="eyebrow">FREE TOEIC PRACTICE</p><h2 id="free-toeic-title">一套完整練習＋兩套模考，免費 600 題。</h2><p>免註冊、不需安裝擴充功能。直接練聽力與閱讀，每題附繁中解題說明，聽力含逐字稿，並支援本機續答。</p><a class="study-button primary" href="toeic/">開始免費 TOEIC 練習</a><a class="study-button" href="toeic/app/">認識 Toeic 多益考前站</a></div></section>
-
-      <section class="reader-section" id="reader" aria-labelledby="reader-heading">
-        <div class="shell reader-shell">
-          <div class="reader-intro">
-            <p class="eyebrow">DUALCUE READER</p>
-            <h2 id="reader-heading" data-i18n="reader.title">公開雙語閱讀器</h2>
-            <p data-i18n="reader.body">輸入公開 HTTPS 網址。來源頁開啟後請點一次 DualCue；文章會擷取可讀正文，YouTube／Bilibili 會重用頁面已提供的英文字幕。</p>
-          </div>
-          <form id="reader-form" class="reader-form" novalidate>
-            <label for="source-url" data-i18n="reader.urlLabel">影片或文章網址</label>
-            <div class="url-row">
-              <input id="source-url" name="url" type="url" inputmode="url" autocomplete="url" maxlength="2048" required placeholder="https://example.com/article">
-              <select id="target-language" aria-label="Translation target"><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
-              <button class="button primary" type="submit" data-i18n="reader.import">匯入內容</button>
-            </div>
-            <p class="form-note" data-i18n="reader.supported">支援一般 HTTPS 文章、YouTube、Bilibili。Netflix、Disney+ 與其他影音平台請在原頁使用 DualCue。</p>
-          </form>
-
-          <section id="extension-card" class="extension-card" hidden>
-            <div><strong data-i18n="extension.missingTitle">需要相容的 DualCue Chrome 擴充功能</strong><p data-i18n="extension.missingBody">官網本身不能跨網站讀取正文。安裝擴充功能後，內容擷取與翻譯才會在你的瀏覽器中完成。</p></div>
-            <a id="install-extension" class="button secondary" href="https://chromewebstore.google.com/detail/fknpamogppkmlmjpmaomoalbpekjpboc" target="_blank" rel="noreferrer" data-i18n="extension.install">前往 Chrome Web Store</a>
-          </section>
-          <p id="mobile-warning" class="mobile-warning" data-i18n="reader.desktopOnly">第一版閱讀器只支援桌面 Chrome；手機可先開啟原始網址閱讀。</p>
-          <div id="reader-status" class="reader-status" role="status" aria-live="polite" data-i18n="status.connecting">正在連接 DualCue…</div>
-
-          <article id="reader-document" class="reader-document" hidden>
-            <header class="document-header">
-              <div><p id="document-kind" class="context-label"></p><h2 id="document-title"></h2><a id="document-source" target="_blank" rel="noreferrer" data-i18n="reader.source">開啟來源</a></div>
-              <div class="reader-actions">
-                <button id="translate-local" class="button primary" type="button" data-i18n="reader.local">使用 Chrome 本機翻譯</button>
-                <button id="translate-byok" class="button secondary" type="button" data-i18n="reader.byok">使用擴充功能的 BYOK</button>
-                <button id="cancel-job" class="button quiet" type="button" data-i18n="reader.cancel">停止</button>
-              </div>
-            </header>
-            <progress id="reader-progress" max="1" value="0"></progress>
-            <div id="reader-output" class="reader-output" aria-live="polite"></div>
-            <footer class="document-tools">
-              <button id="copy-reader" type="button" data-i18n="reader.copy">複製雙語內容</button>
-              <button id="download-txt" type="button" data-i18n="reader.txt">下載 TXT</button>
-              <button id="download-srt" type="button">SRT</button>
-              <button id="print-reader" type="button" data-i18n="reader.print">列印／PDF</button>
-            </footer>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="features">
-        <div class="shell">
-          <h2 data-i18n="features.title">在原頁翻譯，也能在乾淨閱讀器專心讀</h2>
-          <p class="section-intro" data-i18n="features.body">工具列點一次就把譯文放在原段落下方；公開閱讀器則適合複製、匯出或列印當次內容。</p>
-          <div class="grid">
-            <article class="card"><span class="number">01</span><h3 data-i18n="features.pageTitle">一般網頁一鍵翻譯</h3><p data-i18n="features.pageBody">背景直接鎖定被點擊的分頁與網址，保留停止、完整還原、單句編輯、重譯與列印 PDF。</p></article>
-            <article class="card"><span class="number">02</span><h3 data-i18n="features.videoTitle">YouTube／Bilibili 字幕</h3><p data-i18n="features.videoBody">匯入頁面已提供的英文人工或 AI 字幕；沒有可讀字幕時會說明原因，不繞過登入或付費限制。</p></article>
-            <article class="card"><span class="number">03</span><h3 data-i18n="features.privacyTitle">不保存閱讀歷史</h3><p data-i18n="features.privacyBody">閱讀器內容只在目前分頁記憶體；重新整理或關閉後清除，沒有帳號、分析 SDK 或雲端內容庫。</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section exam-section" id="exams">
-        <div class="shell">
-          <h2 data-i18n="exams.title">把真實英文內容用在考試練習</h2>
-          <p class="section-intro" data-i18n="exams.body">DualCue 不取代官方教材或模擬考；它把你正在閱讀與觀看的英文內容整理成可對照、重播與匯出的補充練習。</p>
-          <div class="grid exam-grid">
-            <article class="card"><span class="number">TOEFL</span><h3 data-i18n="exams.toeflTitle">TOEFL 托福</h3><p data-i18n="exams.toeflBody">用學術文章與有文字字幕的講座素材練習閱讀、聽力、筆記與字彙。</p><a class="exam-link" href="toefl-translation/" data-i18n="exams.toeflLink">查看托福使用方式</a></article>
-            <article class="card"><span class="number">IELTS</span><h3 data-i18n="exams.ieltsTitle">IELTS 雅思</h3><p data-i18n="exams.ieltsBody">用新聞、專題文章與訪談字幕練習資訊定位、同義改寫與主題字彙。</p><a class="exam-link" href="ielts-translation/" data-i18n="exams.ieltsLink">查看雅思使用方式</a></article>
-            <article class="card"><span class="number">TOEIC</span><h3 data-i18n="exams.toeicTitle">TOEIC 多益</h3><p data-i18n="exams.toeicBody">用職場、商業與旅遊情境內容練習快速理解與常見表達。</p><a class="exam-link" href="toeic-translation/" data-i18n="exams.toeicLink">查看多益使用方式</a></article>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer><div class="shell"><span>© 2026 DualCue - AI 雙語字幕與學習講義下載</span><div><a href="privacy.html" data-i18n="nav.privacy">隱私政策</a><a href="faq.html" data-i18n="nav.faq">FAQ／支援</a><a href="https://github.com/Craighsieh">GitHub</a></div></div></footer>
-    <script type="module" src="dist/reader.js"></script>
+    </div></div></section>
+    <section class="portfolio-section portfolio-tools"><div class="portfolio-shell"><div class="portfolio-section-heading"><p data-copy="tools.eyebrow" class="portfolio-eyebrow">OPEN &amp; USE</p><h2 data-copy="tools.title">想試試看，從這裡開始。</h2></div><div class="portfolio-tool-grid"><article class="portfolio-tool"><span class="portfolio-tool-number" aria-hidden="true">01</span><h3 data-copy="tools.readerTitle">雙語閱讀器</h3><p data-copy="tools.readerDescription">在桌面 Chrome 搭配 DualCue 擴充功能，把公開文章與現有英文字幕整理成雙語內容。</p><a class="portfolio-text-link" href="reader.html#reader" ><span data-copy="tools.readerAction">開啟雙語閱讀器</span><span class="ui-arrow" aria-hidden="true"></span></a></article><article class="portfolio-tool"><span class="portfolio-tool-number" aria-hidden="true">02</span><h3 data-copy="tools.practiceTitle">免費 TOEIC 練習</h3><p data-copy="tools.practiceDescription">練習 1、模考 1 與模考 2，共 600 題。免註冊、每題附繁中解題說明，支援聽力重播與本機續答。</p><a class="portfolio-text-link" href="toeic/" ><span data-copy="tools.practiceAction">進入免費題庫</span><span class="ui-arrow" aria-hidden="true"></span></a><div><a class="portfolio-quiet-link" href="toeic/feedback/" ><span data-copy="tools.feedbackAction">TOEIC 題目回饋</span><span class="ui-arrow" aria-hidden="true"></span></a></div></article></div></div></section>
+    <section class="portfolio-guides portfolio-shell" id="exams"><div><h2 data-copy="guides.title">用真實英文，補充考試練習。</h2><p data-copy="guides.intro">把平常閱讀的文章與影片，變成自己的雙語學習材料。</p></div><div class="portfolio-guide-links"><a class="exam-nav" href="toefl-translation/" data-i18n="nav.exams"><span data-copy="guides.toefl">TOEFL 托福學習</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-text-link" href="ielts-translation/" ><span data-copy="guides.ielts">IELTS 雅思學習</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-text-link" href="toeic-translation/" ><span data-copy="guides.toeic">TOEIC 多益學習</span><span class="ui-arrow" aria-hidden="true"></span></a></div></section>
+    <section class="portfolio-section portfolio-about" id="about"><div class="portfolio-shell"><div class="portfolio-about-layout"><div><p data-copy="about.eyebrow" class="portfolio-eyebrow">ABOUT THE STUDIO</p><h2 data-copy="about.title">從實際需求出發，把使用細節做好。</h2></div><div><p data-copy="about.body">CraigTEC Studio 是一支四人的小型產品開發團隊。我們關注學習、工作與生活中的實際需求，把值得解決的小問題，逐步做成實用的 App 與數位工具。</p><p data-copy="about.collaboration">受阿米巴經營啟發，我們依產品需要組成專案小組，結合企劃、內容、設計與技術，從一個想法開始，一起把使用細節做好。</p><a class="portfolio-text-link" href="https://github.com/Craighsieh" target="_blank" rel="noopener noreferrer"><span data-copy="about.github">查看 GitHub</span><span class="ui-arrow" aria-hidden="true"></span></a></div></div><ul class="portfolio-team" aria-label="團隊分工" data-copy-aria-label="about.teamLabel"><li><h3 data-copy="about.team.lead.role">工作室負責人</h3><p data-copy="about.team.lead.body">產品方向、專案統籌與市場合作。</p></li><li><h3 data-copy="about.team.engineer.role">全職軟體工程師</h3><p data-copy="about.team.engineer.body">功能開發、技術整合與維護。</p></li><li><h3 data-copy="about.team.planning.role">全職產品企劃與內容研究</h3><p data-copy="about.team.planning.body">需求整理、功能規劃與各專案的內容研究。</p></li><li><h3 data-copy="about.team.design.role">遠距半職產品設計師</h3><p data-copy="about.team.design.body">介面、操作流程與視覺設計。</p></li></ul></div></section></main>
+    <footer class="portfolio-footer"><div class="portfolio-shell"><div class="portfolio-footer-top"><div><a class="portfolio-brand" href="index.html" aria-label="CraigTEC Studio"><img src="assets/studio/craigtec-studio-icon-v2.svg" width="40" height="40" alt=""><strong>CraigTEC <span>Studio</span></strong></a><p data-copy="footer.description">為學習與研究，打造實用的數位工具。</p></div><div class="portfolio-footer-links"><a class="portfolio-text-link" href="faq.html" ><span data-copy="footer.support">FAQ／支援</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-text-link" href="privacy.html" ><span data-copy="footer.privacy">DualCue 隱私</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-text-link" href="toeic/privacy/" ><span data-copy="footer.toeicPrivacy">TOEIC 隱私</span><span class="ui-arrow" aria-hidden="true"></span></a><a href="https://github.com/Craighsieh" target="_blank" rel="noopener noreferrer">GitHub <span class="ui-arrow" aria-hidden="true"></span></a></div></div><div class="portfolio-footer-bottom"><span>© 2026 CraigTEC</span><span>CRAIGTEC STUDIO</span></div></div></footer>
+    <script type="module" src="dist/portfolio.js"></script>
   </body>
 </html>

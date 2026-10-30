@@ -29,22 +29,23 @@ function renderExamPage(slug) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="${escapeHtml(copy.intro)}">
-    <title>${escapeHtml(copy.title)}｜DualCue</title>
+    <title>${escapeHtml(copy.title)}｜CraigTEC · DualCue</title>
     <link rel="canonical" href="${siteOrigin}/${slug}-translation/">
-    <link rel="icon" href="../assets/icon.svg">
+    <link rel="icon" href="../assets/studio/dualcue-character.png" type="image/png">
     <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../studio-theme.css">
   </head>
   <body data-page="${slug}">
-    <header><nav class="shell"><a class="brand" href="../index.html"><img src="../assets/icon.svg" alt=""><span>DualCue - AI 雙語字幕與學習講義下載</span></a><a href="../index.html#reader" data-i18n="nav.reader">雙語閱讀器</a><a class="exam-nav" href="../index.html#exams" data-i18n="nav.exams">考試學習</a><a href="../faq.html" data-i18n="nav.faq">常見問題</a><label class="locale-picker"><span class="sr-only">Language</span><select id="ui-locale" aria-label="Interface language"><option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label></nav></header>
-    <main class="page"><article id="page-content">
+    <header class="studio-site-header"><nav class="shell studio-nav" aria-label="主要導覽" data-i18n-aria="nav.primary"><a class="brand studio-brand" href="../dualcue/"><img src="../assets/studio/dualcue-character.png" width="38" height="38" alt=""><span>DualCue</span></a><a href="../reader.html#reader" data-i18n="nav.reader">雙語閱讀器</a><a class="exam-nav" href="../dualcue/#guides" data-i18n="nav.exams">考試學習</a><a href="../faq.html" data-i18n="nav.faq">常見問題</a><label class="locale-picker"><span class="sr-only">Language</span><select id="ui-locale" data-site-locale aria-label="介面語言"><option value="auto">自動</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label></nav></header>
+    <main class="page studio-exam-page"><div class="studio-exam-illustration" aria-hidden="true"><img src="../assets/studio/dualcue-character.png" width="640" height="640" alt="" decoding="async"></div><article id="page-content">
       <p class="eyebrow">${examNames[slug]} STUDY WITH DUALCUE</p>
       <h1>${escapeHtml(copy.title)}</h1>
       <p class="exam-intro">${escapeHtml(copy.intro)}</p>
       ${sections}
       <p class="exam-disclaimer">${escapeHtml(copy.disclaimer)}</p>${slug === 'toeic' ? '\n      <p><a class="button primary" href="../toeic/">免費 TOEIC 練習與模考 · 600 題</a></p>' : ''}
-      <a class="button primary exam-cta" href="../index.html#reader">${escapeHtml(copy.cta)}</a>
+      <a class="button primary exam-cta" href="../reader.html#reader">${escapeHtml(copy.cta)}</a>
     </article></main>
-    <footer><div class="shell"><span>© 2026 DualCue</span><div>${relatedLinks}<a href="https://chromewebstore.google.com/detail/fknpamogppkmlmjpmaomoalbpekjpboc">Chrome Web Store</a></div></div></footer>
+    <footer class="studio-site-footer"><div class="shell"><span>© 2026 CraigTEC Studio · DualCue</span><div>${relatedLinks}<a href="https://chromewebstore.google.com/detail/fknpamogppkmlmjpmaomoalbpekjpboc">Chrome Web Store</a><a class="studio-publisher" href="../index.html"><img src="../assets/studio/craigtec-studio-icon-v2.svg" width="28" height="28" alt=""><span>CraigTEC Studio</span></a></div></div></footer>
     <script type="module" src="../dist/pages.js"></script>
   </body>
 </html>

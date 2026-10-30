@@ -1,7 +1,8 @@
+import { StudyError } from './errors.js';
 export function createAttempt(form, part, now = Date.now()) {
     const questions = form.questions.filter((q) => part === null || q.part === part);
     if (questions.length === 0)
-        throw new Error('這個 Part 沒有題目。');
+        throw new StudyError('empty-part');
     return {
         id: crypto.randomUUID(), formId: form.id, contentVersion: form.contentVersion, role: form.role, scopePart: part,
         questionIds: questions.map((q) => q.id), partById: Object.fromEntries(questions.map((q) => [q.id, q.part])),
@@ -11,39 +12,39 @@ export function createAttempt(form, part, now = Date.now()) {
 }
 export function scopeQuestions(attempt, form) {
     if (attempt.formId !== form.id || attempt.contentVersion !== form.contentVersion)
-        throw new Error('內容版本已更新，請開始新版練習。');
+        throw new StudyError('content-version');
     const ids = new Set(attempt.questionIds);
     const questions = form.questions.filter((q) => ids.has(q.id));
     if (questions.length !== ids.size)
-        throw new Error('這份進度與題目不符。');
+        throw new StudyError('question-mismatch');
     return questions;
 }
 function requireDraft(attempt) {
     if (attempt.status !== 'draft')
-        throw new Error('已交卷，請另開一次練習。');
+        throw new StudyError('submitted-draft');
 }
 export function answerQuestion(attempt, form, id, choice) {
     requireDraft(attempt);
     const question = scopeQuestions(attempt, form).find((q) => q.id === id);
     if (!question || !question.choices.some((c) => c.key === choice))
-        throw new Error('選項無效。');
+        throw new StudyError('invalid-choice');
     if (attempt.confirmedGroups.includes(question.groupId))
-        throw new Error('這個題組已確認，原作答已固定。');
+        throw new StudyError('group-confirmed');
     return { ...attempt, answers: { ...attempt.answers, [id]: choice } };
 }
 export function confirmGroup(attempt, form, groupId) {
     requireDraft(attempt);
     if (attempt.role !== 'practice')
-        throw new Error('模考卷交卷後才顯示解析。');
+        throw new StudyError('mock-review');
     const group = scopeQuestions(attempt, form).filter((q) => q.groupId === groupId);
     if (!group.length || group.some((q) => !attempt.answers[q.id]))
-        throw new Error('請先完成這個題組的全部題目。');
+        throw new StudyError('group-incomplete');
     return { ...attempt, confirmedGroups: [...new Set([...attempt.confirmedGroups, groupId])] };
 }
 export function toggleFlag(attempt, id) {
     requireDraft(attempt);
     if (!attempt.questionIds.includes(id))
-        throw new Error('題號無效。');
+        throw new StudyError('invalid-question');
     return { ...attempt, flags: attempt.flags.includes(id) ? attempt.flags.filter((value) => value !== id) : [...attempt.flags, id] };
 }
 export function submitAttempt(attempt, now = Date.now()) {
@@ -56,14 +57,14 @@ export function canReview(attempt, question) {
 }
 export function scoreAttempt(attempt, review) {
     if (attempt.status !== 'submitted')
-        throw new Error('交卷後才計算結果。');
+        throw new StudyError('review-before-submit');
     if (review.formId !== attempt.formId || review.contentVersion !== attempt.contentVersion)
-        throw new Error('解析版本不符。');
+        throw new StudyError('review-version');
     const parts = [...new Set(Object.values(attempt.partById))].sort().map((part) => ({ part, total: 0, correct: 0, unanswered: 0 }));
     for (const id of attempt.questionIds) {
         const key = review.answers[id];
         if (!key)
-            throw new Error('解析不完整，暫時無法計分。');
+            throw new StudyError('score-incomplete');
         const part = parts.find((item) => item.part === attempt.partById[id]);
         part.total += 1;
         if (!attempt.answers[id])

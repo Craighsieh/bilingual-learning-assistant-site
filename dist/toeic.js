@@ -1,7 +1,10 @@
+import { initializeLocaleControls } from './locale.js';
+import { setStudyAttribute, studyText, studyFormTitle, studyErrorText } from './toeic/i18n.js';
 import { StudyData } from './toeic/data.js';
 import { PracticePage } from './toeic/practice.js';
 import { openStudyStore } from './toeic/store.js';
 import { action, element, link } from './toeic/view.js';
+initializeLocaleControls();
 const root = document.getElementById('toeic-root');
 const pageRoot = new URL(document.body.dataset.toeicRoot ?? './', location.href);
 const data = new StudyData(new URL('../assets/toeic/', pageRoot));
@@ -28,7 +31,7 @@ async function catalogPage(target) {
     if (latest) {
         const entry = catalog.forms.find((form) => form.id === latest.formId);
         const card = element('section', 'resume-card');
-        card.append(element('div', '', `繼續上次練習 · ${entry?.title ?? ''}${latest.scopePart ? ` · Part ${latest.scopePart}` : ''} · 已答 ${Object.keys(latest.answers).length} / ${latest.questionIds.length}`), link('繼續作答', attemptLink(latest), 'study-button primary'));
+        card.append(element('div', '', () => studyText('繼續上次練習 · {title}{part} · 已答 {answered} / {total}', { title: studyFormTitle(entry?.id ?? latest.formId), part: latest.scopePart ? ` · Part ${latest.scopePart}` : '', answered: Object.keys(latest.answers).length, total: latest.questionIds.length })), link('繼續作答', attemptLink(latest), 'study-button primary'));
         intro.append(card);
     }
     target.replaceChildren(intro);
@@ -43,17 +46,17 @@ async function catalogPage(target) {
             formAttempts.forEach((a) => Object.keys(a.answers).forEach((id) => { const part = a.partById[id]; if (part)
                 answered.set(id, part); }));
             const card = element('article', 'form-card');
-            card.append(element('p', 'form-type', role === 'practice' ? 'GUIDED PRACTICE' : 'FULL MOCK · FREE PRACTICE'), element('h3', '', form.title), element('p', '', form.description));
+            card.append(element('p', 'form-type', role === 'practice' ? 'GUIDED PRACTICE' : 'FULL MOCK · FREE PRACTICE'), element('h3', '', () => studyFormTitle(form.id)), element('p', '', () => studyText(form.description)));
             card.append(element('p', 'form-count', `200 題 · 聽力 100 ＋ 閱讀 100`), element('p', 'explanation-reminder', '每題附繁中解題說明 · 聽力含逐字稿'));
             const parts = element('div', 'part-progress');
             form.parts.forEach((p) => parts.append(element('span', '', `P${p.part}　${[...answered.values()].filter((part) => part === p.part).length}/${p.total}`)));
             const select = element('select');
             select.id = `scope-${form.id}`;
-            select.setAttribute('aria-label', `${form.title}練習範圍`);
+            setStudyAttribute(select, 'aria-label', () => studyText('{title}練習範圍', { title: studyFormTitle(form.id) }));
             const whole = element('option', '', '完整卷 · 200 題');
             whole.value = '';
             select.append(whole);
-            form.parts.forEach((p) => { const option = element('option', '', `Part ${p.part} · ${p.total} 題`); option.value = String(p.part); select.append(option); });
+            form.parts.forEach((p) => { const option = element('option', '', () => studyText('Part {part} · {total} 題', { part: p.part, total: p.total })); option.value = String(p.part); select.append(option); });
             const start = link('開始新練習', new URL(`practice/?form=${form.id}`, pageRoot).href, 'study-button primary');
             select.addEventListener('change', () => { const url = new URL(`practice/?form=${form.id}`, pageRoot); if (select.value)
                 url.searchParams.set('part', select.value); start.href = url.href; });
@@ -94,7 +97,7 @@ async function boot() {
     }
     catch (error) {
         page?.dispose();
-        const message = element('p', 'study-error', error.message);
+        const message = element('p', 'study-error', () => studyErrorText(error));
         message.setAttribute('role', 'alert');
         root.replaceChildren(element('h2', '', '暫時無法開啟練習'), message, action('重新載入', () => location.reload()), link('回免費題庫', pageRoot.href));
     }

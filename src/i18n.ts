@@ -1,6 +1,20 @@
 export type UiLocale = 'zh-TW' | 'zh-CN' | 'ja' | 'ko';
 
 const zhTW = {
+  "nav.studio": "工作室首頁",
+  "nav.product": "認識 DualCue",
+  "nav.practice": "免費 TOEIC 練習",
+  "reader.metaTitle": "DualCue 雙語閱讀器｜CraigTEC",
+  "reader.metaDescription": "在桌面 Chrome 使用 DualCue 匯入英文文章與影片文字字幕，進行雙語閱讀、翻譯與匯出。",
+  "reader.target": "翻譯目標語言",
+  "reader.progress": "翻譯進度",
+  "reader.output": "雙語內容",
+  "reader.srt": "下載 SRT",
+  "reader.kind.article": "文章",
+  "reader.kind.video": "影片字幕",
+  "reader.skip": "跳至閱讀器",
+  "nav.primary": "主要導覽",
+
   'nav.reader': '雙語閱讀器', 'nav.features': '功能', 'nav.exams': '考試學習', 'nav.faq': '常見問題', 'nav.privacy': '隱私政策',
   'hero.title': '把英文影片與文章變成雙語考試學習材料',
   'hero.body': '一鍵翻譯英文網頁、YouTube 與 Bilibili 字幕，輔助 TOEFL、IELTS、TOEIC 閱讀、聽力與單字練習；內容不經過 DualCue 伺服器，也不建立閱讀歷史。',
@@ -38,6 +52,20 @@ type CopyKey = keyof typeof zhTW;
 type Dictionary = Record<CopyKey, string>;
 
 const zhCN: Dictionary = {
+  "nav.studio": "工作室首页",
+  "nav.product": "认识 DualCue",
+  "nav.practice": "免费 TOEIC 练习",
+  "reader.metaTitle": "DualCue 双语阅读器｜CraigTEC",
+  "reader.metaDescription": "在桌面 Chrome 使用 DualCue 导入英文文章与视频文字字幕，进行双语阅读、翻译与导出。",
+  "reader.target": "翻译目标语言",
+  "reader.progress": "翻译进度",
+  "reader.output": "双语内容",
+  "reader.srt": "下载 SRT",
+  "reader.kind.article": "文章",
+  "reader.kind.video": "视频字幕",
+  "reader.skip": "跳至阅读器",
+  "nav.primary": "主要导航",
+
   'nav.reader': '双语阅读器', 'nav.features': '功能', 'nav.exams': '考试学习', 'nav.faq': '常见问题', 'nav.privacy': '隐私政策',
   'hero.title': '把英文视频和文章变成双语考试学习材料', 'hero.body': '一键翻译英文网页、YouTube 与哔哩哔哩字幕，辅助 TOEFL、IELTS、TOEIC 阅读、听力和词汇练习；内容不经过 DualCue 服务器，也不建立阅读历史。',
   'trust.local': '默认本机翻译', 'trust.noAccount': '无需账号', 'trust.noHistory': '刷新即清除', 'trust.noKey': '官网看不到 API Key',
@@ -64,6 +92,20 @@ const zhCN: Dictionary = {
 };
 
 const ja: Dictionary = {
+  "nav.studio": "スタジオのホーム",
+  "nav.product": "DualCue について",
+  "nav.practice": "無料 TOEIC 練習",
+  "reader.metaTitle": "DualCue バイリンガルリーダー｜CraigTEC",
+  "reader.metaDescription": "デスクトップ Chrome の DualCue で英語の記事や動画のテキスト字幕を読み込み、対訳、翻訳、書き出しを利用できます。",
+  "reader.target": "翻訳先の言語",
+  "reader.progress": "翻訳の進捗",
+  "reader.output": "対訳コンテンツ",
+  "reader.srt": "SRT を保存",
+  "reader.kind.article": "記事",
+  "reader.kind.video": "動画字幕",
+  "reader.skip": "リーダーへ移動",
+  "nav.primary": "メインナビゲーション",
+
   'nav.reader': 'バイリンガルリーダー', 'nav.features': '機能', 'nav.exams': '試験学習', 'nav.faq': 'よくある質問', 'nav.privacy': 'プライバシー',
   'hero.title': '英語の動画や記事を試験向け対訳教材に', 'hero.body': '英語ウェブページ、YouTube、Bilibili 字幕をワンクリック翻訳し、TOEFL・IELTS・TOEIC の読解、聴解、語彙学習を補助します。内容は DualCue サーバーを経由せず、閲覧履歴も作りません。',
   'trust.local': '既定はローカル翻訳', 'trust.noAccount': 'アカウント不要', 'trust.noHistory': '再読み込みで消去', 'trust.noKey': 'サイトは API Key を取得しません',
@@ -90,6 +132,20 @@ const ja: Dictionary = {
 };
 
 const ko: Dictionary = {
+  "nav.studio": "스튜디오 홈",
+  "nav.product": "DualCue 소개",
+  "nav.practice": "무료 TOEIC 연습",
+  "reader.metaTitle": "DualCue 이중 언어 리더｜CraigTEC",
+  "reader.metaDescription": "데스크톱 Chrome의 DualCue로 영어 기사와 동영상 텍스트 자막을 불러와 이중 언어 읽기, 번역, 내보내기를 이용하세요.",
+  "reader.target": "번역 대상 언어",
+  "reader.progress": "번역 진행률",
+  "reader.output": "이중 언어 콘텐츠",
+  "reader.srt": "SRT 다운로드",
+  "reader.kind.article": "기사",
+  "reader.kind.video": "동영상 자막",
+  "reader.skip": "리더로 이동",
+  "nav.primary": "주요 탐색",
+
   'nav.reader': '이중 언어 리더', 'nav.features': '기능', 'nav.exams': '시험 학습', 'nav.faq': '자주 묻는 질문', 'nav.privacy': '개인정보',
   'hero.title': '영어 동영상과 기사를 시험용 이중 언어 자료로', 'hero.body': '영어 웹페이지, YouTube, Bilibili 자막을 원클릭 번역해 TOEFL·IELTS·TOEIC 읽기, 듣기, 어휘 학습을 보조합니다. 콘텐츠는 DualCue 서버를 거치지 않으며 읽기 기록도 만들지 않습니다.',
   'trust.local': '기본 로컬 번역', 'trust.noAccount': '계정 없음', 'trust.noHistory': '새로고침 시 삭제', 'trust.noKey': '사이트는 API Key를 볼 수 없음',
@@ -126,5 +182,11 @@ export function applyLocale(locale: UiLocale): void {
   for (const element of document.querySelectorAll<HTMLElement>('[data-i18n]')) {
     const key = element.dataset.i18n as CopyKey | undefined;
     if (key && key in dictionaries[locale]) element.textContent = dictionaries[locale][key];
+  }
+  for (const [marker, attribute] of [['data-i18n-aria', 'aria-label'], ['data-i18n-placeholder', 'placeholder'], ['data-i18n-alt', 'alt'], ['data-i18n-content', 'content']] as const) {
+    for (const element of document.querySelectorAll<HTMLElement>(`[${marker}]`)) {
+      const key = element.getAttribute(marker) as CopyKey | null;
+      if (key && key in dictionaries[locale]) element.setAttribute(attribute, dictionaries[locale][key]);
+    }
   }
 }

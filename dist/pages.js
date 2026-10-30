@@ -1,4 +1,5 @@
 import { applyLocale } from './i18n.js';
+import { getSiteLocale, initializeLocaleControls, onSiteLocaleChange } from './locale.js';
 import { examCopy, isExamSlug } from './exam-copy.js';
 const faq = {
     'zh-TW': {
@@ -60,7 +61,7 @@ const faq = {
 };
 const privacy = {
     'zh-TW': {
-        title: '隱私政策', intro: '更新日期：2026-08-28。DualCue 採本機優先、資料最小化與使用者主動操作；不建立帳號、廣告或分析追蹤。',
+        title: '隱私政策', intro: '更新日期：2026-10-18。DualCue 採本機優先、資料最小化與使用者主動操作；不建立帳號、廣告或分析追蹤。',
         sections: [
             ['官網閱讀器', '官網透過版本化長連線向已安裝的 Chrome 擴充功能提出要求。擴充功能只傳送來源網址、標題、純文字英文段落或字幕時間碼；不傳原始 HTML、Cookie、帳號資訊或 API Key。'],
             ['當次記憶體', '官網閱讀器的網址、正文、字幕與譯文只存在目前分頁記憶體，重新整理或關閉即清除。不寫入 localStorage、IndexedDB、雲端歷史或分析 SDK。'],
@@ -74,7 +75,7 @@ const privacy = {
         ],
     },
     'zh-CN': {
-        title: '隐私政策', intro: '更新日期：2026-08-28。DualCue 采用本机优先、数据最小化和用户主动操作；不建立账号、广告或分析追踪。',
+        title: '隐私政策', intro: '更新日期：2026-10-18。DualCue 采用本机优先、数据最小化和用户主动操作；不建立账号、广告或分析追踪。',
         sections: [
             ['官网阅读器', '官网通过版本化长连接向已安装的 Chrome 扩展提出请求。扩展只发送来源网址、标题、纯文本英文段落或字幕时间码；不发送原始 HTML、Cookie、账号信息或 API Key。'],
             ['当次内存', '官网阅读器的网址、正文、字幕和译文只存在当前标签页内存，刷新或关闭即清除。不写入 localStorage、IndexedDB、云端历史或分析 SDK。'],
@@ -88,7 +89,7 @@ const privacy = {
         ],
     },
     ja: {
-        title: 'プライバシーポリシー', intro: '更新日：2026-08-28。DualCue はローカル優先、データ最小化、明示的なユーザー操作を原則とし、アカウント、広告、分析追跡を持ちません。',
+        title: 'プライバシーポリシー', intro: '更新日：2026-10-18。DualCue はローカル優先、データ最小化、明示的なユーザー操作を原則とし、アカウント、広告、分析追跡を持ちません。',
         sections: [
             ['公式リーダー', '公式サイトはバージョン付き長期接続でインストール済み Chrome 拡張機能へ依頼します。送るのは元 URL、タイトル、プレーンテキストの英語段落または字幕時刻だけで、HTML、Cookie、アカウント情報、API Key は送りません。'],
             ['今回のタブメモリ', 'URL、本文、字幕、訳文は現在タブのメモリだけにあり、再読み込みや終了で消えます。localStorage、IndexedDB、クラウド履歴、分析 SDK へ保存しません。'],
@@ -102,7 +103,7 @@ const privacy = {
         ],
     },
     ko: {
-        title: '개인정보 처리방침', intro: '업데이트: 2026-08-28. DualCue는 로컬 우선, 데이터 최소화, 명시적 사용자 작업을 원칙으로 하며 계정, 광고, 분석 추적이 없습니다.',
+        title: '개인정보 처리방침', intro: '업데이트: 2026-10-18. DualCue는 로컬 우선, 데이터 최소화, 명시적 사용자 작업을 원칙으로 하며 계정, 광고, 분석 추적이 없습니다.',
         sections: [
             ['공식 리더', '공식 사이트는 버전이 있는 장기 연결로 설치된 Chrome 확장 프로그램에 요청합니다. 확장 프로그램은 원본 URL, 제목, 일반 텍스트 영어 단락 또는 자막 시간만 보내며 HTML, Cookie, 계정 정보, API Key는 보내지 않습니다.'],
             ['현재 탭 메모리', 'URL, 본문, 자막, 번역은 현재 탭 메모리에만 있고 새로고침하거나 닫으면 삭제됩니다. localStorage, IndexedDB, 클라우드 기록, 분석 SDK에 저장하지 않습니다.'],
@@ -116,87 +117,89 @@ const privacy = {
         ],
     },
 };
-function render(locale) {
-    applyLocale(locale);
+const preferencePrivacy = {
+    'zh-TW': ['介面語言偏好', '網站只在你手動選擇介面語言時，於此瀏覽器的 localStorage 保存語言偏好。選擇「自動」會移除此偏好，並依瀏覽器語言顯示；這項設定不包含閱讀內容、答案或回饋，也不影響 Reader 的翻譯目標。免費 TOEIC 專區的本機進度與回饋另見該專區的隱私說明。'],
+    'zh-CN': ['界面语言偏好', '仅在手动选择界面语言时，在此浏览器的 localStorage 保存语言偏好。选择自动会移除此偏好，并按照浏览器语言显示。它不包含阅读内容、答案或反馈，不影响 Reader 翻译目标。免费 TOEIC 专区的本机进度与反馈另见该专区隐私说明。'],
+    ja: ['表示言語の設定', '表示言語を手動で選ぶ場合のみ、このブラウザーの localStorage に言語設定を保存します。「自動」を選ぶと設定を削除し、ブラウザーの言語を使用します。記事本文、解答、フィードバックは含まれず、Reader の翻訳先も変わりません。無料 TOEIC 練習の進捗とフィードバックは専用のプライバシー説明をご覧ください。'],
+    ko: ['화면 언어 설정', '화면 언어를 직접 선택한 경우에만 이 브라우저의 localStorage에 언어 설정을 저장합니다. 자동을 선택하면 설정을 지우고 브라우저 언어를 사용합니다. 읽기 콘텐츠, 답안, 피드백은 포함하지 않으며 Reader 번역 대상도 바꾸지 않습니다. 무료 TOEIC 연습의 진행 상황과 피드백은 전용 개인정보 안내를 확인하세요.'],
+};
+for (const locale of Object.keys(privacy))
+    privacy[locale].sections.splice(2, 0, preferencePrivacy[locale]);
+/** Build the support document once; locale changes update only its text leaves. */
+function mountPage() {
     const page = document.body.dataset.page;
     const root = document.getElementById('page-content');
-    if (!root)
+    if (!root || (!isExamSlug(page) && page !== 'faq' && page !== 'privacy'))
         return;
+    const updates = [];
+    function text(tag, copy, className = '') {
+        const node = document.createElement(tag);
+        node.className = className;
+        updates.push(locale => { node.textContent = copy(locale); });
+        return node;
+    }
+    let metadata;
     root.replaceChildren();
     if (page === 'faq') {
-        const copy = faq[locale];
-        const title = document.createElement('h1');
-        title.textContent = copy.title;
-        const intro = document.createElement('p');
-        intro.textContent = copy.intro;
+        metadata = locale => faq[locale];
+        root.append(text('h1', locale => faq[locale].title), text('p', locale => faq[locale].intro));
         const list = document.createElement('div');
         list.className = 'faq';
-        copy.items.forEach(([question, answer], index) => {
+        faq['zh-TW'].items.forEach((_, index) => {
             const details = document.createElement('details');
             details.open = index === 0;
-            const summary = document.createElement('summary');
-            summary.textContent = question;
-            const paragraph = document.createElement('p');
-            paragraph.textContent = answer;
-            details.append(summary, paragraph);
+            details.append(text('summary', locale => faq[locale].items[index][0]), text('p', locale => faq[locale].items[index][1]));
             list.append(details);
         });
-        root.append(title, intro, list);
+        root.append(list);
     }
     else if (page === 'privacy') {
-        const copy = privacy[locale];
-        const title = document.createElement('h1');
-        title.textContent = copy.title;
-        const intro = document.createElement('p');
-        intro.textContent = copy.intro;
-        root.append(title, intro);
-        for (const [heading, body] of copy.sections) {
-            const h2 = document.createElement('h2');
-            h2.textContent = heading;
-            const paragraph = document.createElement('p');
-            paragraph.textContent = body;
-            root.append(h2, paragraph);
-        }
+        metadata = locale => privacy[locale];
+        root.append(text('h1', locale => privacy[locale].title), text('p', locale => privacy[locale].intro));
+        privacy['zh-TW'].sections.forEach((_, index) => root.append(text('h2', locale => privacy[locale].sections[index][0]), text('p', locale => privacy[locale].sections[index][1])));
+        const toeicPrivacy = text('a', locale => ({ 'zh-TW': '免費 TOEIC 練習的本機進度與隱私', 'zh-CN': '免费 TOEIC 练习的本机进度与隐私', ja: '無料 TOEIC 練習の進捗とプライバシー', ko: '무료 TOEIC 연습 진행 상황 및 개인정보' })[locale]);
+        toeicPrivacy.href = 'toeic/privacy/';
+        toeicPrivacy.className = 'button secondary';
+        root.append(toeicPrivacy);
     }
     else if (isExamSlug(page)) {
-        const copy = examCopy[locale][page];
-        const title = document.createElement('h1');
-        title.textContent = copy.title;
-        const intro = document.createElement('p');
-        intro.className = 'exam-intro';
-        intro.textContent = copy.intro;
-        root.append(title, intro);
-        for (const [heading, body] of copy.sections) {
+        metadata = locale => examCopy[locale][page];
+        root.append(text('h1', locale => examCopy[locale][page].title), text('p', locale => examCopy[locale][page].intro, 'exam-intro'));
+        examCopy['zh-TW'][page].sections.forEach((_, index) => {
             const section = document.createElement('section');
             section.className = 'exam-study-section';
-            const h2 = document.createElement('h2');
-            h2.textContent = heading;
-            const paragraph = document.createElement('p');
-            paragraph.textContent = body;
-            section.append(h2, paragraph);
+            section.append(text('h2', locale => examCopy[locale][page].sections[index][0]), text('p', locale => examCopy[locale][page].sections[index][1]));
             root.append(section);
-        }
-        const disclaimer = document.createElement('p');
-        disclaimer.className = 'exam-disclaimer';
-        disclaimer.textContent = copy.disclaimer;
-        const cta = document.createElement('a');
-        cta.className = 'button primary exam-cta';
-        cta.href = '../index.html#reader';
-        cta.textContent = copy.cta;
+        });
+        root.append(text('p', locale => examCopy[locale][page].disclaimer, 'exam-disclaimer'));
         if (page === 'toeic') {
-            const practice = document.createElement('a');
-            practice.className = 'button primary';
+            const practice = text('a', locale => ({ 'zh-TW': '免費 TOEIC 練習與模考 · 600 題', 'zh-CN': '免费 TOEIC 练习与模考 · 600 题', ja: '無料 TOEIC 練習・模擬試験 · 600 問', ko: '무료 TOEIC 연습 및 모의고사 · 600문항' })[locale], 'button primary');
             practice.href = '../toeic/';
-            practice.textContent = '免費 TOEIC 練習與模考 · 600 題（繁中）';
             const entry = document.createElement('p');
             entry.append(practice);
             root.append(entry);
         }
-        root.append(disclaimer, cta);
+        const cta = text('a', locale => examCopy[locale][page].cta, 'button primary exam-cta');
+        cta.href = '../reader.html#reader';
+        root.append(cta);
     }
+    else
+        return;
+    const apply = (locale) => {
+        applyLocale(locale);
+        updates.forEach(update => update(locale));
+        const copy = metadata(locale);
+        document.title = `${copy.title}｜CraigTEC · DualCue`;
+        let description = document.querySelector('meta[name="description"]');
+        if (!description) {
+            description = document.createElement('meta');
+            description.name = 'description';
+            document.head.append(description);
+        }
+        description.content = copy.intro;
+    };
+    initializeLocaleControls();
+    apply(getSiteLocale());
+    onSiteLocaleChange(apply);
 }
-const selector = document.getElementById('ui-locale');
-if (selector) {
-    render(selector.value);
-    selector.addEventListener('change', () => render(selector.value));
-}
+mountPage();

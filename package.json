@@ -1,15 +1,16 @@
 {
-  "name": "dualcue-public-site",
+  "name": "craigtec-site",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc && node scripts/generate-exam-pages.mjs && node scripts/generate-toeic-pages.mjs",
+    "build": "tsc && node scripts/generate-exam-pages.mjs && node scripts/generate-toeic-pages.mjs && node scripts/generate-portfolio-pages.mjs",
     "generate:exam-pages": "node scripts/generate-exam-pages.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "generate:toeic-pages": "node scripts/generate-toeic-pages.mjs",
-    "verify:toeic-content": "node scripts/verify-toeic-content.mjs"
+    "verify:toeic-content": "node scripts/verify-toeic-content.mjs",
+    "preview": "python3 -m http.server 8080 --bind 127.0.0.1"
   },
   "devDependencies": {
     "@types/chrome": "0.2.2",

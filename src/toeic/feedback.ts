@@ -1,3 +1,4 @@
+import { setStudyText, studyText, studyErrorText } from './i18n.js';
 import { sendFeedback } from './feedback-delivery.js';
 import { isPublicFormId } from './public-forms.js';
 
@@ -84,12 +85,13 @@ export function mountFeedbackForm(form: HTMLFormElement, params: URLSearchParams
   let state: 'ready' | 'pending' | 'sent' = 'ready';
   let signature = ''; let reference = '';
   submit.disabled = false; form.noValidate = true;
+  setStudyText(submit, '送出回饋'); setStudyText(another, '再寫一則回饋');
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (state !== 'ready') return;
-    error.hidden = true; status.textContent = '';
+    error.hidden = true; setStudyText(status, '');
     if (!form.checkValidity()) {
-      error.textContent = '尚未送出。請選擇套卷、問題類別並填寫說明；題號可留白，或填 1～200。';
+      setStudyText(error, '尚未送出。請選擇套卷、問題類別並填寫說明；題號可留白，或填 1～200。');
       error.hidden = false; form.querySelector<HTMLElement>(':invalid')?.focus(); return;
     }
     let payload: FeedbackPayload;
@@ -102,26 +104,26 @@ export function mountFeedbackForm(form: HTMLFormElement, params: URLSearchParams
       if (signature !== nextSignature) { signature = nextSignature; reference = `DC-${crypto.randomUUID()}`; }
       payload = buildFeedbackPayload(draft, reference);
     } catch (failure) {
-      error.textContent = `尚未送出。${(failure as Error).message}`; error.hidden = false; description.focus(); return;
+      setStudyText(error, () => studyText('尚未送出。{message}', {message:studyErrorText(failure)})); error.hidden = false; description.focus(); return;
     }
     state = 'pending'; setLocked(true); submit.disabled = true;
-    form.setAttribute('aria-busy', 'true'); status.textContent = '回饋送出中，請稍候…';
+    form.setAttribute('aria-busy', 'true'); setStudyText(status, '回饋送出中，請稍候…');
     try {
       await deliver(payload);
       state = 'sent'; submit.hidden = true; another.hidden = false;
-      status.textContent = `回饋已送出，感謝你幫助我們改善題目！參考編號：${reference}`;
+      setStudyText(status, () => studyText('回饋已送出，感謝你幫助我們改善題目！參考編號：{reference}', {reference}));
       another.focus();
     } catch {
-      state = 'ready'; setLocked(false); submit.disabled = false; submit.textContent = '重試送出';
-      status.textContent = '';
-      error.textContent = `尚未確認送出。內容仍保留在本頁，可稍後重試；回饋可能已抵達，重試可能產生相同編號的回報。參考編號：${reference}。重新整理會清除這次填寫內容。`;
+      state = 'ready'; setLocked(false); submit.disabled = false; setStudyText(submit, '重試送出');
+      setStudyText(status, '');
+      setStudyText(error, () => studyText('尚未確認送出。內容仍保留在本頁，可稍後重試；回饋可能已抵達，重試可能產生相同編號的回報。參考編號：{reference}。重新整理會清除這次填寫內容。', {reference}));
       error.hidden = false; error.focus();
     } finally { form.setAttribute('aria-busy', 'false'); }
   });
   another.addEventListener('click', () => {
     if (state !== 'sent') return;
     state = 'ready'; signature = ''; reference = ''; description.value = '';
-    setLocked(false); submit.hidden = false; submit.disabled = false; submit.textContent = '送出回饋';
-    another.hidden = true; status.textContent = ''; error.hidden = true; description.focus();
+    setLocked(false); submit.hidden = false; submit.disabled = false; setStudyText(submit, '送出回饋');
+    another.hidden = true; setStudyText(status, ''); error.hidden = true; description.focus();
   });
 }

@@ -1,3 +1,4 @@
+import { setStudyText, studyErrorText } from './toeic/i18n.js';
 import { mountFeedbackForm } from './toeic/feedback.js';
 const form = document.getElementById('feedback-form');
 if (form instanceof HTMLFormElement) {
@@ -8,7 +9,7 @@ if (form instanceof HTMLFormElement) {
         const status = document.getElementById('feedback-error');
         if (status) {
             status.hidden = false;
-            status.textContent = error.message;
+            setStudyText(status, () => studyErrorText(error));
         }
     }
 }

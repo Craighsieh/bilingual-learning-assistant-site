@@ -1,4 +1,5 @@
 import { applyLocale, uiText } from './i18n.js';
+import { getSiteLocale, initializeLocaleControls, onSiteLocaleChange } from './locale.js';
 function element(id) {
     const result = document.getElementById(id);
     if (!result)
@@ -31,19 +32,31 @@ export class ReaderView {
     documentSource = element('document-source');
     output = element('reader-output');
     progress = element('reader-progress');
-    locale = 'zh-TW';
+    locale = getSiteLocale();
+    initialized = false;
+    sourceKind = null;
     activeStatus = {
         key: 'status.connecting',
     };
     initialize() {
+        if (this.initialized)
+            return;
+        this.initialized = true;
         this.setExportEnabled(false, false);
         this.byokButton.hidden = true;
-        applyLocale(this.locale);
-        this.localeSelect.addEventListener('change', () => {
-            this.locale = this.localeSelect.value;
+        initializeLocaleControls();
+        const apply = () => {
+            this.locale = getSiteLocale();
             applyLocale(this.locale);
             this.setStatus(this.activeStatus.key, this.activeStatus.values);
-        });
+            this.updateDocumentKind();
+        };
+        apply();
+        onSiteLocaleChange(apply);
+    }
+    updateDocumentKind() {
+        if (this.sourceKind)
+            this.documentKind.textContent = uiText(this.locale, this.sourceKind === 'article' ? 'reader.kind.article' : 'reader.kind.video');
     }
     setStatus(key, values) {
         this.activeStatus = { key, values };
@@ -63,7 +76,8 @@ export class ReaderView {
     }
     showDocument(documentValue, targetLanguage, translations) {
         this.documentTitle.textContent = documentValue.title;
-        this.documentKind.textContent = documentValue.sourceKind.toUpperCase();
+        this.sourceKind = documentValue.sourceKind;
+        this.updateDocumentKind();
         this.documentSource.href = documentValue.url;
         this.documentPanel.hidden = false;
         this.srtButton.hidden = documentValue.sourceKind === 'article';
@@ -83,6 +97,7 @@ export class ReaderView {
                 row.append(time);
             }
             const source = document.createElement('p');
+            source.lang = 'en';
             source.className = 'reader-source-text';
             source.textContent = segment.text;
             const translation = document.createElement('p');

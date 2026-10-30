@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="1024" viewBox="0 0 1024 1024"
+     role="img" aria-labelledby="ct-title ct-description">
+  <title id="ct-title">CraigTEC Studio</title>
+  <desc id="ct-description">奶油白 C、薄荷綠 T 與珊瑚圓點，置於深藍立體圓角徽章。</desc>
+
+  <defs>
+    <!-- Shared geometry: all lighting layers use the same silhouettes. -->
+    <path id="ct-base" d="M256 32H768C920 32 992 104 992 256V768C992 920 920 992 768 992H256C104 992 32 920 32 768V256C32 104 104 32 256 32Z"/>
+    <path id="ct-c" d="M598 164C626 164 649 176 653 204C660 234 646 269 621 285C605 295 584 297 563 295C453 282 358 345 326 447C294 549 327 657 415 710C453 734 496 742 541 735C567 731 590 748 594 775C598 806 581 831 550 835C402 857 264 793 191 675C133 582 128 463 173 361C245 205 427 132 598 164Z"/>
+    <path id="ct-t" d="M491 354H868C895 354 910 372 910 399V451C910 478 894 493 867 493H780C756 493 744 507 744 532V815C744 843 728 858 701 858H645C617 858 602 842 602 815V532C602 507 589 493 565 493H491C464 493 452 477 452 451V399C452 370 465 354 491 354Z"/>
+
+    <linearGradient id="ct-base-color" x1="64" y1="64" x2="960" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E4B8F"/>
+      <stop offset="1" stop-color="#0A2558"/>
+    </linearGradient>
+    <radialGradient id="ct-base-light" cx=".18" cy=".12" r=".92">
+      <stop stop-color="#B8D5F4" stop-opacity=".16"/>
+      <stop offset=".65" stop-color="#B8D5F4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ct-bevel" x1="128" y1="64" x2="880" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DFEDFF" stop-opacity=".62"/>
+      <stop offset=".45" stop-color="#A9C9EF" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#071C43" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="ct-cream" x1="220" y1="200" x2="600" y2="830" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF5"/>
+      <stop offset=".5" stop-color="#F3F0E5"/>
+      <stop offset="1" stop-color="#D7D3C3"/>
+    </linearGradient>
+    <linearGradient id="ct-mint" x1="490" y1="354" x2="840" y2="858" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8F3DF"/>
+      <stop offset=".52" stop-color="#8AD8C1"/>
+      <stop offset="1" stop-color="#60A994"/>
+    </linearGradient>
+    <radialGradient id="ct-coral" cx=".3" cy=".25" r=".8">
+      <stop stop-color="#FFC0A0"/>
+      <stop offset=".5" stop-color="#F78D75"/>
+      <stop offset="1" stop-color="#C96052"/>
+    </radialGradient>
+
+    <!-- Wide contact shadow + tight AO; scaled with the viewBox. -->
+    <filter id="ct-contact" x="-.35" y="-.35" width="1.7" height="1.8" color-interpolation-filters="sRGB">
+      <feDropShadow dx="8" dy="15" stdDeviation="15" flood-color="#020C20" flood-opacity=".32"/>
+      <feDropShadow dx="3" dy="5" stdDeviation="3" flood-color="#020C20" flood-opacity=".28"/>
+    </filter>
+    <filter id="ct-base-shadow" x="-.15" y="-.15" width="1.3" height="1.35" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#06152E" flood-opacity=".3"/>
+    </filter>
+
+    <!-- Inner shadow and highlight are clipped to SourceAlpha, never painted outside. -->
+    <filter id="ct-clay" x="-.15" y="-.15" width="1.3" height="1.3" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="22" result="ct-height"/>
+      <feDiffuseLighting in="ct-height" surfaceScale="18" diffuseConstant="1.18" lighting-color="#FFFFFF" result="ct-diffuse">
+        <feDistantLight azimuth="225" elevation="50"/>
+      </feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="ct-diffuse" operator="arithmetic" k1=".3" k2=".7" k3="0" k4="0" result="ct-lit-color"/>
+      <feSpecularLighting in="ct-height" surfaceScale="16" specularConstant=".18" specularExponent="12" lighting-color="#FFFFFF" result="ct-specular">
+        <feDistantLight azimuth="225" elevation="50"/>
+      </feSpecularLighting>
+      <feComposite in="ct-specular" in2="SourceAlpha" operator="in" result="ct-soft-gloss"/>
+      <feOffset in="SourceAlpha" dx="-13" dy="-16" result="ct-shadow-offset"/>
+      <feComposite in="SourceAlpha" in2="ct-shadow-offset" operator="out" result="ct-shadow-edge"/>
+      <feGaussianBlur in="ct-shadow-edge" stdDeviation="10" result="ct-shadow-soft"/>
+      <feComposite in="ct-shadow-soft" in2="SourceAlpha" operator="in" result="ct-shadow-mask"/>
+      <feFlood flood-color="#233D3C" flood-opacity=".22"/>
+      <feComposite in2="ct-shadow-mask" operator="in" result="ct-inner-shadow"/>
+      <feOffset in="SourceAlpha" dx="10" dy="12" result="ct-light-offset"/>
+      <feComposite in="SourceAlpha" in2="ct-light-offset" operator="out" result="ct-light-edge"/>
+      <feGaussianBlur in="ct-light-edge" stdDeviation="7" result="ct-light-soft"/>
+      <feComposite in="ct-light-soft" in2="SourceAlpha" operator="in" result="ct-light-mask"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity=".78"/>
+      <feComposite in2="ct-light-mask" operator="in" result="ct-inner-highlight"/>
+      <feMerge>
+        <feMergeNode in="ct-lit-color"/>
+        <feMergeNode in="ct-inner-shadow"/>
+        <feMergeNode in="ct-soft-gloss"/>
+        <feMergeNode in="ct-inner-highlight"/>
+      </feMerge>
+    </filter>
+    <filter id="ct-base-inset" x="-.1" y="-.1" width="1.2" height="1.2" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="-7" dy="-10" result="ct-base-offset"/>
+      <feComposite in="SourceAlpha" in2="ct-base-offset" operator="out" result="ct-base-edge"/>
+      <feGaussianBlur in="ct-base-edge" stdDeviation="7" result="ct-base-soft"/>
+      <feComposite in="ct-base-soft" in2="SourceAlpha" operator="in" result="ct-base-mask"/>
+      <feFlood flood-color="#020B21" flood-opacity=".55"/>
+      <feComposite in2="ct-base-mask" operator="in" result="ct-base-shading"/>
+      <feOffset in="SourceAlpha" dx="12" dy="14" result="ct-base-light-offset"/>
+      <feComposite in="SourceAlpha" in2="ct-base-light-offset" operator="out" result="ct-base-light-edge"/>
+      <feGaussianBlur in="ct-base-light-edge" stdDeviation="8" result="ct-base-light-soft"/>
+      <feComposite in="ct-base-light-soft" in2="SourceAlpha" operator="in" result="ct-base-light-mask"/>
+      <feFlood flood-color="#C0D8FC" flood-opacity=".36"/>
+      <feComposite in2="ct-base-light-mask" operator="in" result="ct-base-highlight"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ct-base-shading"/><feMergeNode in="ct-base-highlight"/></feMerge>
+    </filter>
+
+    <!-- A 32px optical version avoids muddy shadows and preserves the CT gap. -->
+    <style>
+      /* For inline SVG on a wide page, add class="ct-compact" to the root. */
+      .ct-compact .ct-contact, .ct-compact .ct-surface { filter: none; }
+      .ct-compact .ct-base-detail { display: none; }
+      @media (max-width: 48px) {
+        .ct-contact { filter: none; }
+        .ct-surface { filter: none; }
+        .ct-base-detail { display: none; }
+      }
+    </style>
+  </defs>
+
+  <g filter="url(#ct-base-shadow)">
+    <use xlink:href="#ct-base" fill="url(#ct-base-color)" filter="url(#ct-base-inset)"/>
+    <use xlink:href="#ct-base" class="ct-base-detail" fill="url(#ct-base-light)"/>
+    <use xlink:href="#ct-base" class="ct-base-detail" fill="none" stroke="url(#ct-bevel)" stroke-width="2"/>
+  </g>
+
+  <!-- Global artwork inset: 95% around the icon center. -->
+  <g transform="translate(512 512) scale(.95) translate(-512 -512)">
+    <g class="ct-contact" filter="url(#ct-contact)">
+      <use xlink:href="#ct-c" class="ct-surface" fill="url(#ct-cream)" filter="url(#ct-clay)"/>
+    </g>
+
+    <!-- T: 85% around its original center, shifted right20/up50 to balance the C's opening. -->
+    <g transform="translate(20 -50) translate(681 606) scale(.85) translate(-681 -606)">
+      <g class="ct-contact" filter="url(#ct-contact)">
+        <use xlink:href="#ct-t" class="ct-surface" fill="url(#ct-mint)" filter="url(#ct-clay)"/>
+      </g>
+    </g>
+
+    <!-- Coral: radius 76→68; center (824,204)→(818,210), left6/down6. -->
+    <g class="ct-contact" filter="url(#ct-contact)">
+      <circle class="ct-surface" cx="818" cy="210" r="68" fill="url(#ct-coral)" filter="url(#ct-clay)"/>
+    </g>
+  </g>
+</svg>

@@ -7,5 +7,6 @@
   "additionalRequirementVerbatim": "帮我增加一个反馈的栏页。就说我希望有人做題，如果发现有错误或是有题目出的不好或怎么样的话，可以给反馈。",
   "feedbackScope": "A Traditional Chinese question-feedback page and per-question entry with public form ID/display number; use the existing public developer GitHub support route to a prefilled issue, never automatically create an issue or claim receipt. Disclose GitHub account/public visibility, omit private answers and progress, no backend or email collection.",
   "publicationRights": "OWNER_CONFIRMED_PUBLIC_REDISTRIBUTION",
-  "rightsReceipt": "RIGHTS_OWNER_CONFIRMATION.json"
+  "rightsReceipt": "RIGHTS_OWNER_CONFIRMATION.json",
+  "feedbackScopeSupersededBy": "2026-10-31 note: the GitHub issue feedbackScope above was replaced by the owner revision of 2026-10-18 (IMPLEMENTATION.md AC8, DIRECT_FEEDBACK.md): anonymous on-site FormSubmit, no GitHub account, no visitor email."
 }

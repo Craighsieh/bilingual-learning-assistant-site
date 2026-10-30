@@ -52,3 +52,9 @@
 /* Submission status remains on-page; hidden controls must not inherit button display. */
 .feedback-form [hidden], .feedback-honey { display: none !important; }
 .feedback-status { overflow-wrap: anywhere; }
+
+.toeic-locale { display:grid; gap:4px; min-width:130px; color:var(--study-muted); font-size:12px; font-weight:600; }
+.toeic-locale select { box-sizing:border-box; min-height:44px; max-width:170px; padding:8px 10px; border:1px solid #bccde4; border-radius:9px; color:var(--study-ink); background:#fff; font:inherit; font-size:14px; }
+.toeic-header .toeic-brand { flex-shrink:0; }
+.app-intro>.study-button { margin:6px 10px 6px 0; }
+@media(max-width:680px) { .toeic-locale { margin-left:auto; }.toeic-nav { order:3; flex-basis:100%; justify-content:space-between; }.toeic-nav a { font-size:13px; }.toeic-locale select { max-width:150px; } }

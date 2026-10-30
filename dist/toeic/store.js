@@ -1,15 +1,16 @@
+import { StudyError } from './errors.js';
 const DATABASE = 'dualcue-toeic-study-v1';
 const LEASE_MS = 30_000;
 function validateSave(attempt, previous, lease, owner, now) {
     // Check terminal state before fencing: even a new owner must never reopen a submitted result.
     if (previous?.status === 'submitted')
-        throw new Error('這份作答已交卷，請開始新練習。');
+        throw new StudyError('already-submitted');
     if (!lease || lease.owner !== owner || lease.expiresAt <= now)
-        throw new Error('另一個分頁正在編輯，或編輯權已逾時。請重新載入。');
+        throw new StudyError('editor-expired');
     if ((previous?.revision ?? 0) !== attempt.revision)
-        throw new Error('這份進度已更新，請重新載入後繼續。');
+        throw new StudyError('revision-conflict');
     if (previous && (previous.contentVersion !== attempt.contentVersion || previous.formId !== attempt.formId || previous.questionIds.join() !== attempt.questionIds.join()))
-        throw new Error('進度版本或題目範圍不符。');
+        throw new StudyError('scope-mismatch');
     return { ...attempt, updatedAt: now, revision: attempt.revision + 1 };
 }
 function memoryStore() {
@@ -49,7 +50,7 @@ class IndexedStudyStore {
             let result;
             let failure = null;
             tx.oncomplete = () => resolve(result);
-            tx.onerror = tx.onabort = () => reject(failure ?? new Error('本機進度無法保存。請保留此頁並重試。'));
+            tx.onerror = tx.onabort = () => reject(failure ?? new StudyError('save-failed'));
             try {
                 action(tx.objectStore('attempts'), tx.objectStore('leases'), (value) => { result = value; }, (error) => { failure = error; tx.abort(); });
             }
@@ -125,7 +126,7 @@ export async function openStudyStore(factory) {
         const db = await new Promise((resolve, reject) => {
             const request = source.open(DATABASE, 1);
             let finished = false;
-            const timeout = setTimeout(() => { finished = true; reject(new Error('儲存空間無法開啟')); }, 2500);
+            const timeout = setTimeout(() => { finished = true; reject(new StudyError('storage-open')); }, 2500);
             request.onupgradeneeded = () => {
                 request.result.createObjectStore('attempts', { keyPath: 'id' });
                 request.result.createObjectStore('leases', { keyPath: 'id' });
@@ -136,7 +137,7 @@ export async function openStudyStore(factory) {
                 finished = true;
                 resolve(request.result);
             } };
-            request.onerror = request.onblocked = () => { clearTimeout(timeout); finished = true; reject(new Error('儲存空間無法開啟')); };
+            request.onerror = request.onblocked = () => { clearTimeout(timeout); finished = true; reject(new StudyError('storage-open')); };
         });
         return new IndexedStudyStore(db);
     }

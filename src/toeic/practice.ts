@@ -1,3 +1,5 @@
+import { setStudyText, setStudyAttribute, studyText, studyFormTitle, studyErrorText, refreshStudyBindings } from './i18n.js';
+import { StudyError, blocksStudyEditing } from './errors.js';
 import { StudyAudio } from './audio.js';
 import { StudyData } from './data.js';
 import { acquireEditor, type EditorLease } from './editor.js';
@@ -53,15 +55,15 @@ export class PracticePage {
   async start(): Promise<void> {
     const catalog = await this.data.catalog();
     const id = this.params.get('form') ?? '';
-    if (!catalog.forms.some((entry) => entry.id === id)) throw new Error('這份套卷目前未開放，請回免費題庫選擇其他套卷。');
+    if (!catalog.forms.some((entry) => entry.id === id)) throw new StudyError('form-unavailable');
     this.form = await this.data.form(id, catalog.contentVersion);
     const partParam = this.params.get('part');
     const part = partParam === null ? null : Number(partParam);
-    if (part !== null && (!Number.isInteger(part) || part < 1 || part > 7)) throw new Error('Part 無效，請回題庫首頁選擇。');
+    if (part !== null && (!Number.isInteger(part) || part < 1 || part > 7)) throw new StudyError('invalid-part');
     const attemptId = this.params.get('attempt');
     if (attemptId) {
       const existing = await this.store.get(attemptId);
-      if (!existing) throw new Error('找不到這份本機進度。可能已清除，或使用了不同瀏覽器，請回題庫開始新練習。');
+      if (!existing) throw new StudyError('attempt-missing');
       scopeQuestions(existing, this.form); this.attempt = existing;
     } else this.attempt = createAttempt(this.form, part);
     if (this.attempt.status === 'draft') {
@@ -69,7 +71,7 @@ export class PracticePage {
       this.readOnly = !this.editor.acquired;
       if (!this.readOnly && attemptId) {
         const fresh = await this.store.get(attemptId);
-        if (!fresh) throw new Error('這份本機進度已清除，請開始新練習。');
+        if (!fresh) throw new StudyError('attempt-cleared');
         scopeQuestions(fresh, this.form); this.attempt = fresh;
       }
       if (!this.readOnly && !attemptId) this.attempt = await this.store.save(this.attempt, this.owner);
@@ -97,12 +99,14 @@ export class PracticePage {
     const controls = element('div', 'study-bottom'); controls.append(this.previous, this.next, this.submit);
     const filter = element('label', 'review-filter'); this.wrongOnly.type = 'checkbox'; this.wrongOnly.id = 'wrong-only';
     this.wrongOnly.addEventListener('change', () => { this.attempt = { ...this.attempt, currentIndex: 0 }; this.render(); });
-    filter.append(this.wrongOnly, document.createTextNode('只看錯題與未答題')); filter.id = 'review-filter'; filter.hidden = true;
+    filter.append(this.wrongOnly, element('span', '', '只看錯題與未答題')); filter.id = 'review-filter'; filter.hidden = true;
     this.lockNotice.hidden = true; this.lockNotice.setAttribute('role', 'status');
     const children: Node[] = [top];
     if (!this.store.persistent) children.push(element('p', 'storage-warning', '本次進度無法保存：目前使用分頁記憶體，重新整理或關閉後會清除。'));
     children.push(metrics, this.lockNotice, this.error, this.retrySave, this.results, filter, nav, this.visibleQuestions, this.audioHost, columns, controls, this.confirmDialog);
     this.root.replaceChildren(...children);
+    // Loading may outlive a language change while these controls are still detached.
+    refreshStudyBindings(this.root);
   }
 
   private scoped(): StudyQuestion[] { return scopeQuestions(this.attempt, this.form); }
@@ -114,26 +118,26 @@ export class PracticePage {
 
   private render(): void {
     const focused = (document.activeElement as HTMLElement | null)?.id;
-    this.heading.textContent = `${this.form.title}${this.attempt.scopePart ? ` · Part ${this.attempt.scopePart}` : ' · 完整卷'}`;
+    setStudyText(this.heading, () => `${studyFormTitle(this.form.id)}${this.attempt.scopePart ? ` · Part ${this.attempt.scopePart}` : studyText(' · 完整卷')}`);
     const scoped = this.scoped(); const questions = this.filtered();
     this.attempt.currentIndex = Math.min(Math.max(this.attempt.currentIndex, 0), Math.max(0, questions.length - 1));
     const current = questions[this.attempt.currentIndex];
     const group = current ? questions.filter((q) => q.groupId === current.groupId) : [];
     const answered = scoped.filter((q) => !!this.attempt.answers[q.id]).length;
-    this.progress.textContent = `已答 ${answered} / ${scoped.length} 題`;
-    this.time.textContent = `練習用時 ${formatTime(this.attempt.elapsedMs)}`;
-    this.status.textContent = this.attempt.status === 'submitted' ? '已交卷，結果已固定' : this.readOnly ? '目前為唯讀檢視' : this.store.persistent ? '已自動保存於此瀏覽器' : '僅保留在本次分頁';
+    setStudyText(this.progress, () => studyText('已答 {answered} / {total} 題', {answered, total:scoped.length}));
+    setStudyText(this.time, () => studyText('練習用時 {time}', {time:formatTime(this.attempt.elapsedMs)}));
+    setStudyText(this.status, this.attempt.status === 'submitted' ? '已交卷，結果已固定' : this.readOnly ? '目前為唯讀檢視' : this.store.persistent ? '已自動保存於此瀏覽器' : '僅保留在本次分頁');
     this.lockNotice.hidden = !this.readOnly;
-    this.lockNotice.textContent = '這份作答由另一個分頁編輯，或本頁進度已過期。目前可檢視，請關閉另一分頁後重新載入。';
+    setStudyText(this.lockNotice, '這份作答由另一個分頁編輯，或本頁進度已過期。目前可檢視，請關閉另一分頁後重新載入。');
     this.navigator.replaceChildren();
     for (const q of questions) {
       const button = action(`${q.number}${this.attempt.flags.includes(q.id) ? ' ★' : ''}`, () => this.goTo(questions.indexOf(q)), 'question-dot');
-      button.setAttribute('aria-label', `第 ${q.number} 題${this.attempt.answers[q.id] ? '，已作答' : '，未作答'}${this.attempt.flags.includes(q.id) ? '，待複習' : ''}`);
+      setStudyAttribute(button, 'aria-label', () => studyText('第 {number} 題', {number:q.number}) + studyText(this.attempt.answers[q.id] ? '，已作答' : '，未作答') + (this.attempt.flags.includes(q.id) ? studyText('，待複習') : ''));
       if (this.attempt.answers[q.id]) button.classList.add('answered');
       if (current?.id === q.id) button.setAttribute('aria-current', 'step');
       this.navigator.append(button);
     }
-    this.visibleQuestions.textContent = current ? `Part ${current.part} · 題組 ${group.map((q) => q.number).join('、')}${this.attempt.status === 'draft' ? this.attempt.role === 'mock' ? ' · 含繁中解題說明，交卷後可查看' : ' · 含繁中解題說明，確認答案後可查看' : ''}` : '這次練習沒有錯題或未答題，做得很好。';
+    setStudyText(this.visibleQuestions, () => current ? studyText('Part {part} · 題組 {numbers}', {part:current.part,numbers:group.map(q => q.number).join('、')}) + (this.attempt.status === 'draft' ? studyText(this.attempt.role === 'mock' ? ' · 含繁中解題說明，交卷後可查看' : ' · 含繁中解題說明，確認答案後可查看') : '') : studyText('這次練習沒有錯題或未答題，做得很好。'));
     this.material.replaceChildren(...(current ? [renderMaterial(current, (asset) => this.data.asset(asset))] : []));
     const hasMaterial = !!current && !!(current.image || current.passage || current.documents.length || current.graphic);
     this.material.hidden = !hasMaterial;
@@ -147,7 +151,7 @@ export class PracticePage {
         await this.ensureReview(); return next;
       }),
     }));
-    this.audio.setSource(current?.audio ? this.data.asset(current.audio) : null, `Part ${current?.part ?? ''} · 第 ${group.map((q) => q.number).join('、')} 題聽力`);
+    this.audio.setSource(current?.audio ? this.data.asset(current.audio) : null, () => studyText('Part {part} · 第 {numbers} 題聽力', {part:current?.part ?? '',numbers:group.map(q => q.number).join('、')}));
     const nextGroup = current && questions.find((q, index) => index > this.attempt.currentIndex && q.groupId !== current.groupId);
     this.audio.prefetchNext(nextGroup?.audio ? this.data.asset(nextGroup.audio) : null);
     this.previous.disabled = this.attempt.currentIndex === 0 || !current;
@@ -174,22 +178,21 @@ export class PracticePage {
       if (this.readOnly || this.attempt.status !== 'draft') return;
       let candidate: Attempt | null = null;
       try {
-        if (!(await this.store.acquire(this.attempt.id, this.owner))) throw new Error('另一個分頁已取得編輯權。請重新載入。');
+        if (!(await this.store.acquire(this.attempt.id, this.owner))) throw new StudyError('editor-lost');
         const changed = await change(this.attempt);
         this.tick(); candidate = { ...changed, elapsedMs: changed.elapsedMs + this.unflushedMs }; this.unflushedMs = 0;
         this.attempt = await this.store.save(candidate, this.owner); this.pending = null;
         this.error.hidden = true; this.retrySave.hidden = true;
         if (!silent || this.attempt.status === 'submitted') this.render();
-        else { this.status.textContent = this.store.persistent ? '已自動保存於此瀏覽器' : '僅保留在本次分頁'; this.time.textContent = `練習用時 ${formatTime(this.attempt.elapsedMs)}`; }
+        else { setStudyText(this.status, this.store.persistent ? '已自動保存於此瀏覽器' : '僅保留在本次分頁'); setStudyText(this.time, () => studyText('練習用時 {time}', {time:formatTime(this.attempt.elapsedMs)})); }
         if (this.attempt.status === 'submitted') { this.audio.pause(); await this.editor?.release().catch(() => {}); this.editor = null; }
       } catch (error) {
         this.pending = candidate;
-        const message = (error as Error).message;
         // Preserve the user's unsaved selection visibly. A failed submit must still look like a draft.
         if (candidate) this.attempt = { ...candidate, status: 'draft', submittedAt: null };
-        if (candidate || /分頁|更新|交卷/.test(message)) { this.readOnly = true; this.audio.pause(); }
-        this.render(); this.error.textContent = `${message}${candidate ? ' 本次變更尚未保存，已暫存在此分頁；請重試保存，或重新載入最新進度。' : ''}`; this.error.hidden = false;
-        this.retrySave.hidden = !candidate || /分頁|更新|交卷/.test(message);
+        if (candidate || blocksStudyEditing(error)) { this.readOnly = true; this.audio.pause(); }
+        this.render(); setStudyText(this.error, () => studyErrorText(error) + (candidate ? studyText(' 本次變更尚未保存，已暫存在此分頁；請重試保存，或重新載入最新進度。') : '')); this.error.hidden = false;
+        this.retrySave.hidden = !candidate || blocksStudyEditing(error);
       }
     });
   }
@@ -197,11 +200,11 @@ export class PracticePage {
   private async retryPending(): Promise<void> {
     if (!this.pending) return;
     try {
-      if (!(await this.store.acquire(this.attempt.id, this.owner))) throw new Error('另一個分頁正在編輯，請重新載入。');
+      if (!(await this.store.acquire(this.attempt.id, this.owner))) throw new StudyError('editor-busy');
       this.attempt = await this.store.save(this.pending, this.owner); this.pending = null; this.readOnly = false; this.lastClock = performance.now();
       this.error.hidden = true; this.retrySave.hidden = true; this.render();
       if (this.attempt.status === 'submitted') { await this.editor?.release().catch(() => {}); this.editor = null; }
-    } catch (error) { this.error.textContent = (error as Error).message; }
+    } catch (error) { setStudyText(this.error, () => studyErrorText(error)); }
   }
 
   private goTo(index: number): void {
@@ -213,7 +216,7 @@ export class PracticePage {
   private confirmSubmit(): void {
     const remaining = this.scoped().filter((q) => !this.attempt.answers[q.id]).length;
     const title = element('h2', '', '交卷並查看解析？'); title.id = 'submit-heading'; this.confirmDialog.setAttribute('aria-labelledby', title.id);
-    const body = element('p', '', remaining ? `還有 ${remaining} 題未作答，將列為未答題。交卷後答案固定，可另開新練習。` : '交卷後答案固定，可查看完整結果與解析。');
+    const body = element('p', '', () => remaining ? studyText('還有 {count} 題未作答，將列為未答題。交卷後答案固定，可另開新練習。', {count:remaining}) : studyText('交卷後答案固定，可查看完整結果與解析。'));
     this.confirmDialog.replaceChildren(title, body, action('繼續作答', () => this.confirmDialog.close()), action('確認交卷', () => {
       this.confirmDialog.close(); this.perform(async (value) => { await this.ensureReview(); return submitAttempt(value); });
     }, 'study-button primary'));
