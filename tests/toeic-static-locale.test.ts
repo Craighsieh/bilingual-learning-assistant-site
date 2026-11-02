@@ -32,7 +32,7 @@ describe('TOEIC static page language shell', () => {
       const html = await readFile(path.join(site, route, 'index.html'), 'utf8');
       const doc = new DOMParser().parseFromString(html, 'text/html');
       expect(doc.querySelector('.toeic-brand')?.textContent).toBe('TOEIC PrepStation');
-      expect(doc.querySelector('footer .studio-publisher')?.textContent).toContain('CraigTEC Studio');
+      expect(doc.querySelector('footer .studio-publisher')?.textContent).toContain('OneStep Studio');
       expect(doc.querySelector('[data-site-locale]')).not.toBeNull();
       expect([...doc.querySelectorAll<HTMLOptionElement>('[data-site-locale] option')].map(option => option.value)).toEqual(['auto', 'zh-TW', 'ja', 'ko']);
       expect([...doc.scripts].some(script => script.src.endsWith('/dist/toeic-static.js'))).toBe(true);
@@ -69,7 +69,7 @@ describe('TOEIC static page language shell', () => {
     unsubscribe = initializeToeicStatic();
     setSiteLocale('ja');
     expect(document.querySelector('h1')?.textContent).toBe('問題をよりわかりやすくするために');
-    expect(document.title).toBe('TOEIC 問題へのフィードバック｜CraigTEC');
+    expect(document.title).toBe('TOEIC 問題へのフィードバック｜OneStep Studio');
     expect(document.querySelector('meta[name=description]')?.getAttribute('content')).toContain('設問');
     expect(document.getElementById('feedback-form')).toBe(form);
     expect(document.getElementById('feedback-description')).toBe(description);

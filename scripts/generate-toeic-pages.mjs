@@ -41,7 +41,7 @@ function page({ kind, route, content, script = false, hero = '' }) {
 <label class="toeic-locale">${text('locale.label')}<select data-site-locale ${attribute('locale.label', 'aria-label')}><option value="auto">${copy('locale.auto')}</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label>
 </nav></header>
 ${bodyContent}
-<footer class="toeic-footer studio-site-footer"><div class="toeic-shell">${text('footer.copyright')}${text('footer.disclaimer', 'p')}<a class="studio-publisher" href="${base}index.html#projects"><img src="${base}assets/studio/craigtec-studio-icon-v2.svg" width="28" height="28" alt=""><span>CraigTEC Studio</span></a>${text('footer.privacy', 'a', `href="${root}privacy/"`)}${text('nav.feedback', 'a', `href="${root}feedback/"`)}</div></footer>
+<footer class="toeic-footer studio-site-footer"><div class="toeic-shell">${text('footer.copyright')}${text('footer.disclaimer', 'p')}<a class="studio-publisher" href="${base}index.html#projects"><img src="${base}assets/studio/onestep-studio-icon.svg" width="28" height="28" alt=""><span>OneStep Studio</span></a>${text('footer.privacy', 'a', `href="${root}privacy/"`)}${text('nav.feedback', 'a', `href="${root}feedback/"`)}</div></footer>
 <script type="module" src="${base}dist/toeic-static.js"></script>
 ${script ? `<script type="module" src="${base}dist/${scriptFile}"></script>` : ''}</body></html>\n`;
 }

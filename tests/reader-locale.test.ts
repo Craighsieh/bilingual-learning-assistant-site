@@ -39,7 +39,7 @@ it('changes support page language in place while retaining an opened FAQ and foc
   expect(details.open).toBe(true);
   expect(document.activeElement).toBe(active);
   expect(document.querySelector('h1')!.textContent).toBe('자주 묻는 질문');
-  expect(document.title).toContain('CraigTEC');
+  expect(document.title).toContain('OneStep Studio');
 });
 
 it('localizes privacy metadata and explains interface-only preference storage', async () => {

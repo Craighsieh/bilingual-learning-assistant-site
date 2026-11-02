@@ -4,11 +4,11 @@ import { applyPortfolioLocale, readerRedirectTarget } from '../src/portfolio';
 
 const readPage = (path: string): Document => new DOMParser().parseFromString(readFileSync(path, 'utf8'), 'text/html');
 
-describe('CraigTEC portfolio entry', () => {
+describe('OneStep Studio portfolio entry', () => {
   it('offers both real products and working local tools without JavaScript', () => {
     const home = readPage('index.html');
     expect(home.querySelector('h1')?.textContent).toContain('好奇心');
-    expect(home.title).toContain('CraigTEC');
+    expect(home.title).toContain('步步工作室');
     expect(home.querySelector('a[href="dualcue/"]')?.textContent).toContain('DualCue');
     expect(home.querySelector('a[href="toeic/app/"]')?.textContent).toContain('Toeic');
     expect(home.querySelector('a[href="reader.html#reader"]')).not.toBeNull();
@@ -68,11 +68,11 @@ describe('CraigTEC portfolio entry', () => {
       const select = page.querySelector('select');
       const firstLink = page.querySelector('a');
       applyPortfolioLocale('ja', page);
-      expect(page.title).toContain('CraigTEC');
+      expect(page.title).toContain('OneStep Studio');
       expect(page.querySelector('select')).toBe(select);
       expect(page.querySelector('a')).toBe(firstLink);
       expect(page.querySelector('select')?.getAttribute('aria-label')).toBe('サイトの言語');
-      expect(page.querySelector('meta[name="description"]')?.getAttribute('content')).toContain('CraigTEC');
+      expect(page.querySelector('meta[name="description"]')?.getAttribute('content')).toContain('OneStep Studio');
       expect(page.querySelector('h1')?.textContent).toContain(path === 'index.html' ? '日々' : '英語');
       applyPortfolioLocale('ko', page);
       expect(page.querySelector('select')).toBe(select);

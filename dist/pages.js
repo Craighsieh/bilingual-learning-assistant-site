@@ -189,7 +189,7 @@ function mountPage() {
         applyLocale(locale);
         updates.forEach(update => update(locale));
         const copy = metadata(locale);
-        document.title = `${copy.title}｜CraigTEC · DualCue`;
+        document.title = `${copy.title}｜OneStep Studio · DualCue`;
         let description = document.querySelector('meta[name="description"]');
         if (!description) {
             description = document.createElement('meta');

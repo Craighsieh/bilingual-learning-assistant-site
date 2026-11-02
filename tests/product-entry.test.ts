@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { applyPortfolioLocale } from '../src/portfolio';
 const page = (path: string) => new DOMParser().parseFromString(readFileSync(path, 'utf8'), 'text/html');
-const studioIcon = 'assets/studio/craigtec-studio-icon-v2.svg';
+const studioIcon = 'assets/studio/onestep-studio-icon.svg';
 
 describe('direct product entry', () => {
   it('shows the adopted Studio icon on its homepage', () => {
@@ -25,7 +25,7 @@ describe('direct product entry', () => {
       const primaryLinks = [...doc.querySelectorAll('header a, main a')].filter(a => a.getAttribute('href') !== '#main');
       expect(primaryLinks.filter(a => new URL(a.getAttribute('href')!, base).pathname === studioPath), path).toHaveLength(0);
       const publisher = doc.querySelector('footer a.studio-publisher');
-      expect(publisher?.textContent, path).toContain('CraigTEC Studio');
+      expect(publisher?.textContent, path).toContain('OneStep Studio');
       expect(publisher?.querySelector('img')?.getAttribute('src'), path).toContain(studioIcon);
     }
   });

@@ -15,15 +15,15 @@ const value = (key) => {
 const text = (key, tag = 'span', attributes = '') => `<${tag} data-copy="${key}"${attributes ? ` ${attributes}` : ''}>${value(key)}</${tag}>`;
 const arrow = '<span class="ui-arrow" aria-hidden="true"></span>';
 const link = (key, href, className = 'portfolio-text-link', extra = '') => `<a class="${className}" href="${href}" ${extra}>${text(key)}${arrow}</a>`;
-const studioIcon = (base, size = 40) => `<img src="${base}assets/studio/craigtec-studio-icon-v2.svg" width="${size}" height="${size}" alt="">`;
+const studioIcon = (base, size = 40) => `<img src="${base}assets/studio/onestep-studio-icon.svg" width="${size}" height="${size}" alt="">`;
 const productIcons = { dualcue: 'studio/dualcue-character.png', toeic: 'toeic-prepstation-icon.png?v=a690cb64', craigquant: 'studio/craigquant-character.png' };
 const icon = (base, product, size = 64) => `<img src="${base}assets/${productIcons[product]}" width="${size}" height="${size}" alt="${value(`product.${product}.iconAlt`)}" data-copy-alt="product.${product}.iconAlt">`;
 
-const publisher = base => `<a class="studio-publisher" href="${base}index.html">${studioIcon(base, 28)}<span>CraigTEC Studio</span></a>`;
+const publisher = base => `<a class="studio-publisher" href="${base}index.html">${studioIcon(base, 28)}<span>OneStep Studio</span></a>`;
 
 function brand(base, product) {
   return product === 'home'
-    ? `<a class="portfolio-brand" href="${base}index.html" aria-label="CraigTEC Studio">${studioIcon(base)}<strong>CraigTEC <span>Studio</span></strong></a>`
+    ? `<a class="portfolio-brand" href="${base}index.html" aria-label="OneStep Studio">${studioIcon(base)}<strong>OneStep <span>Studio</span></strong></a>`
     : `<a class="portfolio-brand" href="./">${icon(base, product, 40)}${text(`product.${product}.name`, 'strong')}</a>`;
 }
 
@@ -43,7 +43,7 @@ function footer(base, page) {
   const links = page === 'craigquant' ? link('nav.status', '#status') + link('nav.direction', '#direction')
     : page === 'dualcue' ? link('nav.reader', `${base}reader.html#reader`) + link('footer.support', `${base}faq.html`) + link('footer.privacy', `${base}privacy.html`)
     : link('footer.support', `${base}faq.html`) + link('footer.privacy', `${base}privacy.html`) + link('footer.toeicPrivacy', `${base}toeic/privacy/`) + `<a href="https://github.com/Craighsieh" target="_blank" rel="noopener noreferrer">GitHub ${arrow}</a>`;
-  return `<footer class="portfolio-footer"><div class="portfolio-shell"><div class="portfolio-footer-top"><div>${brand(base, page)}${text(page === 'home' ? 'footer.description' : `product.${page}.platform`, 'p')}</div><div class="portfolio-footer-links">${links}</div></div><div class="portfolio-footer-bottom"><span>© 2026 CraigTEC</span>${page === 'home' ? '<span>CRAIGTEC STUDIO</span>' : publisher(base)}</div></div></footer>`;
+  return `<footer class="portfolio-footer"><div class="portfolio-shell"><div class="portfolio-footer-top"><div>${brand(base, page)}${text(page === 'home' ? 'footer.description' : `product.${page}.platform`, 'p')}</div><div class="portfolio-footer-links">${links}</div></div><div class="portfolio-footer-bottom"><span>© 2026 OneStep Studio</span>${page === 'home' ? '<span>ONESTEP STUDIO</span>' : publisher(base)}</div></div></footer>`;
 }
 
 function page(pageName, content) {
@@ -60,7 +60,7 @@ function page(pageName, content) {
     <meta property="og:title" content="${value(`${prefix}.metaTitle`)}" data-copy-content="${prefix}.metaTitle">
     <meta property="og:description" content="${value(`${prefix}.metaDescription`)}" data-copy-content="${prefix}.metaDescription">
     <link rel="canonical" href="${publicBase}${pageName === 'home' ? '' : `${pageName}/`}">
-    <link rel="icon" href="${base}assets/${pageName === 'home' ? 'studio/craigtec-studio-icon-v2.svg' : productIcons[pageName]}" type="${pageName === 'home' ? 'image/svg+xml' : 'image/png'}">
+    <link rel="icon" href="${base}assets/${pageName === 'home' ? 'studio/onestep-studio-icon.svg' : productIcons[pageName]}" type="${pageName === 'home' ? 'image/svg+xml' : 'image/png'}">
     <link rel="stylesheet" href="${base}studio-theme.css">
     <link rel="stylesheet" href="${base}portfolio.css">
   </head>

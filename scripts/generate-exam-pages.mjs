@@ -29,7 +29,7 @@ function renderExamPage(slug) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="${escapeHtml(copy.intro)}">
-    <title>${escapeHtml(copy.title)}｜CraigTEC · DualCue</title>
+    <title>${escapeHtml(copy.title)}｜OneStep Studio · DualCue</title>
     <link rel="canonical" href="${siteOrigin}/${slug}-translation/">
     <link rel="icon" href="../assets/studio/dualcue-character.png" type="image/png">
     <link rel="stylesheet" href="../styles.css">
@@ -45,7 +45,7 @@ function renderExamPage(slug) {
       <p class="exam-disclaimer">${escapeHtml(copy.disclaimer)}</p>${slug === 'toeic' ? '\n      <p><a class="button primary" href="../toeic/">免費 TOEIC 練習與模考 · 600 題</a></p>' : ''}
       <a class="button primary exam-cta" href="../reader.html#reader">${escapeHtml(copy.cta)}</a>
     </article></main>
-    <footer class="studio-site-footer"><div class="shell"><span>© 2026 CraigTEC Studio · DualCue</span><div>${relatedLinks}<a href="https://chromewebstore.google.com/detail/fknpamogppkmlmjpmaomoalbpekjpboc">Chrome Web Store</a><a class="studio-publisher" href="../index.html"><img src="../assets/studio/craigtec-studio-icon-v2.svg" width="28" height="28" alt=""><span>CraigTEC Studio</span></a></div></div></footer>
+    <footer class="studio-site-footer"><div class="shell"><span>© 2026 OneStep Studio · DualCue</span><div>${relatedLinks}<a href="https://chromewebstore.google.com/detail/fknpamogppkmlmjpmaomoalbpekjpboc">Chrome Web Store</a><a class="studio-publisher" href="../index.html"><img src="../assets/studio/onestep-studio-icon.svg" width="28" height="28" alt=""><span>OneStep Studio</span></a></div></div></footer>
     <script type="module" src="../dist/pages.js"></script>
   </body>
 </html>

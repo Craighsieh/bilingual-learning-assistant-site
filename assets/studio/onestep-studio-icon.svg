@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="1024" viewBox="0 0 1024 1024"
+     role="img" aria-labelledby="os-title os-description">
+  <title id="os-title">步步工作室 / OneStep Studio</title>
+  <desc id="os-description">深藍圓角立體徽章上，一座奶油白的連續三階樓梯由左下升向右上；薄荷綠頂階與落在第一階的珊瑚色圓點，象徵一步一步把好奇心做成好用的工具。</desc>
+  <defs>
+    <!-- Shared geometry: all lighting layers use the same silhouettes. -->
+    <path id="ct-base" d="M256 32H768C920 32 992 104 992 256V768C992 920 920 992 768 992H256C104 992 32 920 32 768V256C32 104 104 32 256 32Z"/>
+
+    <linearGradient id="ct-base-color" x1="64" y1="64" x2="960" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E4B8F"/>
+      <stop offset="1" stop-color="#0D2546"/>
+    </linearGradient>
+    <radialGradient id="ct-base-light" cx=".18" cy=".12" r=".92">
+      <stop stop-color="#B8D5F4" stop-opacity=".16"/>
+      <stop offset=".65" stop-color="#B8D5F4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ct-bevel" x1="128" y1="64" x2="880" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DFEDFF" stop-opacity=".62"/>
+      <stop offset=".45" stop-color="#A9C9EF" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#071C43" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="ct-cream" x1="260" y1="340" x2="760" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF5"/>
+      <stop offset=".45" stop-color="#FAF8F2"/>
+      <stop offset="1" stop-color="#D7D3C3"/>
+    </linearGradient>
+    <linearGradient id="ct-mint" x1="540" y1="278" x2="802" y2="346" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8F3DF"/>
+      <stop offset=".52" stop-color="#A6EDCD"/>
+      <stop offset="1" stop-color="#60A994"/>
+    </linearGradient>
+    <radialGradient id="ct-coral" cx=".3" cy=".25" r=".8">
+      <stop stop-color="#FFC0A0"/>
+      <stop offset=".5" stop-color="#F78D75"/>
+      <stop offset="1" stop-color="#C96052"/>
+    </radialGradient>
+
+    <!-- Wide contact shadow + tight AO; scaled with the viewBox. -->
+    <filter id="ct-contact" x="-.35" y="-.35" width="1.7" height="1.8" color-interpolation-filters="sRGB">
+      <feDropShadow dx="8" dy="15" stdDeviation="15" flood-color="#020C20" flood-opacity=".32"/>
+      <feDropShadow dx="3" dy="5" stdDeviation="3" flood-color="#020C20" flood-opacity=".28"/>
+    </filter>
+    <filter id="ct-base-shadow" x="-.15" y="-.15" width="1.3" height="1.35" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#06152E" flood-opacity=".3"/>
+    </filter>
+
+    <!-- Inner shadow and highlight are clipped to SourceAlpha, never painted outside. -->
+    <filter id="ct-clay" x="-.15" y="-.15" width="1.3" height="1.3" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="22" result="ct-height"/>
+      <feDiffuseLighting in="ct-height" surfaceScale="18" diffuseConstant="1.18" lighting-color="#FFFFFF" result="ct-diffuse">
+        <feDistantLight azimuth="225" elevation="50"/>
+      </feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="ct-diffuse" operator="arithmetic" k1=".3" k2=".7" k3="0" k4="0" result="ct-lit-color"/>
+      <feSpecularLighting in="ct-height" surfaceScale="16" specularConstant=".18" specularExponent="12" lighting-color="#FFFFFF" result="ct-specular">
+        <feDistantLight azimuth="225" elevation="50"/>
+      </feSpecularLighting>
+      <feComposite in="ct-specular" in2="SourceAlpha" operator="in" result="ct-soft-gloss"/>
+      <feOffset in="SourceAlpha" dx="-13" dy="-16" result="ct-shadow-offset"/>
+      <feComposite in="SourceAlpha" in2="ct-shadow-offset" operator="out" result="ct-shadow-edge"/>
+      <feGaussianBlur in="ct-shadow-edge" stdDeviation="10" result="ct-shadow-soft"/>
+      <feComposite in="ct-shadow-soft" in2="SourceAlpha" operator="in" result="ct-shadow-mask"/>
+      <feFlood flood-color="#233D3C" flood-opacity=".22"/>
+      <feComposite in2="ct-shadow-mask" operator="in" result="ct-inner-shadow"/>
+      <feOffset in="SourceAlpha" dx="10" dy="12" result="ct-light-offset"/>
+      <feComposite in="SourceAlpha" in2="ct-light-offset" operator="out" result="ct-light-edge"/>
+      <feGaussianBlur in="ct-light-edge" stdDeviation="7" result="ct-light-soft"/>
+      <feComposite in="ct-light-soft" in2="SourceAlpha" operator="in" result="ct-light-mask"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity=".78"/>
+      <feComposite in2="ct-light-mask" operator="in" result="ct-inner-highlight"/>
+      <feMerge>
+        <feMergeNode in="ct-lit-color"/>
+        <feMergeNode in="ct-inner-shadow"/>
+        <feMergeNode in="ct-soft-gloss"/>
+        <feMergeNode in="ct-inner-highlight"/>
+      </feMerge>
+    </filter>
+    <filter id="ct-base-inset" x="-.1" y="-.1" width="1.2" height="1.2" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="-7" dy="-10" result="ct-base-offset"/>
+      <feComposite in="SourceAlpha" in2="ct-base-offset" operator="out" result="ct-base-edge"/>
+      <feGaussianBlur in="ct-base-edge" stdDeviation="7" result="ct-base-soft"/>
+      <feComposite in="ct-base-soft" in2="SourceAlpha" operator="in" result="ct-base-mask"/>
+      <feFlood flood-color="#020B21" flood-opacity=".55"/>
+      <feComposite in2="ct-base-mask" operator="in" result="ct-base-shading"/>
+      <feOffset in="SourceAlpha" dx="12" dy="14" result="ct-base-light-offset"/>
+      <feComposite in="SourceAlpha" in2="ct-base-light-offset" operator="out" result="ct-base-light-edge"/>
+      <feGaussianBlur in="ct-base-light-edge" stdDeviation="8" result="ct-base-light-soft"/>
+      <feComposite in="ct-base-light-soft" in2="SourceAlpha" operator="in" result="ct-base-light-mask"/>
+      <feFlood flood-color="#C0D8FC" flood-opacity=".36"/>
+      <feComposite in2="ct-base-light-mask" operator="in" result="ct-base-highlight"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ct-base-shading"/><feMergeNode in="ct-base-highlight"/></feMerge>
+    </filter>
+
+
+    <!-- One closed volume, with three joined treads; no separated columns. -->
+    <path id="os-volume" d="M262.00,800.00Q244.00,800.00 229.55,789.27L188.45,758.73Q174.00,748.00 174.00,730.00L174.00,612.00Q174.00,594.00 192.00,594.00L338.00,594.00Q356.00,594.00 356.00,576.00L356.00,458.00Q356.00,440.00 374.00,440.00L520.00,440.00Q538.00,440.00 538.00,422.00L538.00,304.00Q538.00,286.00 556.00,286.00L714.00,286.00Q732.00,286.00 746.45,296.73L787.55,327.27Q802.00,338.00 802.00,356.00L802.00,782.00Q802.00,800.00 784.00,800.00Z"/>
+    <clipPath id="os-volume-clip"><use xlink:href="#os-volume"/></clipPath>
+    <linearGradient id="os-riser" x1="174" y1="440" x2="426" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DEDCCF"/><stop offset="1" stop-color="#C5C3B5"/>
+    </linearGradient>
+    <linearGradient id="os-tread" x1="280" y1="438" x2="472" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#FAF8F2"/>
+    </linearGradient>
+    <filter id="os-face-soften" x="-.1" y="-.1" width="1.2" height="1.2" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5"/></filter>
+    <style>
+      /* Gradients and geometry carry the form; broad filters are detail only. */
+      .ct-compact .os-shadow, .ct-compact .os-clay, .ct-compact .os-inset, .ct-compact .os-faces { filter: none; }
+      .ct-compact .os-detail { display: none; }
+      @media (max-width: 48px) {
+        .os-shadow, .os-clay, .os-inset, .os-faces { filter: none; }
+        .os-detail { display: none; }
+      }
+    </style>
+  </defs>
+
+  <g class="os-shadow" filter="url(#ct-base-shadow)">
+    <use xlink:href="#ct-base" class="os-inset" fill="url(#ct-base-color)" filter="url(#ct-base-inset)"/>
+    <use xlink:href="#ct-base" class="os-detail" fill="url(#ct-base-light)"/>
+    <use xlink:href="#ct-base" class="os-detail" fill="none" stroke="url(#ct-bevel)" stroke-width="2"/>
+  </g>
+
+  <!-- Shared shell keeps the staircase visibly continuous at favicon sizes.
+       A shallow upper-left perspective exposes each tread and riser. -->
+  <g transform="translate(10 0)">
+    <g class="os-shadow" filter="url(#ct-contact)">
+      <g class="os-clay" filter="url(#ct-clay)">
+        <use xlink:href="#os-volume" fill="url(#os-riser)"/>
+        <g clip-path="url(#os-volume-clip)">
+          <g class="os-faces" filter="url(#os-face-soften)">
+          <!-- The side is one connected cream mass, never three bars. -->
+          <path d="M244 800V646H426V492H608V338H802V800Z" fill="url(#ct-cream)"/>
+          <!-- All three horizontal walking surfaces share the same depth. -->
+          <path d="M174 594H356L426 646H244Z" fill="url(#os-tread)"/>
+          <path d="M356 440H538L608 492H426Z" fill="url(#os-tread)"/>
+          <path d="M538 286H732L802 338H608Z" fill="url(#ct-mint)"/>
+          <g class="os-detail" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="5" stroke-linecap="round">
+            <path d="M252 648H416M434 494H598"/>
+            <path d="M612 340H790" stroke="#D4F9E9"/>
+          </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <!-- One small step in progress: the sphere touches the first tread. -->
+    <g class="os-shadow" filter="url(#ct-contact)">
+      <circle class="os-clay" cx="290" cy="562" r="52" fill="url(#ct-coral)" filter="url(#ct-clay)"/>
+    </g>
+  </g>
+</svg>

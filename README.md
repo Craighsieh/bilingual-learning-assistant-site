@@ -1,6 +1,6 @@
-# CraigTEC
+# 步步工作室 OneStep Studio
 
-CraigTEC Studio 工作室網站，介紹 DualCue、Toeic 多益考前站與開發中的 CraigQuant，並提供免費 TOEIC 練習。
+步步工作室（OneStep Studio）網站，介紹 DualCue、Toeic 多益考前站與開發中的 CraigQuant，並提供免費 TOEIC 練習。
 
 ## 本機啟動
 
@@ -31,7 +31,7 @@ pnpm verify:toeic-content
 - Toeic 多益考前站：`/toeic/app/`，連至 `/toeic/` 免費題庫、回饋與隱私說明。
 - CraigQuant：`/craigquant/`，介紹開發方向，維持「開發中」。
 
-作品頁以產品自身識別與導覽為主；CraigTEC Studio 圖示與返回入口留在頁尾。工作室首頁使用新版 CT SVG 圖示。
+作品頁以產品自身識別與導覽為主；OneStep Studio 圖示與返回入口留在頁尾。工作室首頁使用 `assets/studio/onestep-studio-icon.svg`（暫用三階臺階圖示，待定稿）。
 
 ## 網站功能
 
