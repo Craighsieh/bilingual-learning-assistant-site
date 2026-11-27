@@ -27,8 +27,8 @@ export function buildFeedbackPayload(draft, reference) {
         throw new Error('回饋編號無效，請重新整理。');
     return {
         _subject: `[DualCue TOEIC 回饋] ${title} · ${reference}`,
-        _url: 'https://craighsieh.github.io/bilingual-learning-assistant-site/toeic/feedback/',
-        _template: 'table', _honey: '',
+        page_url: 'https://craighsieh.github.io/bilingual-learning-assistant-site/toeic/feedback/',
+        _gotcha: '',
         form: `${title}（${draft.formId}）`,
         question: draft.questionNumber === null ? '整份套卷／未指定題號' : `第 ${draft.questionNumber} 題`,
         category: categories[draft.category],

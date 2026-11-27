@@ -30,3 +30,4 @@ The three currently public forms have 162 existing MP3 and 18 PNG (99,340,510 me
 
 - Slice 3 above still says "Seven-form catalog". The public whitelist is three forms only (prac01, mock01, mock02; 600 questions), per the owner narrowing in AC1. The seven-form rights confirmation does not widen the website offering.
 - The feedback route is the anonymous FormSubmit flow in AC8 and DIRECT_FEEDBACK.md; the GitHub issue wording in ACCEPTANCE_SCOPE.json `feedbackScope` is superseded.
+- 2026-11-06: AC8 delivery moved from FormSubmit to Formspree after a sustained provider outage; see DIRECT_FEEDBACK.md.

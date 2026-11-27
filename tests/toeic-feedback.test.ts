@@ -21,22 +21,22 @@ async function mounted(send = vi.fn().mockResolvedValue(undefined), query = 'for
 describe('anonymous feedback payload and delivery',()=>{
   it('whitelists fields, fixes the public URL, preserves text and rejects invalid context',()=>{
     const payload=buildFeedbackPayload(draft,'DC-test');
-    expect(Object.keys(payload).sort()).toEqual(['_subject','_url','_template','_honey','form','question','category','content_version','message','reference'].sort());
-    expect(payload).toMatchObject({form:'模考 1（mock01）',question:'第 101 題',category:'題目表達或品質',message:draft.description.trim(),content_version:'core12_test',reference:'DC-test',_url:'https://craighsieh.github.io/bilingual-learning-assistant-site/toeic/feedback/',_honey:''});
+    expect(Object.keys(payload).sort()).toEqual(['_subject','page_url','_gotcha','form','question','category','content_version','message','reference'].sort());
+    expect(payload).toMatchObject({form:'模考 1（mock01）',question:'第 101 題',category:'題目表達或品質',message:draft.description.trim(),content_version:'core12_test',reference:'DC-test',page_url:'https://craighsieh.github.io/bilingual-learning-assistant-site/toeic/feedback/',_gotcha:''});
     expect(buildFeedbackPayload({...draft,questionNumber:null},'DC-test').question).toContain('整份套卷');
     for(const invalid of [{formId:'old-mock12'},{questionNumber:201},{questionNumber:0},{questionNumber:1.5},{category:'constructor'},{description:'   '},{description:'x'.repeat(1001)}]) expect(()=>buildFeedbackPayload({...draft,...invalid},'DC-test')).toThrow();
   });
-  it.each([true,'true'])('requires an explicit positive acknowledgement: %s',async success=>{
-    const transport=vi.fn().mockResolvedValue({ok:true,json:async()=>({success})});const payload=buildFeedbackPayload(draft,'DC-test');
+  it('requires the service acknowledgement',async()=>{
+    const transport=vi.fn().mockResolvedValue({ok:true,json:async()=>({ok:true,next:'/thanks'})});const payload=buildFeedbackPayload(draft,'DC-test');
     await sendFeedback(payload,transport);expect(transport).toHaveBeenCalledOnce();
     const [url,options]=transport.mock.calls[0]!;
-    expect(url).toBe('https://formsubmit.co/ajax/63c134c5aa56100f0b1a409cf8c25648');
+    expect(url).toMatch(/^https:\/\/formspree\.io\/f\/[A-Za-z0-9_]+$/);
     expect(options).toMatchObject({method:'POST',credentials:'omit',referrerPolicy:'origin',headers:{'Content-Type':'application/json',Accept:'application/json'}});expect(JSON.parse(options.body)).toEqual(payload);
   });
   it.each([
-    {ok:false,json:async()=>({success:true})},{ok:true,json:async()=>({success:'false'})},{ok:true,json:async()=>({success:false})},
+    {ok:false,json:async()=>({ok:true})},{ok:true,json:async()=>({ok:false})},{ok:true,json:async()=>({ok:'true'})},{ok:true,json:async()=>({success:true})},
     {ok:true,json:async()=>({message:'thanks'})},{ok:true,json:async()=>null},{ok:true,json:async()=>{throw new SyntaxError('not JSON')}},
-  ])('rejects HTTP errors, false/missing success and invalid JSON without retry',async response=>{
+  ])('rejects HTTP errors, false/missing acknowledgement and invalid JSON without retry',async response=>{
     const transport=vi.fn().mockResolvedValue(response);await expect(sendFeedback(buildFeedbackPayload(draft,'DC-test'),transport)).rejects.toThrow();expect(transport).toHaveBeenCalledOnce();
   });
   it('bounds stalled requests and response bodies to 20 seconds, aborting without retry',async()=>{

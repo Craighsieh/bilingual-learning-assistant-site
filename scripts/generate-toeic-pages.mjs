@@ -84,13 +84,13 @@ ${text('app.languageNote', 'p', 'class="study-note"')}${text('app.continue', 'a'
 function feedbackContent(catalog) {
   const categories = ['answer', 'explanation', 'audio', 'image', 'wording', 'other'];
   return `<article class="toeic-prose">${text('feedback.eyebrow', 'p', 'class="eyebrow"')}${text('feedback.title', 'h1')}${text('feedback.lead', 'p', 'class="toeic-lead"')}${text('feedback.intro', 'p')}
-<aside id="feedback-privacy" class="feedback-notice">${text('feedback.anonymous', 'strong')}${text('feedback.delivery', 'p')}<p>${text('feedback.privacy')}${text('feedback.policy', 'a', 'href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer"')}</p></aside>
+<aside id="feedback-privacy" class="feedback-notice">${text('feedback.anonymous', 'strong')}${text('feedback.delivery', 'p')}<p>${text('feedback.privacy')}${text('feedback.policy', 'a', 'href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer"')}</p></aside>
 <form id="feedback-form" class="feedback-form" data-content-version="${escape(catalog.contentVersion)}" aria-describedby="feedback-privacy"><div class="feedback-fields">
 <label for="feedback-form-id">${text('feedback.formLabel')}<select id="feedback-form-id" required>${text('feedback.formPlaceholder', 'option', 'value=""')}${catalog.forms.map(form => text(formKey(form.id, 'title'), 'option', `value="${escape(form.id)}"`)).join('')}</select></label>
 <label for="feedback-question">${text('feedback.questionLabel')}<input id="feedback-question" type="number" min="1" max="200" step="1" inputmode="numeric" aria-describedby="feedback-question-help">${text('feedback.questionHelp', 'span', 'id="feedback-question-help" class="study-note"')}</label></div>
 <label for="feedback-category">${text('feedback.categoryLabel')}<select id="feedback-category" required>${text('feedback.categoryPlaceholder', 'option', 'value=""')}${categories.map(category => text(`feedback.category.${category}`, 'option', `value="${category}"`)).join('')}</select></label>
 <label for="feedback-description">${text('feedback.descriptionLabel')}<textarea id="feedback-description" rows="6" required maxlength="1000" aria-describedby="feedback-description-help"></textarea>${text('feedback.descriptionHelp', 'span', 'id="feedback-description-help" class="study-note"')}</label>
-<input id="feedback-website" class="feedback-honey" type="text" name="_honey" autocomplete="off" tabindex="-1" aria-hidden="true"><p id="feedback-error" class="study-error" role="alert" tabindex="-1" hidden></p><p id="feedback-status" class="feedback-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<input id="feedback-website" class="feedback-honey" type="text" name="_gotcha" autocomplete="off" tabindex="-1" aria-hidden="true"><p id="feedback-error" class="study-error" role="alert" tabindex="-1" hidden></p><p id="feedback-status" class="feedback-status" role="status" aria-live="polite" aria-atomic="true"></p>
 <button class="study-button primary" type="submit" disabled>${copy('feedback.submit')}</button><button id="feedback-another" class="study-button" type="button" hidden>${copy('feedback.another')}</button>
 ${text('feedback.submitNote', 'p', 'class="study-note"')}</form><noscript>${text('feedback.noScript', 'p')}</noscript>${text('app.continue', 'a', 'class="study-button" href="../"')}</article>`;
 }
@@ -99,7 +99,7 @@ function privacyContent() {
   const sections = ['saved', 'locale', 'noUpload', 'clear', 'recovery', 'feedback'];
   return `<article class="toeic-prose">${text('privacy.eyebrow', 'p', 'class="eyebrow"')}${text('privacy.title', 'h1')}
 ${sections.map(section => text(`privacy.${section}Title`, 'h2') + text(`privacy.${section}Body`, 'p')).join('')}
-<p>${text('privacy.thirdPartyBody')}${text('feedback.policy', 'a', 'href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer"')}</p>${text('privacy.feedbackDraftBody', 'p')}
+<p>${text('privacy.thirdPartyBody')}${text('feedback.policy', 'a', 'href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer"')}</p>${text('privacy.feedbackDraftBody', 'p')}
 ${text('privacy.productsTitle', 'h2')}${text('privacy.productsBody', 'p')}${text('nav.catalog', 'a', 'class="study-button primary" href="../"')}</article>`;
 }
 
