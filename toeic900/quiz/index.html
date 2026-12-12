@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>多益 900 分高頻陷阱快測｜5 題測出你的盲點｜多益900衝刺</title>
+  <meta name="description" content="3 分鐘、5 題原創多益題，測出 900 分考生最常掉進的陷阱：主詞動詞一致、介係詞與連接詞、易混淆字、未來完成式與 Part 2 聽力陷阱。每題附繁中解析，免註冊。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="多益 900 分高頻陷阱快測：5 題，你能全對嗎？">
+  <meta property="og:description" content="5 題原創題，測出你最容易掉進的多益高分陷阱，每題附繁中解析。">
+  <meta property="og:image" content="https://craighsieh.github.io/bilingual-learning-assistant-site/assets/products/toeic900-icon.png">
+  <link rel="canonical" href="https://craighsieh.github.io/bilingual-learning-assistant-site/toeic900/quiz/">
+  <link rel="icon" href="../../assets/products/toeic900-icon.png" type="image/png">
+  <link rel="stylesheet" href="../../onestep.css">
+  <style>
+    body { background: radial-gradient(circle at 10% 0, #ece9ff 0, transparent 40%), radial-gradient(circle at 100% 30%, #ffe9e3 0, transparent 35%), var(--cream); }
+    .quiz-intro { text-align: center; }
+    .quiz-intro .lead { margin-inline: auto; }
+    .quiz-intro ul { display: inline-grid; gap: 6px; text-align: left; color: var(--muted); padding-left: 1.2em; margin: 0 0 8px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="../"><img src="../../assets/products/toeic900-icon.png" width="36" height="36" alt=""><span><strong>多益900衝刺</strong><small>TOEIC 900 TRAP QUIZ</small></span></a>
+      <nav class="nav" aria-label="主要導覽">
+        <a href="../">認識 App</a>
+        <a href="../../toeic/">免費題庫</a>
+        <a href="../../">步步工作室</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" style="padding-bottom:84px">
+      <div class="shell quiz-wrap">
+
+        <div id="intro" class="quiz-card quiz-intro">
+          <span class="pill pill-coral">免費 · 免註冊 · 約 3 分鐘</span>
+          <h1 style="margin-top:16px;font-size:clamp(30px,5vw,46px)">多益 900 分<br>高頻陷阱快測<span class="en">5 questions. Can you dodge every trap?</span></h1>
+          <p class="lead">700 分到 900 分，差的常常不是實力，而是那幾個一再踩到的陷阱。5 題原創題，看看你會不會中招。</p>
+          <ul>
+            <li>Part 5 文法與字彙陷阱 4 題</li>
+            <li>Part 2 聽力應答陷阱 1 題（以文字呈現）</li>
+            <li>每題作答後立即看繁中解析與陷阱類型</li>
+          </ul>
+          <div class="actions" style="justify-content:center"><button class="btn btn-coral" type="button" id="start">開始快測</button></div>
+          <noscript><p class="note">這個快測需要啟用 JavaScript。也可以直接前往<a href="../../toeic/">免費 TOEIC 練習</a>。</p></noscript>
+        </div>
+
+        <div id="quiz" hidden>
+          <div class="quiz-progress" aria-hidden="true"><span id="bar"></span></div>
+          <div class="quiz-card" aria-live="polite">
+            <div class="quiz-meta">
+              <span class="pill pill-violet" id="part"></span>
+              <span class="note" id="count"></span>
+            </div>
+            <p class="note" id="direction" style="margin-bottom:8px"></p>
+            <p class="quiz-q" id="question" lang="en"></p>
+            <div class="options" id="options" role="group" aria-label="選項"></div>
+            <div class="explain" id="explain" hidden>
+              <span class="pill pill-coral trap" id="trap"></span>
+              <h3 id="verdict"></h3>
+              <div id="explain-body"></div>
+            </div>
+            <div class="quiz-next"><button class="btn btn-primary" type="button" id="next" hidden>下一題</button></div>
+          </div>
+        </div>
+
+        <div id="result" class="quiz-card" hidden tabindex="-1">
+          <p class="eyebrow">你的結果</p>
+          <div class="result-score"><span id="score">0</span> / 5</div>
+          <h2 id="result-title" style="margin-top:14px"></h2>
+          <p id="result-text" style="color:var(--muted)"></p>
+          <ul class="review-list" id="review"></ul>
+          <div class="actions">
+            <a class="btn btn-violet" href="../#notify">多益900衝刺 App 上架通知我</a>
+            <a class="btn btn-mint" href="../../toeic/">免費練習 600 題</a>
+          </div>
+          <div class="actions" style="margin-top:12px">
+            <button class="btn btn-outline btn-small" type="button" id="share">分享給同事考考看</button>
+            <button class="btn btn-outline btn-small" type="button" id="retry">再測一次</button>
+          </div>
+          <p class="note" id="share-status" role="status" style="margin-top:10px"></p>
+          <p class="disclaimer">本快測為原創 TOEIC 風格練習題，僅供自我檢測，結果不換算成多益分數，也不代表官方成績。TOEIC 是 ETS 的註冊商標，本站與 ETS 無隸屬或合作關係。</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div>
+        <a class="brand" href="../../"><img src="../../assets/studio/onestep-studio-icon.svg" width="36" height="36" alt=""><span><strong>步步工作室</strong><small>ONESTEP STUDIO</small></span></a>
+        <p class="note" style="margin-top:12px">題目由步步工作室原創撰寫。</p>
+      </div>
+      <div>
+        <h4>多益900衝刺</h4>
+        <ul>
+          <li><a href="../">認識 App</a></li>
+          <li><a href="../../toeic/">免費 TOEIC 練習</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>步步工作室</h4>
+        <ul>
+          <li><a href="../../">工作室首頁</a></li>
+          <li><a href="mailto:onesteplearning.support@gmail.com">聯絡我們</a></li>
+        </ul>
+      </div>
+      <p class="copy">© 2026 步步工作室 OneStep Studio。</p>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const QUESTIONS = [
+      {
+        part: 'Part 5 · 主詞動詞一致',
+        direction: '選出最適合填入空格的答案。',
+        q: 'A number of applicants for the regional manager position ____ already been invited to a second interview.',
+        options: ['has', 'have', 'having', 'is'],
+        answer: 1,
+        trap: '陷阱：被最近的單數名詞騙',
+        body: [
+          '<b>正解 (B) have。</b>主詞是 <i>a number of applicants</i>（許多應徵者），意思是複數，動詞要用 have。',
+          '很多人看到空格前的 <i>position</i> 是單數就選 has。中間的介系詞片語 <i>for the regional manager position</i> 只是修飾，不影響動詞。',
+          '對比記憶：<i>a number of</i> + 複數名詞 → 複數動詞；<i>the number of</i> + 複數名詞 → 單數動詞（指「數量」）。'
+        ]
+      },
+      {
+        part: 'Part 5 · 介系詞 vs. 連接詞',
+        direction: '選出最適合填入空格的答案。',
+        q: '____ the two-day delay in shipping, the client decided to keep its original order.',
+        options: ['Although', 'Despite', 'However', 'Even though'],
+        answer: 1,
+        trap: '陷阱：意思都對，詞性不對',
+        body: [
+          '<b>正解 (B) Despite。</b>空格後是名詞片語 <i>the two-day delay in shipping</i>，沒有動詞，所以要用介系詞 Despite（儘管）。',
+          '(A) Although、(D) Even though 也是「儘管」，但它們是連接詞，後面要接完整子句，例如 <i>Although the shipment was delayed…</i>。(C) However 是副詞，不能直接接名詞。',
+          '高分技巧：先看空格後面是「名詞片語」還是「子句」，再選詞性，不要只看中文意思。'
+        ]
+      },
+      {
+        part: 'Part 5 · 易混淆字',
+        direction: '選出最適合填入空格的答案。',
+        q: 'Ms. Lin was ____ enough to stay late and help the new hires set up their accounts.',
+        options: ['considerable', 'considerate', 'considering', 'consideration'],
+        answer: 1,
+        trap: '陷阱：長得像，意思差很多',
+        body: [
+          '<b>正解 (B) considerate。</b>considerate 是「體貼的、為人著想的」，用來形容人，符合「留下來幫新人設定帳號」的情境。',
+          '(A) considerable 是「相當大的、可觀的」，用來形容數量或程度，例如 <i>a considerable amount of time</i>。兩個字只差幾個字母，是多益最愛考的組合之一。',
+          '同類常考：<i>economic</i>（經濟的）／<i>economical</i>（省錢的）、<i>reliable</i>（可靠的）／<i>reliant</i>（依賴的）。'
+        ]
+      },
+      {
+        part: 'Part 5 · 時態',
+        direction: '選出最適合填入空格的答案。',
+        q: 'By the time the renovation is completed next spring, the company ____ its current headquarters for over twenty years.',
+        options: ['occupies', 'has occupied', 'will have occupied', 'had occupied'],
+        answer: 2,
+        trap: '陷阱：被現在式的 is completed 誤導',
+        body: [
+          '<b>正解 (C) will have occupied。</b>next spring 表示未來，「到明年春天為止，已經使用超過二十年」要用未來完成式。',
+          '時間副詞子句（by the time、when、once…）要用現在式表示未來，所以子句裡是 <i>is completed</i>，不是 will be completed。很多人看到現在式，就以為主要子句也是現在完成式 (B)。',
+          '口訣：<i>by the time</i> + 現在式 → 主要子句用 <i>will have p.p.</i>；<i>by the time</i> + 過去式 → 主要子句用 <i>had p.p.</i>。'
+        ]
+      },
+      {
+        part: 'Part 2 · 應答問題',
+        direction: '聽力題以文字呈現：選出對問句最適當的回應。',
+        q: '“Who’s handling the catering for Friday’s reception?”',
+        options: ['The food was excellent, thanks.', 'The reception desk is on the first floor.', 'I think Mr. Patel volunteered.'],
+        answer: 2,
+        trap: '陷阱：重複字與聯想字',
+        body: [
+          '<b>正解 (C) I think Mr. Patel volunteered.</b>Who 問「誰」，(C) 用人名回答，最自然。Part 2 的正解也常是這種間接回答。',
+          '(B) 重複了問句裡的 <i>reception</i>，但「接待櫃台」和「歡迎酒會」意思不同，這是典型的「重複字陷阱」。(A) 用 <i>food</i> 呼應 catering，是「聯想字陷阱」，而且時態是過去式，和還沒舉辦的週五活動對不上。',
+          '高分技巧：聽到和題目一樣或相關的字，先提高警覺，那常常是錯誤選項。'
+        ]
+      }
+    ];
+
+    const TIERS = [
+      { min: 5, title: '全對！你有 900 等級的抓陷阱能力', text: '這 5 個高頻陷阱都沒有難倒你。接下來用完整模考驗收穩定度，並留意長篇閱讀的速度。' },
+      { min: 3, title: '離 900 只差臨門一腳', text: '大部分陷阱你都看得出來，但還有一兩種會讓你失分。把答錯的類型集中練到熟，分數最容易往上跳。' },
+      { min: 0, title: '這些陷阱正在偷走你的分數', text: '別擔心，陷阱有固定套路，認得出來就不會再掉進去。從 Part 5 的詞性判斷和 Part 2 的重複字陷阱開始練起。' }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const letters = ['A', 'B', 'C', 'D'];
+    let index = 0;
+    let picks = [];
+
+    function show(id) {
+      ['intro', 'quiz', 'result'].forEach((name) => { $(name).hidden = name !== id; });
+    }
+
+    function render() {
+      const item = QUESTIONS[index];
+      $('part').textContent = item.part;
+      $('count').textContent = `第 ${index + 1} 題，共 ${QUESTIONS.length} 題`;
+      $('direction').textContent = item.direction;
+      $('question').innerHTML = item.q.replace('____', '<span class="blank" aria-label="空格"></span>');
+      $('bar').style.width = `${(index / QUESTIONS.length) * 100}%`;
+      $('explain').hidden = true;
+      $('next').hidden = true;
+      const options = $('options');
+      options.innerHTML = '';
+      item.options.forEach((text, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'option';
+        button.lang = 'en';
+        button.innerHTML = `<b aria-hidden="true">${letters[i]}</b><span>${text}</span>`;
+        button.addEventListener('click', () => choose(i));
+        options.appendChild(button);
+      });
+      options.querySelector('button').focus({ preventScroll: true });
+    }
+
+    function choose(choice) {
+      const item = QUESTIONS[index];
+      picks[index] = choice;
+      const correct = choice === item.answer;
+      [...$('options').children].forEach((button, i) => {
+        button.disabled = true;
+        if (i === item.answer) button.classList.add('correct');
+        else if (i === choice) button.classList.add('wrong');
+      });
+      $('trap').textContent = item.trap;
+      $('verdict').textContent = correct ? '答對了！' : `差一點，正確答案是 (${letters[item.answer]})`;
+      $('explain-body').innerHTML = item.body.map((p) => `<p>${p}</p>`).join('');
+      $('explain').hidden = false;
+      $('bar').style.width = `${((index + 1) / QUESTIONS.length) * 100}%`;
+      $('next').textContent = index === QUESTIONS.length - 1 ? '看結果' : '下一題';
+      $('next').hidden = false;
+      $('next').focus({ preventScroll: true });
+    }
+
+    function finish() {
+      const score = picks.filter((pick, i) => pick === QUESTIONS[i].answer).length;
+      const tier = TIERS.find((t) => score >= t.min);
+      $('score').textContent = score;
+      $('result-title').textContent = tier.title;
+      $('result-text').textContent = tier.text;
+      $('review').innerHTML = QUESTIONS.map((item, i) => {
+        const ok = picks[i] === item.answer;
+        return `<li><span class="mark ${ok ? 'ok' : 'ng'}">${ok ? '✓' : '✗'}</span><span><b>${item.part}</b><br><span class="note">${item.trap}</span></span></li>`;
+      }).join('');
+      show('result');
+      $('result').focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    $('start').addEventListener('click', () => { index = 0; picks = []; show('quiz'); render(); });
+    $('next').addEventListener('click', () => {
+      if (index < QUESTIONS.length - 1) { index += 1; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      else finish();
+    });
+    $('retry').addEventListener('click', () => { index = 0; picks = []; $('share-status').textContent = ''; show('quiz'); render(); });
+    $('share').addEventListener('click', async () => {
+      const url = location.href.split('#')[0].split('?')[0];
+      const text = '多益 900 分高頻陷阱快測，5 題你能全對嗎？';
+      try {
+        if (navigator.share) { await navigator.share({ title: document.title, text, url }); return; }
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        $('share-status').textContent = '已複製連結，貼給朋友或同事吧！';
+      } catch (error) {
+        if (error && error.name === 'AbortError') return;
+        $('share-status').textContent = `複製這個連結分享：${url}`;
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,70 +1,192 @@
 <!doctype html>
-<html lang="zh-Hant">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title data-copy="home.metaTitle">步步工作室｜學習與研究工具</title>
-    <meta name="description" content="步步工作室專注於雙語閱讀、考前練習與研究工具。認識 DualCue、Toeic 多益考前站與開發中的 CraigQuant，直接使用雙語閱讀器與三套免費 TOEIC 練習。" data-copy-content="home.metaDescription">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="步步工作室｜學習與研究工具" data-copy-content="home.metaTitle">
-    <meta property="og:description" content="步步工作室專注於雙語閱讀、考前練習與研究工具。認識 DualCue、Toeic 多益考前站與開發中的 CraigQuant，直接使用雙語閱讀器與三套免費 TOEIC 練習。" data-copy-content="home.metaDescription">
-    <link rel="canonical" href="https://craighsieh.github.io/bilingual-learning-assistant-site/">
-    <link rel="icon" href="assets/studio/onestep-studio-icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="studio-theme.css">
-    <link rel="stylesheet" href="portfolio.css">
-  </head>
-  <body data-portfolio-page="home">
-    <a class="portfolio-skip" href="#main" data-copy="nav.skip">跳到主要內容</a>
-    <header class="portfolio-header"><nav class="portfolio-nav portfolio-shell " aria-label="主要導覽" data-copy-aria-label="nav.aria">
-      <div class="portfolio-nav-links"><a class="portfolio-text-link" href="#projects" ><span data-copy="nav.projects">作品</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-text-link" href="#about" ><span data-copy="nav.about">關於</span><span class="ui-arrow" aria-hidden="true"></span></a></div><a class="portfolio-brand" href="index.html" aria-label="OneStep Studio"><img src="assets/studio/onestep-studio-icon.svg" width="40" height="40" alt=""><strong>OneStep <span>Studio</span></strong></a>
-      <label class="portfolio-locale"><span class="ui-globe" aria-hidden="true"></span><span class="portfolio-sr-only" data-copy="locale.label">網站語言</span><select data-site-locale aria-label="網站語言" data-copy-aria-label="locale.label"><option value="auto" data-copy="locale.auto">跟隨瀏覽器</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label>
-    </nav></header>
-    <main id="main"><section class="studio-hero"><div class="portfolio-shell"><div class="studio-hero-copy"><h1><span data-copy="home.titleLead">把好奇心，</span><span data-copy="home.titleEnd">做成好用的工具。</span></h1><p data-copy="home.intro" class="portfolio-intro">從雙語閱讀、考前練習到市場研究。</p><div class="portfolio-actions"><a class="portfolio-button portfolio-button-primary" href="#projects" ><span data-copy="home.viewProjects">探索作品</span><span class="ui-arrow" aria-hidden="true"></span></a></div></div></div><img class="studio-family" src="assets/studio/hero-family.png" width="2172" height="724" alt="" fetchpriority="high"></section>
-    <section class="portfolio-work portfolio-shell" id="projects"><h2 class="portfolio-sr-only" data-copy="home.projectsTitle">從學習到研究，讓想法成為工具。</h2><div data-showcase>
-    <div class="showcase-tabs" data-product-tabs aria-label="選擇作品" data-copy-aria-label="showcase.label">
-      <button id="tab-dualcue" type="button" data-product-tab="dualcue" aria-controls="panel-dualcue"><img class="" src="assets/studio/dualcue-character.png" width="96" height="96" alt="" decoding="async"><span><strong data-copy="product.dualcue.name">DualCue</strong><small data-copy="product.dualcue.status">擴充功能已上線</small></span></button><button id="tab-toeic" type="button" data-product-tab="toeic" aria-controls="panel-toeic"><img class="" src="assets/studio/toeic-character.png" width="96" height="96" alt="" decoding="async"><span><strong data-copy="product.toeic.name">Toeic 多益考前站</strong><small data-copy="product.toeic.status">App 準備上架</small></span></button><button id="tab-craigquant" type="button" data-product-tab="craigquant" aria-controls="panel-craigquant"><img class="" src="assets/studio/craigquant-character.png" width="96" height="96" alt="" decoding="async"><span><strong data-copy="product.craigquant.name">CraigQuant</strong><small data-copy="product.craigquant.status">開發中</small></span></button>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>步步工作室 OneStep Studio｜語言學習與工作效率 App</title>
+  <meta name="description" content="步步工作室（OneStep Studio）打造語言學習與工作效率工具：PrepStation 多益900衝刺、中英混講語音輸入順口寫 BlendLex、DualCue 雙語閱讀等。一步一步，把學習與工作變輕鬆。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="步步工作室 OneStep Studio">
+  <meta property="og:description" content="一步一步，把學習與工作變輕鬆。多益900衝刺、順口寫 BlendLex 與更多實用工具。">
+  <meta property="og:image" content="https://craighsieh.github.io/bilingual-learning-assistant-site/assets/studio/hero-family.png">
+  <link rel="canonical" href="https://craighsieh.github.io/bilingual-learning-assistant-site/">
+  <link rel="icon" href="assets/studio/onestep-studio-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="onestep.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"OneStep Studio","alternateName":"步步工作室","url":"https://craighsieh.github.io/bilingual-learning-assistant-site/","logo":"https://craighsieh.github.io/bilingual-learning-assistant-site/assets/studio/onestep-studio-icon.svg","email":"onesteplearning.support@gmail.com"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="./" aria-label="步步工作室 OneStep Studio 首頁"><img src="assets/studio/onestep-studio-icon.svg" width="36" height="36" alt=""><span><strong>步步工作室</strong><small>ONESTEP STUDIO</small></span></a>
+      <nav class="nav" aria-label="主要導覽">
+        <a href="#products">作品</a>
+        <a href="#free">免費資源</a>
+        <a href="#about">關於我們</a>
+        <a href="#contact">聯絡</a>
+      </nav>
     </div>
-    <div class="showcase-stage"><canvas data-stage-canvas aria-hidden="true" hidden></canvas>
-    <article id="panel-dualcue" class="showcase-panel portfolio-product-dualcue" data-product-panel="dualcue" aria-labelledby="tab-dualcue">
-      <div class="showcase-top"><div class="showcase-copy"><div class="showcase-identity"><img src="assets/studio/dualcue-character.png" width="64" height="64" alt="DualCue 圖示" data-copy-alt="product.dualcue.iconAlt"><h2 data-copy="product.dualcue.name">DualCue</h2></div>
-        <p data-copy="product.dualcue.status" class="portfolio-status">擴充功能已上線</p>
-        <h3 data-copy="product.dualcue.tagline" class="showcase-title">讓原文與理解，同時在眼前。</h3>
-        <p data-copy="product.dualcue.description" class="showcase-description">翻譯英文網頁與影片字幕，把當下正在看的內容整理成雙語對照。搭配乾淨的閱讀器，專心讀，也方便複製、匯出與列印。</p>
-        <div class="portfolio-actions"><a class="portfolio-button portfolio-button-mint" href="dualcue/" ><span data-copy="product.dualcue.details">認識 DualCue</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-button portfolio-button-outline" href="reader.html#reader" ><span data-copy="tools.readerAction">開啟雙語閱讀器</span><span class="ui-arrow" aria-hidden="true"></span></a></div>
-      </div>
-      <img class="showcase-art" src="assets/studio/dualcue-stage.png" width="540" height="540" alt="" decoding="async"></div>
-      <div class="showcase-flow"><div class="showcase-flow-heading"><span data-copy="showcase.input">從這裡開始</span><span data-copy="showcase.output">讓想法往前一步</span></div>
-      <div class="showcase-flow-row"><p lang="en"><span data-copy="showcase.dualcue.input1">A little learning, every day.</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.dualcue.output1">每天，留一點時間給學習。</span></p></div><div class="showcase-flow-row"><p lang="en"><span data-copy="showcase.dualcue.input2">Read with curiosity.</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.dualcue.output2">帶著好奇心，讀懂原文。</span></p></div><div class="showcase-flow-row"><p lang="en"><span data-copy="showcase.dualcue.input3">Keep what inspires you.</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.dualcue.output3">把喜歡的內容，好好留下。</span></p></div>
-      <p data-copy="showcase.demo" class="showcase-demo-label">流程示意</p></div>
-    </article><article id="panel-toeic" class="showcase-panel portfolio-product-toeic" data-product-panel="toeic" aria-labelledby="tab-toeic">
-      <div class="showcase-top"><div class="showcase-copy"><div class="showcase-identity"><img src="assets/toeic-prepstation-icon.png?v=a690cb64" width="64" height="64" alt="Toeic 多益考前站 App 圖示" data-copy-alt="product.toeic.iconAlt"><h2 data-copy="product.toeic.name">Toeic 多益考前站</h2></div>
-        <p data-copy="product.toeic.status" class="portfolio-status">App 準備上架</p>
-        <h3 data-copy="product.toeic.tagline" class="showcase-title">每一次練習，都讀懂為什麼。</h3>
-        <p data-copy="product.toeic.description" class="showcase-description">完整七個 Part 的聽力與閱讀練習，每題附繁中解題說明。App 準備上架，預計提供兩套練習與 15 套模考；網站可先免費體驗三套、共 600 題。</p>
-        <div class="portfolio-actions"><a class="portfolio-button portfolio-button-mint" href="toeic/app/" ><span data-copy="product.toeic.details">認識 Toeic 多益考前站</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-button portfolio-button-outline" href="toeic/" ><span data-copy="home.startPractice">開始免費練習</span><span class="ui-arrow" aria-hidden="true"></span></a></div>
-      </div>
-      <img class="showcase-art" src="assets/studio/toeic-character.png" width="540" height="540" alt="" decoding="async"></div>
-      <div class="showcase-flow"><div class="showcase-flow-heading"><span data-copy="showcase.input">從這裡開始</span><span data-copy="showcase.output">讓想法往前一步</span></div>
-      <div class="showcase-flow-row"><p ><span data-copy="showcase.toeic.input1">聽力 · 閱讀</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.toeic.output1">依照自己的步調練習</span></p></div><div class="showcase-flow-row"><p ><span data-copy="showcase.toeic.input2">七個 Part · 600 題</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.toeic.output2">英文逐字稿 · 繁中解析</span></p></div><div class="showcase-flow-row"><p ><span data-copy="showcase.toeic.input3">從每一題開始</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.toeic.output3">儲存進度，隨時續答</span></p></div>
-      <p data-copy="showcase.demo" class="showcase-demo-label">流程示意</p></div>
-    </article><article id="panel-craigquant" class="showcase-panel portfolio-product-craigquant" data-product-panel="craigquant" aria-labelledby="tab-craigquant">
-      <div class="showcase-top"><div class="showcase-copy"><div class="showcase-identity"><img src="assets/studio/craigquant-character.png" width="64" height="64" alt="CraigQuant 圖示" data-copy-alt="product.craigquant.iconAlt"><h2 data-copy="product.craigquant.name">CraigQuant</h2></div>
-        <p data-copy="product.craigquant.status" class="portfolio-status">開發中</p>
-        <h3 data-copy="product.craigquant.tagline" class="showcase-title">跨市場觀察與策略研究工作台。</h3>
-        <p data-copy="product.craigquant.description" class="showcase-description">規劃整合 Freeman 與開源 QuantDinger，串起美股、台股與台指期的市場觀察、技術分析及策略回測。目前開發中。</p>
-        <div class="portfolio-actions"><a class="portfolio-button portfolio-button-mint" href="craigquant/" ><span data-copy="product.craigquant.details">認識 CraigQuant</span><span class="ui-arrow" aria-hidden="true"></span></a></div>
-      </div>
-      <img class="showcase-art" src="assets/studio/craigquant-character.png" width="540" height="540" alt="" decoding="async"></div>
-      <div class="showcase-flow"><div class="showcase-flow-heading"><span data-copy="showcase.input">從這裡開始</span><span data-copy="showcase.output">讓想法往前一步</span></div>
-      <div class="showcase-flow-row"><p ><span data-copy="showcase.craigquant.input1">市場觀察</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.craigquant.output1">規劃整合跨市場資料</span></p></div><div class="showcase-flow-row"><p ><span data-copy="showcase.craigquant.input2">策略假設</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.craigquant.output2">規劃連接分析與回測</span></p></div><div class="showcase-flow-row"><p ><span data-copy="showcase.craigquant.input3">研究紀錄</span></p><span class="showcase-flow-connection" aria-hidden="true"></span><p><span data-copy="showcase.craigquant.output3">開發中</span></p></div>
-      <p data-copy="showcase.demo" class="showcase-demo-label">流程示意</p></div>
-    </article>
+  </header>
 
-    </div></div></section>
-    <section class="portfolio-section portfolio-tools"><div class="portfolio-shell"><div class="portfolio-section-heading"><p data-copy="tools.eyebrow" class="portfolio-eyebrow">OPEN &amp; USE</p><h2 data-copy="tools.title">想試試看，從這裡開始。</h2></div><div class="portfolio-tool-grid"><article class="portfolio-tool"><span class="portfolio-tool-number" aria-hidden="true">01</span><h3 data-copy="tools.readerTitle">雙語閱讀器</h3><p data-copy="tools.readerDescription">在桌面 Chrome 搭配 DualCue 擴充功能，把公開文章與現有英文字幕整理成雙語內容。</p><a class="portfolio-text-link" href="reader.html#reader" ><span data-copy="tools.readerAction">開啟雙語閱讀器</span><span class="ui-arrow" aria-hidden="true"></span></a></article><article class="portfolio-tool"><span class="portfolio-tool-number" aria-hidden="true">02</span><h3 data-copy="tools.practiceTitle">免費 TOEIC 練習</h3><p data-copy="tools.practiceDescription">練習 1、模考 1 與模考 2，共 600 題。免註冊、每題附繁中解題說明，支援聽力重播與本機續答。</p><a class="portfolio-text-link" href="toeic/" ><span data-copy="tools.practiceAction">進入免費題庫</span><span class="ui-arrow" aria-hidden="true"></span></a><div><a class="portfolio-quiet-link" href="toeic/feedback/" ><span data-copy="tools.feedbackAction">TOEIC 題目回饋</span><span class="ui-arrow" aria-hidden="true"></span></a></div></article></div></div></section>
-    <section class="portfolio-guides portfolio-shell" id="exams"><div><h2 data-copy="guides.title">用真實英文，補充考試練習。</h2><p data-copy="guides.intro">把平常閱讀的文章與影片，變成自己的雙語學習材料。</p></div><div class="portfolio-guide-links"><a class="exam-nav" href="toefl-translation/" data-i18n="nav.exams"><span data-copy="guides.toefl">TOEFL 托福學習</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-text-link" href="ielts-translation/" ><span data-copy="guides.ielts">IELTS 雅思學習</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-text-link" href="toeic-translation/" ><span data-copy="guides.toeic">TOEIC 多益學習</span><span class="ui-arrow" aria-hidden="true"></span></a></div></section>
-    <section class="portfolio-section portfolio-about" id="about"><div class="portfolio-shell"><div class="portfolio-about-layout"><div><p data-copy="about.eyebrow" class="portfolio-eyebrow">ABOUT THE STUDIO</p><h2 data-copy="about.title">從實際需求出發，把使用細節做好。</h2></div><div><p data-copy="about.body">步步工作室是一支四人的小型產品開發團隊。我們關注學習、工作與生活中的實際需求，把值得解決的小問題，逐步做成實用的 App 與數位工具。</p><p data-copy="about.collaboration">受阿米巴經營啟發，我們依產品需要組成專案小組，結合企劃、內容、設計與技術，從一個想法開始，一起把使用細節做好。</p><a class="portfolio-text-link" href="https://github.com/Craighsieh" target="_blank" rel="noopener noreferrer"><span data-copy="about.github">查看 GitHub</span><span class="ui-arrow" aria-hidden="true"></span></a></div></div><ul class="portfolio-team" aria-label="團隊分工" data-copy-aria-label="about.teamLabel"><li><h3 data-copy="about.team.lead.role">工作室負責人</h3><p data-copy="about.team.lead.body">產品方向、專案統籌與市場合作。</p></li><li><h3 data-copy="about.team.engineer.role">全職軟體工程師</h3><p data-copy="about.team.engineer.body">功能開發、技術整合與維護。</p></li><li><h3 data-copy="about.team.planning.role">全職產品企劃與內容研究</h3><p data-copy="about.team.planning.body">需求整理、功能規劃與各專案的內容研究。</p></li><li><h3 data-copy="about.team.design.role">遠距半職產品設計師</h3><p data-copy="about.team.design.body">介面、操作流程與視覺設計。</p></li></ul></div></section></main>
-    <footer class="portfolio-footer"><div class="portfolio-shell"><div class="portfolio-footer-top"><div><a class="portfolio-brand" href="index.html" aria-label="OneStep Studio"><img src="assets/studio/onestep-studio-icon.svg" width="40" height="40" alt=""><strong>OneStep <span>Studio</span></strong></a><p data-copy="footer.description">為學習與研究，打造實用的數位工具。</p></div><div class="portfolio-footer-links"><a class="portfolio-text-link" href="faq.html" ><span data-copy="footer.support">FAQ／支援</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-text-link" href="privacy.html" ><span data-copy="footer.privacy">DualCue 隱私</span><span class="ui-arrow" aria-hidden="true"></span></a><a class="portfolio-text-link" href="toeic/privacy/" ><span data-copy="footer.toeicPrivacy">TOEIC 隱私</span><span class="ui-arrow" aria-hidden="true"></span></a><a href="https://github.com/Craighsieh" target="_blank" rel="noopener noreferrer">GitHub <span class="ui-arrow" aria-hidden="true"></span></a></div></div><div class="portfolio-footer-bottom"><span>© 2026 OneStep Studio</span><span>ONESTEP STUDIO</span></div></div></footer>
-    <script type="module" src="dist/portfolio.js"></script>
-  </body>
+  <main id="main">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow">OneStep Studio · 步步工作室</p>
+          <h1>一步一步，<br>把學習與工作變輕鬆。<span class="en">Small steps. Useful tools. Every day.</span></h1>
+          <p class="lead">我們是一支小型產品團隊，從真實的需求出發，打造語言學習與工作效率 App。不追求大而全，只把每一個細節做到好用。</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#products">看看我們的作品</a>
+            <a class="btn btn-outline" href="toeic900/quiz/">挑戰多益 900 陷阱快測 →</a>
+          </div>
+        </div>
+        <img class="hero-art" src="assets/studio/hero-family.png" width="2172" height="724" alt="步步工作室作品角色：多益、雙語閱讀與研究工具的吉祥物" fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="products" class="band">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">Featured · 主打作品</p>
+          <h2>現在最值得試試的兩款</h2>
+          <p>一款陪你衝刺多益高分，一款讓中英夾雜的話也能一次打對。</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="product product-toeic">
+            <header>
+              <img src="assets/products/toeic900-icon.png" width="64" height="64" alt="多益900衝刺 App 圖示">
+              <div><h3>PrepStation 多益900衝刺</h3><span class="pill pill-violet">iPhone · 準備上架</span></div>
+            </header>
+            <p class="tagline">以 900 分為目標，從弱點開始練。</p>
+            <ul>
+              <li>30 題程度診斷，看預估分數區間與目標差距</li>
+              <li>Part 1–7 弱點練習＋15 套完整模考</li>
+              <li>答錯自動收進錯題本，依目標分建議複習順序</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn-violet btn-small" href="toeic900/">認識多益900衝刺</a>
+              <a class="btn btn-outline btn-small" href="toeic900/quiz/">5 題陷阱快測</a>
+            </div>
+          </article>
+          <article class="product product-blendlex">
+            <header>
+              <img src="assets/products/blendlex-icon.png" width="64" height="64" alt="順口寫 BlendLex App 圖示">
+              <div><h3>順口寫 BlendLex</h3><span class="pill">Mac · iPhone · 搶先體驗募集中</span></div>
+            </header>
+            <p class="tagline">中英夾雜，照樣說得順、打得對。</p>
+            <ul>
+              <li>台灣華語＋英文混講的語音輸入</li>
+              <li>品牌拼法、型號、訂單號、金額與日期照你說的保留</li>
+              <li>先給你看可編輯草稿，確認後才插入，不會自動送出</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn-forest btn-small" href="blendlex/">認識順口寫</a>
+              <a class="btn btn-outline btn-small" href="mailto:onesteplearning.support@gmail.com?subject=%E9%A0%86%E5%8F%A3%E5%AF%AB%20BlendLex%20%E6%90%B6%E5%85%88%E9%AB%94%E9%A9%97%E7%94%B3%E8%AB%8B">加入搶先體驗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-top:72px">
+          <p class="eyebrow">More · 更多作品</p>
+          <h2>其他作品</h2>
+        </div>
+        <div class="grid grid-4">
+          <a class="card mini" href="dualcue/"><img src="assets/studio/dualcue-character.png" width="52" height="52" alt=""><div><h3>DualCue</h3><p>英文網頁與影片字幕的雙語對照閱讀。<br><span class="pill">Chrome 擴充已上線</span></p></div></a>
+          <a class="card mini" href="wset/"><img src="assets/studio/onestep-studio-icon.svg" width="52" height="52" alt=""><div><h3>WSET PrepStation</h3><p>WSET Level 2／3 葡萄酒備考：課程、原創題與模考。<br><span class="pill pill-gray">iPhone · iPad</span></p></div></a>
+          <a class="card mini" href="velvetdawn/"><img src="assets/studio/onestep-studio-icon.svg" width="52" height="52" alt=""><div><h3>心動英語</h3><p>全語音戀愛故事，邊玩邊聽懂道地美式連音。<br><span class="pill pill-gray">iPhone</span></p></div></a>
+          <a class="card mini" href="craigquant/"><img src="assets/studio/craigquant-character.png" width="52" height="52" alt=""><div><h3>CraigQuant</h3><p>跨市場觀察與策略研究工作台。<br><span class="pill pill-gray">開發中</span></p></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="free">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">Free · 免費資源</p>
+          <h2>不用註冊，現在就能用</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="icon" aria-hidden="true">🎯</div>
+            <h3>多益 900 分 5 題陷阱快測</h3>
+            <p>3 分鐘測出你最容易掉進的高分陷阱，每題附繁中解析。</p>
+            <div class="actions"><a class="btn btn-coral btn-small" href="toeic900/quiz/">開始快測</a></div>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">📝</div>
+            <h3>免費 TOEIC 練習 600 題</h3>
+            <p>練習 1、模考 1～2，完整七個 Part，含聽力音訊與繁中解析。</p>
+            <div class="actions"><a class="btn btn-mint btn-small" href="toeic/">進入免費題庫</a></div>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">📖</div>
+            <h3>雙語閱讀器</h3>
+            <p>搭配 DualCue，把英文文章與字幕整理成中英對照，方便複製與列印。</p>
+            <div class="actions"><a class="btn btn-outline btn-small" href="reader.html#reader">開啟閱讀器</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="band">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">About · 關於步步工作室</p>
+          <h2>從實際需求出發，把使用細節做好。</h2>
+          <p>步步工作室是一支四人的小型產品團隊，關注學習、工作與生活中的實際需求，把值得解決的小問題，逐步做成好用的 App 與數位工具。我們的作品服務台灣、日本與韓國的使用者。</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"><div class="icon" aria-hidden="true">✍️</div><h3>原創內容</h3><p>題目、課程與解析由團隊原創撰寫並多重審查，不搬運官方試題。</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">🔒</div><h3>隱私優先</h3><p>學習紀錄盡量只存在你的裝置；需要雲端處理時，事前清楚說明。</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">👣</div><h3>照自己的步調</h3><p>每天一小步也算數。我們把工具做得輕巧，讓你隨時拿起來就能用。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="shell">
+        <div class="cta cta-ink">
+          <div>
+            <h2>有問題、合作提案或使用回饋？</h2>
+            <p>歡迎寫信給我們，每一封都會親自閱讀。<br><span lang="en">Questions or partnership ideas? We'd love to hear from you.</span></p>
+          </div>
+          <a class="btn btn-mint" href="mailto:onesteplearning.support@gmail.com">onesteplearning.support@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div>
+        <a class="brand" href="./"><img src="assets/studio/onestep-studio-icon.svg" width="36" height="36" alt=""><span><strong>步步工作室</strong><small>ONESTEP STUDIO</small></span></a>
+        <p class="note" style="margin-top:12px">一步一步，把學習與工作變輕鬆。</p>
+      </div>
+      <div>
+        <h4>作品</h4>
+        <ul>
+          <li><a href="toeic900/">多益900衝刺</a></li>
+          <li><a href="blendlex/">順口寫 BlendLex</a></li>
+          <li><a href="dualcue/">DualCue</a></li>
+          <li><a href="wset/">WSET PrepStation</a></li>
+          <li><a href="velvetdawn/">心動英語</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>資源與支援</h4>
+        <ul>
+          <li><a href="toeic900/quiz/">多益 900 陷阱快測</a></li>
+          <li><a href="toeic/">免費 TOEIC 練習</a></li>
+          <li><a href="faq.html">FAQ／支援</a></li>
+          <li><a href="toefl-translation/">TOEFL 托福學習指南</a></li>
+          <li><a href="ielts-translation/">IELTS 雅思學習指南</a></li>
+          <li><a href="toeic-translation/">TOEIC 多益學習指南</a></li>
+          <li><a href="toeic/privacy/">TOEIC 隱私說明</a></li>
+          <li><a href="privacy.html">DualCue 隱私</a></li>
+        </ul>
+      </div>
+      <p class="copy">© 2026 步步工作室 OneStep Studio。TOEIC 為 ETS 的註冊商標，本站內容與 ETS 無隸屬或合作關係。</p>
+    </div>
+  </footer>
+</body>
 </html>

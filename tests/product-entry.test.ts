@@ -7,7 +7,7 @@ const studioIcon = 'assets/studio/onestep-studio-icon.svg';
 describe('direct product entry', () => {
   it('shows the adopted Studio icon on its homepage', () => {
     const home = page('index.html');
-    expect(home.querySelector('header .portfolio-brand img')?.getAttribute('src')).toBe(studioIcon);
+    expect(home.querySelector('header .brand img')?.getAttribute('src')).toBe(studioIcon);
     expect(home.querySelector('link[rel="icon"]')?.getAttribute('href')).toBe(studioIcon);
   });
   it('keeps every direct product entry inside its own navigation, with Studio secondary in the footer', () => {

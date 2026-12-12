@@ -14,7 +14,6 @@ function page(path: string): string {
 describe('exam-search landing pages', () => {
   it('keeps the exam-learning navigation available on every public page', () => {
     const publicPages = [
-      'index.html',
       'faq.html',
       'privacy.html',
       ...exams.map((exam) => `${exam}-translation/index.html`),

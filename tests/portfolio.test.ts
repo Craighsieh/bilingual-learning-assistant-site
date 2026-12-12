@@ -7,15 +7,16 @@ const readPage = (path: string): Document => new DOMParser().parseFromString(rea
 describe('OneStep Studio portfolio entry', () => {
   it('offers both real products and working local tools without JavaScript', () => {
     const home = readPage('index.html');
-    expect(home.querySelector('h1')?.textContent).toContain('好奇心');
+    expect(home.querySelector('h1')?.textContent).toContain('一步一步');
     expect(home.title).toContain('步步工作室');
     expect(home.querySelector('a[href="dualcue/"]')?.textContent).toContain('DualCue');
-    expect(home.querySelector('a[href="toeic/app/"]')?.textContent).toContain('Toeic');
+    expect(home.querySelector('a[href="toeic900/"]')?.textContent).toContain('多益900衝刺');
+    expect(home.querySelector('a[href="blendlex/"]')?.textContent).toContain('順口寫');
+    expect(home.querySelector('a[href="toeic900/quiz/"]')).not.toBeNull();
     expect(home.querySelector('a[href="reader.html#reader"]')).not.toBeNull();
     expect(home.querySelector('a[href="toeic/"]')).not.toBeNull();
-    expect(home.querySelector('#exams')).not.toBeNull();
     expect(home.querySelector('#about')).not.toBeNull();
-    expect(home.querySelector('a[href="https://github.com/Craighsieh"]')).not.toBeNull();
+    expect(home.querySelector('script')?.getAttribute('type')).toBe('application/ld+json');
     expect(home.body.innerHTML).not.toContain('studio.html');
   });
 
@@ -33,9 +34,7 @@ describe('OneStep Studio portfolio entry', () => {
 
   it('introduces CraigQuant as a project in development without offering public access', () => {
     const home = readPage('index.html');
-    const card = home.querySelector('.portfolio-product-craigquant');
-    expect(card?.querySelector('[data-copy="product.craigquant.status"]')?.textContent).toBe('開發中');
-    expect(card?.querySelector('a')?.getAttribute('href')).toBe('craigquant/');
+    expect(home.querySelector('a[href="craigquant/"]')?.textContent).toContain('開發中');
 
     const product = readPage('craigquant/index.html');
     expect(product.querySelector('h1')?.textContent).toBe('CraigQuant');
@@ -63,7 +62,7 @@ describe('OneStep Studio portfolio entry', () => {
   });
 
   it('switches every page to Japanese and Korean without rebuilding focused controls', () => {
-    for (const path of ['index.html', 'dualcue/index.html']) {
+    for (const path of ['dualcue/index.html']) {
       const page = readPage(path);
       const select = page.querySelector('select');
       const firstLink = page.querySelector('a');
@@ -85,7 +84,7 @@ describe('OneStep Studio portfolio entry', () => {
   });
 
   it('keeps a focused language selector and selected value during in-place translation', () => {
-    document.body.innerHTML = readPage('index.html').body.innerHTML;
+    document.body.innerHTML = readPage('dualcue/index.html').body.innerHTML;
     const select = document.querySelector('select')!;
     select.value = 'ja';
     select.focus();

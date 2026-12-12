@@ -127,6 +127,6 @@ function craigquantContent() {
 
 await mkdir(path.join(site, 'dualcue'), { recursive: true });
 await mkdir(path.join(site, 'craigquant'), { recursive: true });
-await writeFile(path.join(site, 'index.html'), page('home', homeContent()));
+// index.html is now the hand-written OneStep Studio homepage (see onestep.css); do not regenerate it here.
 await writeFile(path.join(site, 'dualcue/index.html'), page('dualcue', dualcueContent()));
 await writeFile(path.join(site, 'craigquant/index.html'), page('craigquant', craigquantContent()));
