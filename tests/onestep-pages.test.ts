@@ -9,6 +9,8 @@ describe('OneStep Studio marketing pages', () => {
     ['blendlex/index.html', 'blendlex/', '順口寫'],
     ['toeic900/index.html', 'toeic900/', '多益900衝刺'],
     ['toeic900/quiz/index.html', 'toeic900/quiz/', '陷阱快測'],
+    ['toeic900/support/index.html', 'toeic900/support/', '客服'],
+    ['toeic900/privacy/index.html', 'toeic900/privacy/', '隱私權政策'],
   ])('%s is canonical, styled and returns to the studio', (path, slug, name) => {
     const page = readPage(path);
     expect(page.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(base + slug);
@@ -25,6 +27,17 @@ describe('OneStep Studio marketing pages', () => {
       expect(text, path).toMatch(/原創/);
     }
     expect(readPage('toeic900/quiz/index.html').body.textContent).toContain('不換算成多益分數');
+  });
+
+  it('gives the App Store support and privacy pages a contact address in every store language', () => {
+    for (const path of ['toeic900/support/index.html', 'toeic900/privacy/index.html']) {
+      const page = readPage(path);
+      expect(page.querySelector('a[href^="mailto:onesteplearning.support@gmail.com"]'), path).not.toBeNull();
+      for (const lang of ['zh-Hant', 'en', 'ja', 'ko']) expect(page.querySelector(`section[lang="${lang}"]`), `${path} ${lang}`).not.toBeNull();
+    }
+    const landing = readPage('toeic900/index.html');
+    expect(landing.querySelector('a[href="support/"]')).not.toBeNull();
+    expect(landing.querySelector('a[href="privacy/"]')).not.toBeNull();
   });
 
   it('ships five quiz questions whose answers point at a real option', () => {
