@@ -179,7 +179,7 @@ export function renderResult(attempt, review, appHref) {
     root.append(parts);
     const cta = element('div', 'result-app');
     const appIcon = element('img', 'result-app-icon');
-    appIcon.src = new URL('../../assets/toeic-prepstation-icon.png?v=a690cb64', appHref).href;
+    appIcon.src = new URL('../../assets/toeic-prepstation-icon.png?v=98570bf3', appHref).href;
     setStudyAttribute(appIcon, 'alt', 'Toeic 多益考前站 App 圖示');
     appIcon.width = 52;
     appIcon.height = 52;

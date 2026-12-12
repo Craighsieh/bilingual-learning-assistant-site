@@ -42,7 +42,7 @@ body:is([data-reader-page], [data-page], .toeic-page) {
   white-space: nowrap;
 }
 .studio-site-header .toeic-brand { gap: 10px; }
-.studio-site-header .toeic-brand img { width: 30px; height: 30px; }
+.studio-site-header .toeic-brand img { width: 30px; height: 30px; border-radius: 22.5%; }
 .studio-site-header .toeic-brand strong { font-size: 21px; }
 .studio-site-header .toeic-brand > span {
   color: var(--studio-muted);
@@ -304,6 +304,7 @@ body[data-reader-page] .document-tools button { min-height: 44px; border: 1px so
 .toeic-page .studio-app-layout .app-intro { max-width: none; margin: 0; padding: 0; border: 0; background: transparent; }
 .studio-app-scene { grid-column: 2; grid-row: 1; align-self: start; margin-top: 70px; pointer-events: none; }
 .studio-app-scene img { display: block; width: 100%; height: auto; }
+.studio-app-icon-art { max-width: 360px !important; border-radius: 22.5%; box-shadow: 0 30px 60px -28px rgba(27, 36, 92, .55); }
 
 @media (max-width: 1100px) {
   .studio-site-header :is(.shell, .toeic-shell) { gap: 10px 18px; }

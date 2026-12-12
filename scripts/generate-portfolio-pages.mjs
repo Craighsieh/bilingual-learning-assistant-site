@@ -16,7 +16,7 @@ const text = (key, tag = 'span', attributes = '') => `<${tag} data-copy="${key}"
 const arrow = '<span class="ui-arrow" aria-hidden="true"></span>';
 const link = (key, href, className = 'portfolio-text-link', extra = '') => `<a class="${className}" href="${href}" ${extra}>${text(key)}${arrow}</a>`;
 const studioIcon = (base, size = 40) => `<img src="${base}assets/studio/onestep-studio-icon.svg" width="${size}" height="${size}" alt="">`;
-const productIcons = { dualcue: 'studio/dualcue-character.png', toeic: 'toeic-prepstation-icon.png?v=a690cb64', craigquant: 'studio/craigquant-character.png' };
+const productIcons = { dualcue: 'studio/dualcue-character.png', toeic: 'toeic-prepstation-icon.png?v=98570bf3', craigquant: 'studio/craigquant-character.png' };
 const icon = (base, product, size = 64) => `<img src="${base}assets/${productIcons[product]}" width="${size}" height="${size}" alt="${value(`product.${product}.iconAlt`)}" data-copy-alt="product.${product}.iconAlt">`;
 
 const publisher = base => `<a class="studio-publisher" href="${base}index.html">${studioIcon(base, 28)}<span>OneStep Studio</span></a>`;

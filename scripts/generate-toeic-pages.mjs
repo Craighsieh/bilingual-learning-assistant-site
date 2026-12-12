@@ -33,10 +33,10 @@ function page({ kind, route, content, script = false, hero = '' }) {
   const bodyContent = kind === 'app' ? `<div class="studio-app-layout">${hero}${main}</div>` : `${hero}${main}`;
   return `<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${text(`title.${kind}`, 'title')}
-<meta name="description" ${attribute(`description.${kind}`, 'content')}><link rel="canonical" href="${origin}${route}"><link rel="icon" type="image/png" href="${base}assets/toeic-prepstation-icon.png?v=a690cb64"><link rel="stylesheet" href="${base}styles.css"><link rel="stylesheet" href="${base}toeic.css"><link rel="stylesheet" href="${base}studio-theme.css"></head>
+<meta name="description" ${attribute(`description.${kind}`, 'content')}><link rel="canonical" href="${origin}${route}"><link rel="icon" type="image/png" href="${base}assets/toeic-prepstation-icon.png?v=98570bf3"><link rel="stylesheet" href="${base}styles.css"><link rel="stylesheet" href="${base}toeic.css"><link rel="stylesheet" href="${base}studio-theme.css"></head>
 <body class="toeic-page" data-toeic-page="${pageKind}" data-toeic-root="${root}">${text('skip', 'a', 'class="toeic-skip" href="#toeic-root"')}
 <header class="toeic-header studio-site-header"><nav class="toeic-shell" ${attribute('nav.label', 'aria-label')}>
-<a class="toeic-brand" href="${root}app/"><img src="${base}assets/toeic-prepstation-icon.png?v=a690cb64" width="40" height="40" alt=""><strong>TOEIC PrepStation</strong></a>
+<a class="toeic-brand" href="${root}app/"><img src="${base}assets/toeic-prepstation-icon.png?v=98570bf3" width="40" height="40" alt=""><strong>TOEIC PrepStation</strong></a>
 <div class="toeic-nav">${text('nav.catalog', 'a', `href="${root}"`)}${text('nav.app', 'a', `href="${root}app/"`)}${text('nav.feedback', 'a', `href="${root}feedback/"`)}${text('nav.privacy', 'a', `href="${root}privacy/"`)}</div>
 <label class="toeic-locale">${text('locale.label')}<select data-site-locale ${attribute('locale.label', 'aria-label')}><option value="auto">${copy('locale.auto')}</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label>
 </nav></header>
@@ -47,7 +47,7 @@ ${script ? `<script type="module" src="${base}dist/${scriptFile}"></script>` : '
 }
 
 function appIcon(base, className, size) {
-  return `<img class="${className}" src="${base}assets/toeic-prepstation-icon.png?v=a690cb64" width="${size}" height="${size}" ${attribute('icon.alt', 'alt')}>`;
+  return `<img class="${className}" src="${base}assets/toeic-prepstation-icon.png?v=98570bf3" width="${size}" height="${size}" ${attribute('icon.alt', 'alt')}>`;
 }
 
 function catalogHero() {
@@ -58,11 +58,11 @@ ${text('hero.eyebrow', 'p', 'class="eyebrow"')}${text('hero.title', 'h1')}
 <div class="toeic-trust">${text('hero.noAccount')}${text('hero.noExtension')}${text('hero.reviewLanguage')}</div>
 ${text('hero.start', 'a', 'class="study-button primary" href="practice/?form=prac01"')}${text('hero.app', 'a', 'class="study-button" href="app/"')}
 <div class="hero-stats"><span><strong>1</strong>${text('hero.practice')}</span><span><strong>2</strong>${text('hero.mocks')}</span><span><strong>7</strong>${text('hero.parts')}</span></div>
-</div><div class="studio-catalog-art" aria-hidden="true"><img src="../assets/studio/toeic-character.png" width="640" height="640" alt="" decoding="async"></div></div></section>`;
+</div><div class="studio-catalog-art" aria-hidden="true"><img class="studio-app-icon-art" src="../assets/toeic-prepstation-icon.png?v=98570bf3" width="640" height="640" alt="" decoding="async"></div></div></section>`;
 }
 
 function appScene() {
-  return '<div class="studio-app-scene" aria-hidden="true"><img src="../../assets/studio/toeic-character.png" width="640" height="640" alt="" decoding="async"></div>';
+  return '<div class="studio-app-scene" aria-hidden="true"><img class="studio-app-icon-art" src="../../assets/toeic-prepstation-icon.png?v=98570bf3" width="640" height="640" alt="" decoding="async"></div>';
 }
 
 function catalogFallback(catalog) {
