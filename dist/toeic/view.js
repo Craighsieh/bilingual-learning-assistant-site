@@ -180,10 +180,10 @@ export function renderResult(attempt, review, appHref) {
     const cta = element('div', 'result-app');
     const appIcon = element('img', 'result-app-icon');
     appIcon.src = new URL('../../assets/toeic-prepstation-icon.png?v=98570bf3', appHref).href;
-    setStudyAttribute(appIcon, 'alt', 'Toeic 多益考前站 App 圖示');
+    setStudyAttribute(appIcon, 'alt', 'PrepStation 多益900衝刺 App 圖示');
     appIcon.width = 52;
     appIcon.height = 52;
-    cta.append(appIcon, element('p', '', '想繼續練完整題庫？認識 Toeic 多益考前站，App 規劃提供兩套完整練習與 15 套模擬考題。'), link('認識 TOEIC PrepStation', appHref, 'study-button'));
+    cta.append(appIcon, element('p', '', '想繼續練完整題庫？認識 PrepStation 多益900衝刺，App 規劃提供兩套完整練習與 15 套模擬考題。'), link('認識 PrepStation 多益900衝刺', appHref, 'study-button'));
     root.append(cta);
     return root;
 }

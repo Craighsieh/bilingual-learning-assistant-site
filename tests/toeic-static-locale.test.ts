@@ -31,7 +31,7 @@ describe('TOEIC static page language shell', () => {
     for (const route of ['toeic/', 'toeic/practice/', 'toeic/app/', 'toeic/privacy/', 'toeic/feedback/']) {
       const html = await readFile(path.join(site, route, 'index.html'), 'utf8');
       const doc = new DOMParser().parseFromString(html, 'text/html');
-      expect(doc.querySelector('.toeic-brand')?.textContent).toBe('TOEIC PrepStation');
+      expect(doc.querySelector('.toeic-brand')?.textContent).toBe('PrepStation: TOEIC 900');
       expect(doc.querySelector('footer .studio-publisher')?.textContent).toContain('OneStep Studio');
       expect(doc.querySelector('[data-site-locale]')).not.toBeNull();
       expect([...doc.querySelectorAll<HTMLOptionElement>('[data-site-locale] option')].map(option => option.value)).toEqual(['auto', 'zh-TW', 'ja', 'ko']);

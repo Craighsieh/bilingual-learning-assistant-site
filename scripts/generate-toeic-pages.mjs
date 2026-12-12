@@ -36,7 +36,7 @@ function page({ kind, route, content, script = false, hero = '' }) {
 <meta name="description" ${attribute(`description.${kind}`, 'content')}><link rel="canonical" href="${origin}${route}"><link rel="icon" type="image/png" href="${base}assets/toeic-prepstation-icon.png?v=98570bf3"><link rel="stylesheet" href="${base}styles.css"><link rel="stylesheet" href="${base}toeic.css"><link rel="stylesheet" href="${base}studio-theme.css"></head>
 <body class="toeic-page" data-toeic-page="${pageKind}" data-toeic-root="${root}">${text('skip', 'a', 'class="toeic-skip" href="#toeic-root"')}
 <header class="toeic-header studio-site-header"><nav class="toeic-shell" ${attribute('nav.label', 'aria-label')}>
-<a class="toeic-brand" href="${root}app/"><img src="${base}assets/toeic-prepstation-icon.png?v=98570bf3" width="40" height="40" alt=""><strong>TOEIC PrepStation</strong></a>
+<a class="toeic-brand" href="${root}app/"><img src="${base}assets/toeic-prepstation-icon.png?v=98570bf3" width="40" height="40" alt=""><strong>PrepStation: TOEIC 900</strong></a>
 <div class="toeic-nav">${text('nav.catalog', 'a', `href="${root}"`)}${text('nav.app', 'a', `href="${root}app/"`)}${text('nav.feedback', 'a', `href="${root}feedback/"`)}${text('nav.privacy', 'a', `href="${root}privacy/"`)}</div>
 <label class="toeic-locale">${text('locale.label')}<select data-site-locale ${attribute('locale.label', 'aria-label')}><option value="auto">${copy('locale.auto')}</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label>
 </nav></header>
@@ -52,7 +52,7 @@ function appIcon(base, className, size) {
 
 function catalogHero() {
   return `<section class="toeic-hero"><div class="toeic-shell studio-catalog-hero"><div class="studio-catalog-copy">
-<div class="toeic-app-identity">${appIcon('../', '', 64)}<span>TOEIC PrepStation<br><strong>Toeic 多益考前站</strong></span></div>
+<div class="toeic-app-identity">${appIcon('../', '', 64)}<span>PrepStation: TOEIC 900<br><strong>PrepStation 多益900衝刺</strong></span></div>
 ${text('hero.eyebrow', 'p', 'class="eyebrow"')}${text('hero.title', 'h1')}
 <p class="toeic-lead">${text('hero.offering')}${text('hero.count', 'strong')}<br>${text('hero.explanations')}<br>${text('hero.pace')}</p>
 <div class="toeic-trust">${text('hero.noAccount')}${text('hero.noExtension')}${text('hero.reviewLanguage')}</div>
@@ -75,7 +75,7 @@ function downloadBlock(download) {
 }
 
 function appContent(download) {
-  return `<article class="app-intro">${appIcon('../../', 'app-main-icon', 104)}${text('app.eyebrow', 'p', 'class="eyebrow"')}<h1>Toeic 多益考前站</h1><p class="app-english">TOEIC PrepStation</p>
+  return `<article class="app-intro">${appIcon('../../', 'app-main-icon', 104)}${text('app.eyebrow', 'p', 'class="eyebrow"')}<h1>PrepStation 多益900衝刺</h1><p class="app-english">PrepStation: TOEIC 900</p>
 ${text('app.lead', 'p', 'class="toeic-lead"')}${text('app.intro', 'p')}${downloadBlock(download)}
 <div class="app-facts"><section>${text('app.webTitle', 'strong')}${text('app.webBody', 'p')}</section><section>${text('app.appTitle', 'strong')}${text('app.appBody', 'p')}</section><section>${text('app.progressTitle', 'strong')}${text('app.progressBody', 'p')}</section></div>
 ${text('app.languageNote', 'p', 'class="study-note"')}${text('app.continue', 'a', 'class="study-button primary" href="../"')}${text('app.storeNote', 'p', 'class="study-note"')}</article>`;

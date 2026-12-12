@@ -356,17 +356,17 @@ export const studyCopy: Record<string, readonly [string, string]> = {
     "Part {part}：{correct} / {total}　未解答 {unanswered}",
     "Part {part}: {correct} / {total}　미응답 {unanswered}"
   ],
-  "Toeic 多益考前站 App 圖示": [
-    "TOEIC PrepStation のアプリアイコン",
-    "TOEIC PrepStation 앱 아이콘"
+  "PrepStation 多益900衝刺 App 圖示": [
+    "PrepStation TOEIC900点対策 のアプリアイコン",
+    "PrepStation 토익 900점 도전 앱 아이콘"
   ],
-  "想繼續練完整題庫？認識 Toeic 多益考前站，App 規劃提供兩套完整練習與 15 套模擬考題。": [
-    "もっと練習したい方へ。TOEIC PrepStation アプリは練習2回と模擬試験全15回を提供予定です。",
-    "더 많은 문제를 연습하고 싶으신가요? TOEIC PrepStation 앱은 전체 연습 2회와 모의고사 총 15회를 제공할 예정입니다."
+  "想繼續練完整題庫？認識 PrepStation 多益900衝刺，App 規劃提供兩套完整練習與 15 套模擬考題。": [
+    "もっと練習したい方へ。PrepStation TOEIC900点対策 アプリは練習2回と模擬試験全15回を提供予定です。",
+    "더 많은 문제를 연습하고 싶으신가요? PrepStation 토익 900점 도전 앱은 전체 연습 2회와 모의고사 총 15회를 제공할 예정입니다."
   ],
-  "認識 TOEIC PrepStation": [
-    "TOEIC PrepStation を見る",
-    "TOEIC PrepStation 알아보기"
+  "認識 PrepStation 多益900衝刺": [
+    "PrepStation TOEIC900点対策 を見る",
+    "PrepStation 토익 900점 도전 알아보기"
   ],
   "題庫內容已更新，舊版進度不會套用至新版題目。可從下方開始新版練習。": [
     "問題集を更新しました。旧版の進捗は新版には適用されません。下から新しく練習できます。",

@@ -13,7 +13,7 @@ describe('direct product entry', () => {
   it('keeps every direct product entry inside its own navigation, with Studio secondary in the footer', () => {
     for (const [path, brand, destination] of [
       ['dualcue/index.html', 'DualCue', '/site/dualcue/'],
-      ['toeic/app/index.html', 'TOEIC PrepStation', '/site/toeic/app/'],
+      ['toeic/app/index.html', 'PrepStation: TOEIC 900', '/site/toeic/app/'],
       ['craigquant/index.html', 'CraigQuant', '/site/craigquant/'],
     ]) {
       const doc = page(path!);
