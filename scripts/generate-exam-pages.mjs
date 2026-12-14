@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { examCopy } from '../dist/exam-copy.js';
 
-const siteOrigin = 'https://craighsieh.github.io/bilingual-learning-assistant-site';
+const siteOrigin = 'https://onestepstudio.app';
 const examNames = { toefl: 'TOEFL', ielts: 'IELTS', toeic: 'TOEIC' };
 
 function escapeHtml(value) {

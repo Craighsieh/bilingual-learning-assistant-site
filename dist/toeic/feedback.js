@@ -27,7 +27,7 @@ export function buildFeedbackPayload(draft, reference) {
         throw new Error('回饋編號無效，請重新整理。');
     return {
         _subject: `[DualCue TOEIC 回饋] ${title} · ${reference}`,
-        page_url: 'https://craighsieh.github.io/bilingual-learning-assistant-site/toeic/feedback/',
+        page_url: 'https://onestepstudio.app/toeic/feedback/',
         _gotcha: '',
         form: `${title}（${draft.formId}）`,
         question: draft.questionNumber === null ? '整份套卷／未指定題號' : `第 ${draft.questionNumber} 題`,

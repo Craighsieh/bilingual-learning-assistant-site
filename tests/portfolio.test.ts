@@ -5,17 +5,13 @@ import { applyPortfolioLocale, readerRedirectTarget } from '../src/portfolio';
 const readPage = (path: string): Document => new DOMParser().parseFromString(readFileSync(path, 'utf8'), 'text/html');
 
 describe('OneStep Studio portfolio entry', () => {
-  it('lists each public product with one line, a support link and a privacy link, and no studio pitch', () => {
+  it('lists BlendLex and PrepStation, each with a short description, a support link and a privacy link, and no studio pitch', () => {
     const home = readPage('index.html');
     expect(home.title).toContain('步步工作室');
     const rows = [...home.querySelectorAll('.product-list > li')];
     const expected: [string, string, string, string][] = [
-      ['toeic900/', '多益900衝刺', 'toeic900/support/', 'toeic900/privacy/'],
       ['blendlex/', '順口寫', 'mailto:onesteplearning.support@gmail.com', 'blendlex/#privacy'],
-      ['wset/', 'WSET PrepStation', 'wset/', 'wset/privacy/'],
-      ['velvetdawn/', '心動英語', 'velvetdawn/', 'velvetdawn/privacy/'],
-      ['dualcue/', 'DualCue', 'faq.html', 'privacy.html'],
-      ['toeic/', '免費 TOEIC 練習', 'toeic/feedback/', 'toeic/privacy/'],
+      ['toeic900/', '多益900衝刺', 'toeic900/support/', 'toeic900/privacy/'],
     ];
     expect(rows).toHaveLength(expected.length);
     expected.forEach(([page, name, support, privacy], i) => {
@@ -38,7 +34,7 @@ describe('OneStep Studio portfolio entry', () => {
 
   it('introduces the available Chrome product with an honest Reader requirement', () => {
     const product = readPage('dualcue/index.html');
-    expect(product.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://craighsieh.github.io/bilingual-learning-assistant-site/dualcue/');
+    expect(product.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://onestepstudio.app/dualcue/');
     expect(product.querySelector('a[href="https://chromewebstore.google.com/detail/fknpamogppkmlmjpmaomoalbpekjpboc"]')).not.toBeNull();
     expect(product.querySelector('a[href="../reader.html#reader"]')).not.toBeNull();
     expect(product.body.textContent).toContain('桌面 Chrome');
@@ -54,7 +50,7 @@ describe('OneStep Studio portfolio entry', () => {
 
     const product = readPage('craigquant/index.html');
     expect(product.querySelector('h1')?.textContent).toBe('CraigQuant');
-    expect(product.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://craighsieh.github.io/bilingual-learning-assistant-site/craigquant/');
+    expect(product.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://onestepstudio.app/craigquant/');
     expect(readFileSync('sitemap.xml', 'utf8')).toContain('/craigquant/');
     expect(product.querySelector('main')?.textContent).toContain('Freeman');
     expect(product.querySelector('main')?.textContent).toContain('QuantDinger');
@@ -111,8 +107,8 @@ describe('OneStep Studio portfolio entry', () => {
   });
 
   it.each([
-    ['https://craighsieh.github.io/bilingual-learning-assistant-site/#reader', 'https://craighsieh.github.io/bilingual-learning-assistant-site/reader.html#reader'],
-    ['https://craighsieh.github.io/bilingual-learning-assistant-site/index.html?lang=ja&source=https%3A%2F%2Fexample.com%2F#reader', 'https://craighsieh.github.io/bilingual-learning-assistant-site/reader.html?lang=ja&source=https%3A%2F%2Fexample.com%2F#reader'],
+    ['https://onestepstudio.app/#reader', 'https://onestepstudio.app/reader.html#reader'],
+    ['https://onestepstudio.app/index.html?lang=ja&source=https%3A%2F%2Fexample.com%2F#reader', 'https://onestepstudio.app/reader.html?lang=ja&source=https%3A%2F%2Fexample.com%2F#reader'],
     ['http://127.0.0.1:8080/index.html?lang=ko#reader', 'http://127.0.0.1:8080/reader.html?lang=ko#reader'],
   ])('keeps legacy Reader bookmarks on the same origin: %s', (source, target) => {
     expect(readerRedirectTarget(source)).toBe(target);
@@ -120,7 +116,7 @@ describe('OneStep Studio portfolio entry', () => {
 
   it('does not redirect works, guides, or about anchors', () => {
     for (const hash of ['', '#projects', '#exams', '#about']) {
-      expect(readerRedirectTarget(`https://craighsieh.github.io/bilingual-learning-assistant-site/${hash}`)).toBeNull();
+      expect(readerRedirectTarget(`https://onestepstudio.app/${hash}`)).toBeNull();
     }
   });
 });

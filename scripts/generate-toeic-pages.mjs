@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import qrcode from 'qrcode-generator';
 import { toeicStaticText } from '../dist/toeic/static-copy.js';
 
-const origin = 'https://craighsieh.github.io/bilingual-learning-assistant-site/';
+const origin = 'https://onestepstudio.app/';
 const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const copy = (key) => escape(toeicStaticText('zh-TW', key));
 // Only leaf nodes carry a text binding: labels must keep their inputs and selects mounted.

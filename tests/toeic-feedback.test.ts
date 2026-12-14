@@ -22,7 +22,7 @@ describe('anonymous feedback payload and delivery',()=>{
   it('whitelists fields, fixes the public URL, preserves text and rejects invalid context',()=>{
     const payload=buildFeedbackPayload(draft,'DC-test');
     expect(Object.keys(payload).sort()).toEqual(['_subject','page_url','_gotcha','form','question','category','content_version','message','reference'].sort());
-    expect(payload).toMatchObject({form:'模考 1（mock01）',question:'第 101 題',category:'題目表達或品質',message:draft.description.trim(),content_version:'core12_test',reference:'DC-test',page_url:'https://craighsieh.github.io/bilingual-learning-assistant-site/toeic/feedback/',_gotcha:''});
+    expect(payload).toMatchObject({form:'模考 1（mock01）',question:'第 101 題',category:'題目表達或品質',message:draft.description.trim(),content_version:'core12_test',reference:'DC-test',page_url:'https://onestepstudio.app/toeic/feedback/',_gotcha:''});
     expect(buildFeedbackPayload({...draft,questionNumber:null},'DC-test').question).toContain('整份套卷');
     for(const invalid of [{formId:'old-mock12'},{questionNumber:201},{questionNumber:0},{questionNumber:1.5},{category:'constructor'},{description:'   '},{description:'x'.repeat(1001)}]) expect(()=>buildFeedbackPayload({...draft,...invalid},'DC-test')).toThrow();
   });

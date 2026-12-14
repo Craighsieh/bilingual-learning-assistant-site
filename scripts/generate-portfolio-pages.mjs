@@ -5,7 +5,7 @@ import { PORTFOLIO_COPY } from '../dist/portfolio-copy.js';
 
 const site = fileURLToPath(new URL('../', import.meta.url));
 const copy = PORTFOLIO_COPY['zh-TW'];
-const publicBase = 'https://craighsieh.github.io/bilingual-learning-assistant-site/';
+const publicBase = 'https://onestepstudio.app/';
 const storeUrl = 'https://chromewebstore.google.com/detail/fknpamogppkmlmjpmaomoalbpekjpboc';
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const value = (key) => {

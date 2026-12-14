@@ -37,7 +37,7 @@ describe('exam-search landing pages', () => {
   it.each(exams)('publishes a unique, canonical %s guide with an honest boundary', (exam) => {
     const html = page(`${exam}-translation/index.html`);
     const sourceCopy = examCopy['zh-TW'][exam];
-    expect(html).toContain(`<link rel="canonical" href="https://craighsieh.github.io/bilingual-learning-assistant-site/${exam}-translation/">`);
+    expect(html).toContain(`<link rel="canonical" href="https://onestepstudio.app/${exam}-translation/">`);
     expect(html).toContain(sourceCopy.title);
     expect(html).toContain(sourceCopy.intro);
     expect(html).toContain(sourceCopy.disclaimer);
@@ -49,7 +49,7 @@ describe('exam-search landing pages', () => {
   it('publishes crawl hints for every public page', () => {
     const sitemap = page('sitemap.xml');
     for (const exam of exams) expect(sitemap).toContain(`/${exam}-translation/`);
-    expect(page('robots.txt')).toContain('Sitemap: https://craighsieh.github.io/bilingual-learning-assistant-site/sitemap.xml');
+    expect(page('robots.txt')).toContain('Sitemap: https://onestepstudio.app/sitemap.xml');
   });
 
   it('keeps localized exam explanations complete without claiming official prep', () => {

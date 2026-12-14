@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const readPage = (path: string): Document => new DOMParser().parseFromString(readFileSync(path, 'utf8'), 'text/html');
-const base = 'https://craighsieh.github.io/bilingual-learning-assistant-site/';
+const base = 'https://onestepstudio.app/';
 
 describe('OneStep Studio marketing pages', () => {
   it.each([
