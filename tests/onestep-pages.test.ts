@@ -20,6 +20,13 @@ describe('OneStep Studio marketing pages', () => {
     expect(readFileSync('sitemap.xml', 'utf8')).toContain(base + slug);
   });
 
+  it('leaves WSET PrepStation off the studio homepage but keeps its App Store support and privacy pages', () => {
+    const home = readPage('index.html');
+    expect(home.querySelector('a[href^="wset"]')).toBeNull();
+    expect(home.body.textContent).not.toMatch(/WSET/i);
+    for (const path of ['wset/index.html', 'wset/privacy/index.html']) expect(readFileSync(path, 'utf8')).toMatch(/WSET/);
+  });
+
   it('keeps the TOEIC pages honest about ETS and official scores', () => {
     for (const path of ['toeic900/index.html', 'toeic900/quiz/index.html']) {
       const text = readPage(path).body.textContent ?? '';
