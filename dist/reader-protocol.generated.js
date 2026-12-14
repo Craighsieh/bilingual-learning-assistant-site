@@ -1,7 +1,7 @@
 // Generated from protocol/dualcue-reader-v1.schema.json. Do not edit by hand.
 export const DUALCUE_READER_PROTOCOL_VERSION = 1;
 export const DUALCUE_READER_PORT_NAME = 'dualcue-reader-v1';
-export const DUALCUE_READER_ORIGIN = 'https://craighsieh.github.io';
+export const DUALCUE_READER_ORIGIN = 'https://onestepstudio.app';
 export const READER_TARGET_LANGUAGES = ['zh-Hant', 'zh-Hans', 'ja', 'ko'];
 export const READER_SOURCE_KINDS = ['article', 'youtube', 'bilibili'];
 export const READER_IMPORT_STATUSES = ['opening-source', 'waiting-authorization', 'extracting'];

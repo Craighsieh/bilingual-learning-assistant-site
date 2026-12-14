@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://craighsieh.github.io/bilingual-learning-assistant-site/protocol/dualcue-reader-v1.schema.json",
+  "$id": "https://onestepstudio.app/protocol/dualcue-reader-v1.schema.json",
   "$comment": "Canonical source lives in the DualCue extension repository; the public-site copy is generated.",
   "title": "DualCueReaderBridgeV1",
   "type": "object",
