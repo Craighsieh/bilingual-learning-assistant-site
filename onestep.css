@@ -246,3 +246,26 @@ details p { color: var(--muted); margin: 12px 0 0; }
 .doc .contact-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 28px; margin: 18px 0 6px; }
 .doc .contact-card p { margin-bottom: 10px; }
 .doc details { margin-bottom: 10px; }
+
+/* Studio home: plain product list with support and privacy links */
+.list-title { font-size: clamp(28px, 4vw, 36px); margin: 48px 0 20px; }
+.product-list { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--line); }
+.product-list li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.product-list img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; }
+.product-row h2 { font-size: 19px; margin: 0 0 2px; }
+.product-row h2 a { text-decoration: none; }
+.product-row h2 a:hover { text-decoration: underline; }
+.product-row .platform { color: var(--muted); font-size: 13px; font-weight: 650; margin-left: 6px; }
+.product-row p { color: var(--muted); margin: 0; font-size: 16px; }
+.product-links { display: flex; gap: 8px 18px; margin: 0; font-size: 15px; font-weight: 650; white-space: nowrap; }
+.product-links a { color: var(--mint-ink); }
+.contact-line { margin: 8px 0 56px; color: var(--muted); }
+.contact-line a { color: var(--ink); font-weight: 650; }
+.site-footer-slim .shell { display: block; }
+.site-footer-slim .copy { margin-top: 16px; }
+@media (max-width: 600px) {
+  .list-title { margin-top: 28px; }
+  .product-list li { grid-template-columns: 48px minmax(0, 1fr); align-items: start; }
+  .product-list img { width: 48px; height: 48px; }
+  .product-links { grid-column: 2; }
+}

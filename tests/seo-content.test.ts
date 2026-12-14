@@ -25,12 +25,13 @@ describe('exam-search landing pages', () => {
     }
   });
 
-  it('links the three exam guides from crawlable homepage content and metadata', () => {
-    const homepage = page('index.html');
-    expect(homepage).toContain('TOEFL');
-    expect(homepage).toContain('IELTS');
-    expect(homepage).toContain('TOEIC');
-    for (const exam of exams) expect(homepage).toContain(`${exam}-translation/`);
+  it('keeps the three exam guides crawlable from the DualCue page and the sitemap', () => {
+    const dualcue = page('dualcue/index.html');
+    const sitemap = page('sitemap.xml');
+    for (const exam of exams) {
+      expect(dualcue).toContain(`../${exam}-translation/`);
+      expect(sitemap).toContain(`/${exam}-translation/`);
+    }
   });
 
   it.each(exams)('publishes a unique, canonical %s guide with an honest boundary', (exam) => {

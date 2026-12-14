@@ -20,10 +20,7 @@ describe('OneStep Studio marketing pages', () => {
     expect(readFileSync('sitemap.xml', 'utf8')).toContain(base + slug);
   });
 
-  it('leaves WSET PrepStation off the studio homepage but keeps its App Store support and privacy pages', () => {
-    const home = readPage('index.html');
-    expect(home.querySelector('a[href^="wset"]')).toBeNull();
-    expect(home.body.textContent).not.toMatch(/WSET/i);
+  it('keeps the WSET PrepStation App Store support and privacy pages', () => {
     for (const path of ['wset/index.html', 'wset/privacy/index.html']) expect(readFileSync(path, 'utf8')).toMatch(/WSET/);
   });
 

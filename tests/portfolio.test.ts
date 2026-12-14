@@ -5,17 +5,33 @@ import { applyPortfolioLocale, readerRedirectTarget } from '../src/portfolio';
 const readPage = (path: string): Document => new DOMParser().parseFromString(readFileSync(path, 'utf8'), 'text/html');
 
 describe('OneStep Studio portfolio entry', () => {
-  it('offers both real products and working local tools without JavaScript', () => {
+  it('lists each public product with one line, a support link and a privacy link, and no studio pitch', () => {
     const home = readPage('index.html');
-    expect(home.querySelector('h1')?.textContent).toContain('一步一步');
     expect(home.title).toContain('步步工作室');
-    expect(home.querySelector('a[href="dualcue/"]')?.textContent).toContain('DualCue');
-    expect(home.querySelector('a[href="toeic900/"]')?.textContent).toContain('多益900衝刺');
-    expect(home.querySelector('a[href="blendlex/"]')?.textContent).toContain('順口寫');
-    expect(home.querySelector('a[href="toeic900/quiz/"]')).not.toBeNull();
-    expect(home.querySelector('a[href="reader.html#reader"]')).not.toBeNull();
-    expect(home.querySelector('a[href="toeic/"]')).not.toBeNull();
-    expect(home.querySelector('#about')).not.toBeNull();
+    const rows = [...home.querySelectorAll('.product-list > li')];
+    const expected: [string, string, string, string][] = [
+      ['toeic900/', '多益900衝刺', 'toeic900/support/', 'toeic900/privacy/'],
+      ['blendlex/', '順口寫', 'mailto:onesteplearning.support@gmail.com', 'blendlex/#privacy'],
+      ['wset/', 'WSET PrepStation', 'wset/', 'wset/privacy/'],
+      ['velvetdawn/', '心動英語', 'velvetdawn/', 'velvetdawn/privacy/'],
+      ['dualcue/', 'DualCue', 'faq.html', 'privacy.html'],
+      ['toeic/', '免費 TOEIC 練習', 'toeic/feedback/', 'toeic/privacy/'],
+    ];
+    expect(rows).toHaveLength(expected.length);
+    expected.forEach(([page, name, support, privacy], i) => {
+      const row = rows[i];
+      expect(row.querySelector('h2 a')?.getAttribute('href')).toBe(page);
+      expect(row.querySelector('h2 a')?.textContent).toContain(name);
+      expect(row.querySelectorAll('.product-row p')).toHaveLength(1);
+      const [supportLink, privacyLink] = [...row.querySelectorAll('.product-links a')];
+      expect(supportLink.textContent).toBe('支援');
+      expect(supportLink.getAttribute('href')).toContain(support);
+      expect(privacyLink.textContent).toBe('隱私權政策');
+      expect(privacyLink.getAttribute('href')).toBe(privacy);
+    });
+    expect(home.querySelector('a[href="mailto:onesteplearning.support@gmail.com"]')).not.toBeNull();
+    for (const gone of ['#about', '#free', '.hero', '.cta']) expect(home.querySelector(gone), gone).toBeNull();
+    expect(home.body.textContent).not.toMatch(/一步一步|四人|產品團隊/);
     expect(home.querySelector('script')?.getAttribute('type')).toBe('application/ld+json');
     expect(home.body.innerHTML).not.toContain('studio.html');
   });
@@ -32,9 +48,9 @@ describe('OneStep Studio portfolio entry', () => {
     expect(product.body.innerHTML).not.toContain('studio.html');
   });
 
-  it('introduces CraigQuant as a project in development without offering public access', () => {
+  it('keeps CraigQuant off the product list and describes it as a project in development without public access', () => {
     const home = readPage('index.html');
-    expect(home.querySelector('a[href="craigquant/"]')?.textContent).toContain('開發中');
+    expect(home.querySelector('a[href="craigquant/"]')).toBeNull();
 
     const product = readPage('craigquant/index.html');
     expect(product.querySelector('h1')?.textContent).toBe('CraigQuant');
