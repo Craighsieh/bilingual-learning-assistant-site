@@ -25,6 +25,7 @@ async function catalogPage(target: HTMLElement): Promise<void> {
   if (!store.persistent) intro.append(element('p', 'storage-warning', '本次進度無法保存：目前使用分頁記憶體，重新整理或關閉後會清除。'));
   if (old) intro.append(element('p', 'storage-warning', '題庫內容已更新，舊版進度不會套用至新版題目。可從下方開始新版練習。'));
   if (all.some((a) => a.contentVersion === catalog.contentVersion && !offered.has(a.formId))) intro.append(element('p', 'study-note', '免費題庫目前開放練習 1、模考 1 和 2。其他套卷的本機進度仍保留，但暫不提供續答。'));
+  intro.append(element('p', 'study-note', '本站已於 2026 年 12 月搬到 onestepstudio.app，舊網址的作答進度無法帶過來，請重新開始。'));
   const latest = attempts.find((a) => a.status === 'draft');
   if (latest) {
     const entry = catalog.forms.find((form) => form.id === latest.formId);
