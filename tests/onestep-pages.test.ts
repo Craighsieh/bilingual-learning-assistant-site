@@ -20,6 +20,10 @@ describe('OneStep Studio marketing pages', () => {
     expect(readFileSync('sitemap.xml', 'utf8')).toContain(base + slug);
   });
 
+  it('tells free TOEIC practice users that progress from the old address does not carry over', () => {
+    expect(readPage('toeic/index.html').querySelector('.study-note')?.textContent).toContain('onestepstudio.app');
+  });
+
   it('keeps the WSET PrepStation App Store support and privacy pages', () => {
     for (const path of ['wset/index.html', 'wset/privacy/index.html']) expect(readFileSync(path, 'utf8')).toMatch(/WSET/);
   });
