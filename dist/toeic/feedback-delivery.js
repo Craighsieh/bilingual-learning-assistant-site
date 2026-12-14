@@ -1,5 +1,5 @@
 // Public form ID, intended for website forms. It grants no mailbox/archive access.
-const endpoint = 'https://formspree.io/f/FORM_ID_PENDING';
+const endpoint = 'https://formspree.io/f/xyejwbla';
 export async function sendFeedback(payload, transport = fetch) {
     const controller = new AbortController();
     let timer;

@@ -30,7 +30,7 @@ describe('anonymous feedback payload and delivery',()=>{
     const transport=vi.fn().mockResolvedValue({ok:true,json:async()=>({ok:true,next:'/thanks'})});const payload=buildFeedbackPayload(draft,'DC-test');
     await sendFeedback(payload,transport);expect(transport).toHaveBeenCalledOnce();
     const [url,options]=transport.mock.calls[0]!;
-    expect(url).toMatch(/^https:\/\/formspree\.io\/f\/[A-Za-z0-9_]+$/);
+    expect(url).toBe('https://formspree.io/f/xyejwbla');
     expect(options).toMatchObject({method:'POST',credentials:'omit',referrerPolicy:'origin',headers:{'Content-Type':'application/json',Accept:'application/json'}});expect(JSON.parse(options.body)).toEqual(payload);
   });
   it.each([
