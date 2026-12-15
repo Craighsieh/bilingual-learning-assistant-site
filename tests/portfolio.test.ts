@@ -10,7 +10,7 @@ describe('OneStep Studio portfolio entry', () => {
     expect(home.title).toContain('步步工作室');
     const rows = [...home.querySelectorAll('.product-list > li')];
     const expected: [string, string, string, string][] = [
-      ['blendlex/', '順口寫', 'mailto:onesteplearning.support@gmail.com', 'blendlex/#privacy'],
+      ['blendlex/', '順口寫', 'blendlex/support/', 'blendlex/#privacy'],
       ['toeic900/', '多益900衝刺', 'toeic900/support/', 'toeic900/privacy/'],
       ['dualcue/', 'DualCue', 'faq.html', 'privacy.html'],
       ['terragrid/', '拓域 TerraGrid', 'terragrid/support/', 'terragrid/privacy/'],

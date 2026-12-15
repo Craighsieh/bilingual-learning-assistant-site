@@ -11,6 +11,7 @@ describe('OneStep Studio marketing pages', () => {
     ['toeic900/quiz/index.html', 'toeic900/quiz/', '陷阱快測'],
     ['toeic900/support/index.html', 'toeic900/support/', '客服'],
     ['toeic900/privacy/index.html', 'toeic900/privacy/', '隱私權政策'],
+    ['blendlex/support/index.html', 'blendlex/support/', '支援'],
     ['terragrid/index.html', 'terragrid/', '拓域 TerraGrid'],
     ['terragrid/support/index.html', 'terragrid/support/', '支援'],
     ['terragrid/privacy/index.html', 'terragrid/privacy/', '隱私權政策'],
