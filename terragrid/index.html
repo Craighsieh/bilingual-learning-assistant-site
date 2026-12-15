@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>拓域 TerraGrid｜跑步、騎車與室內訓練的台灣村里領地戰｜步步工作室</title>
+  <meta name="description" content="拓域 TerraGrid：把日常跑步、騎車與室內訓練，變成全台灣 22 縣市村里領地探索與攻防戰的 iOS App。7,986 個村里、超過 39 萬個 H3 六角領地格，原始 GPS 軌跡不落庫。TestFlight 封測中。">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="拓域 TerraGrid｜跑過、騎過的台灣村里，都是你的戰場">
+  <meta property="og:description" content="全台 22 縣市、7,986 個村里、39 萬個六角領地格。跑步 × 騎行雙戰場，室內訓練也能充能守土。iOS 17+，TestFlight 封測中。">
+  <meta property="og:image" content="https://onestepstudio.app/assets/products/terragrid-icon.png">
+  <link rel="canonical" href="https://onestepstudio.app/terragrid/">
+  <link rel="icon" href="../assets/products/terragrid-icon.png" type="image/png">
+  <link rel="stylesheet" href="../onestep.css">
+  <style>
+    :root { --tg-night: #0b1220; --tg-panel: #121c30; --tg-line: rgba(148, 197, 255, .14); --tg-cyan: #22d3ee; --tg-orange: #f97316; --tg-green: #34d399; --tg-text: #e6eefb; --tg-muted: #9fb0c8; }
+    .eyebrow { color: #0e7490; }
+    .tg-dark { background: var(--tg-night); color: var(--tg-text); background-image: radial-gradient(circle at 85% 15%, rgba(34, 211, 238, .16) 0, transparent 42%), radial-gradient(circle at 70% 95%, rgba(249, 115, 22, .14) 0, transparent 38%); }
+    .tg-dark .eyebrow { color: var(--tg-cyan); }
+    .tg-dark p.lead, .tg-dark .section-head p, .tg-dark .note { color: var(--tg-muted); }
+    .hero.tg-dark p.lead { color: #c3d0e3; }
+    .tg-dark .en { color: var(--tg-muted); font-size: .42em; font-weight: 600; }
+    .nw { white-space: nowrap; }
+    .tg-dark a { color: var(--tg-text); }
+    .pill-tg { background: rgba(34, 211, 238, .14); color: var(--tg-cyan); border: 1px solid rgba(34, 211, 238, .35); }
+    .btn-tg { background: var(--tg-cyan); color: #04222a; }
+    .tg-dark .btn-outline { color: var(--tg-text); border-color: rgba(230, 238, 251, .3); }
+    .hero-app { display: grid; place-items: center; }
+    .hero-app img { width: min(320px, 72%); border-radius: 22%; box-shadow: 0 30px 70px -26px rgba(34, 211, 238, .55); }
+    .tg-dark .stat { background: var(--tg-panel); border-color: var(--tg-line); }
+    .tg-dark .stat span { color: var(--tg-muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--tg-muted); }
+    .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); vertical-align: -1px; }
+    .card .icon { background: #e0f7fb; }
+    .card .icon.orange { background: #feeadb; }
+    .card .icon.green { background: #dcf7ec; }
+    .privacy-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 0; padding: 0; list-style: none; }
+    .privacy-points li { background: var(--tg-panel); border: 1px solid var(--tg-line); border-radius: 18px; padding: 22px; color: var(--tg-muted); }
+    .privacy-points strong { display: block; color: var(--tg-text); font-size: 17px; margin-bottom: 6px; }
+    .cta-tg { background: linear-gradient(135deg, #0b1220 0%, #0e3a4a 55%, #7a2e0b 100%); color: #fff; }
+    @media (max-width: 920px) { .privacy-points { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="./"><img src="../assets/products/terragrid-icon.png" width="36" height="36" alt=""><span><strong>拓域 TerraGrid</strong><small>TERRAGRID · TAIWAN</small></span></a>
+      <nav class="nav" aria-label="主要導覽">
+        <a href="#features">特色</a>
+        <a href="#privacy">隱私設計</a>
+        <a href="#partners">合作</a>
+        <a href="support/">支援</a>
+        <a href="privacy/">隱私權政策</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero tg-dark">
+      <div class="shell hero-grid">
+        <div>
+          <span class="pill pill-tg">iOS 17+ · TestFlight 封測中 · 即將上架 App Store</span>
+          <h1 style="margin-top:16px">跑過、騎過的<span class="nw">台灣村里，</span><br><span class="nw">都是你的戰場。</span><span class="en">TerraGrid turns your runs, rides and indoor workouts into a territory game across Taiwan.</span></h1>
+          <p class="lead">把日常跑步、騎車與室內訓練，變成全台灣 22 縣市村里領地探索與攻防戰的 iOS App。</p>
+          <div class="actions">
+            <a class="btn btn-tg" href="mailto:support@onestepstudio.app?subject=%E7%94%B3%E8%AB%8B%E6%8B%93%E5%9F%9F%20TerraGrid%20TestFlight%20%E5%B0%81%E6%B8%AC">申請 TestFlight 封測</a>
+            <a class="btn btn-outline" href="privacy/">隱私權政策</a>
+          </div>
+          <p class="note" style="margin-top:14px">App Store 版本即將推出，目前僅透過 TestFlight 邀請封測。</p>
+          <ul class="legend" aria-label="地圖顏色說明">
+            <li><i style="background:var(--tg-cyan)"></i>己方領地</li>
+            <li><i style="background:var(--tg-orange)"></i>敵方領地</li>
+            <li><i style="background:var(--tg-green)"></i>隊友領地</li>
+          </ul>
+        </div>
+        <div class="hero-app"><img src="../assets/products/terragrid-icon.png" width="320" height="320" alt="拓域 TerraGrid App 圖示"></div>
+      </div>
+      <div class="shell">
+        <div class="stats">
+          <div class="stat"><strong>22</strong><span>縣市完整戰場，含離島</span></div>
+          <div class="stat"><strong>7,986</strong><span>個村里，等你插旗</span></div>
+          <div class="stat"><strong>39 萬+</strong><span>個 H3 六角領地格</span></div>
+          <div class="stat"><strong>2</strong><span>個戰場：跑步 × 騎行獨立計分</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="band">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">Features · 特色</p>
+          <h2>每一公里，都在改變台灣的版圖</h2>
+          <p>不需要特別安排路線，照常出門跑步、騎車或上飛輪課，紀錄同步後就會換算成領地、探索進度與排行榜名次。</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"><div class="icon" aria-hidden="true">🗺️</div><h3>全台灣 22 縣市完整戰場</h3><p>涵蓋全台 7,986 個村里（含離島）、超過 39 萬個 Uber H3 六角領地格；有村里霸主、行政區總榜與每週進攻王排行榜。</p></div>
+          <div class="card"><div class="icon orange" aria-hidden="true">⚔️</div><h3>跑步 × 騎行雙戰場</h3><p>跑步與騎行獨立計分、各自攻防。支援 Apple 健康（Apple Watch、iGPSPORT 等直連 Apple 健康的碼錶與手錶）；Garmin Connect 直連整合準備中，核准後開放。</p></div>
+          <div class="card"><div class="icon green" aria-hidden="true">🔋</div><h3>室內訓練防禦能量球</h3><p>室內飛輪、虛擬騎行（Zwift、ROUVY 等）、跑步機、重訓與瑜珈紀錄，同步為跑步與騎行雙戰場充能，修復己方領地血量。下雨天或在飛輪教室上課也能參戰。</p></div>
+          <div class="card"><div class="icon" aria-hidden="true">✨</div><h3>我的版圖：生涯永久點亮</h3><p>只有你自己看得到的終身探索地圖，記錄曾經跑過、騎過的每一個台灣村里與六角格；就算領地易主，點亮的足跡也永久保留。</p></div>
+          <div class="card"><div class="icon green" aria-hidden="true">🤝</div><h3>跑團／車隊同盟</h3><p>輸入 8 碼邀請碼即可組團，最多 25 人。同團成員的領地顯示為隊友標記，經過時不會互相攻擊。</p></div>
+          <div class="card"><div class="icon orange" aria-hidden="true">🛡️</div><h3>隱私優先設計</h3><p>不開啟背景定位追蹤。原始 GPS 軌跡只在伺服器記憶體內運算，裁切起終點、遮蔽隱私圓圈後即刻丟棄，絕不存入資料庫或對外公開。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="tg-dark">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">Privacy by Design · 隱私設計</p>
+          <h2>佔領地圖，但不暴露你的家</h2>
+          <p>跑步與騎車路線最容易洩漏住家、公司與作息。TerraGrid 從架構上就不保存原始軌跡。</p>
+        </div>
+        <ul class="privacy-points">
+          <li><strong>不錄背景定位</strong>App 不在背景追蹤你的位置，只在你授權後唯讀取得 Apple 健康裡已完成的運動紀錄。</li>
+          <li><strong>起終點模糊裁切</strong>每次活動的起點與終點會隨機裁掉 200–500 公尺並加上隨機偏移，另可設定最多 2 個住家／公司隱私圓圈。</li>
+          <li><strong>算完即丟</strong>原始軌跡只在伺服器暫態記憶體內轉成 H3 六角格，不落庫、不寫入日誌，也不用於廣告或 AI 模型訓練。</li>
+        </ul>
+        <p class="note" style="margin-top:22px">完整說明請見<a href="privacy/">隱私權政策（中文／English）</a>。</p>
+      </div>
+    </section>
+
+    <section id="partners" class="band">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow">For Runners, Riders &amp; Studios · 給跑友、車友與場館</p>
+          <h2>一起把台灣跑成、騎成自己的版圖</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"><h3>跑友</h3><p>巷弄、河濱、山路都算數。每週進攻王與村里霸主，讓固定的晨跑路線也有新目標。</p></div>
+          <div class="card"><h3>車友與車隊</h3><p>騎行戰場獨立計分，長途騎乘一口氣點亮沿途村里；車隊用同盟邀請碼一起守住地盤。</p></div>
+          <div class="card"><h3>飛輪與健身場館</h3><p>室內課程的紀錄可以轉成防禦能量球，讓學員在教室裡也能為戶外領地充能。場館合作歡迎來信洽詢。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="shell" style="max-width:820px">
+        <div class="section-head">
+          <p class="eyebrow">FAQ · 常見問題</p>
+          <h2>常見問題</h2>
+        </div>
+        <details><summary>什麼時候可以下載？支援哪些裝置？</summary><p>拓域 TerraGrid 支援 iOS 17 以上的 iPhone，目前在 TestFlight 封測中，App Store 版本即將推出。想參加封測，請寫信到 <a href="mailto:support@onestepstudio.app">support@onestepstudio.app</a>。</p></details>
+        <details><summary>我的運動紀錄從哪裡來？</summary><p>經你授權後，從 Apple 健康唯讀取得已完成的運動紀錄，包括 Apple Watch，以及 iGPSPORT 等會同步到 Apple 健康的碼錶與手錶。Garmin Connect 直連整合準備中，取得核准後開放。</p></details>
+        <details><summary>別人看得到我的跑步路線嗎？</summary><p>看不到。原始路線不會被保存或公開；其他玩家只看得到你的暱稱、代表色、目前持有的六角領地與排行榜名次。「我的版圖」只有你自己看得到。</p></details>
+        <details><summary>如何刪除帳號？</summary><p>在 App 內「個人與設定」→「刪除帳號與個人資料」即可永久刪除。詳細說明請見<a href="support/#delete-account">支援頁</a>。</p></details>
+        <details><summary>遇到問題要找誰？</summary><p>請看<a href="support/">支援</a>頁，或直接寫信到 support@onestepstudio.app。</p></details>
+      </div>
+    </section>
+
+    <section id="contact" class="band">
+      <div class="shell">
+        <div class="cta cta-tg">
+          <div>
+            <h2>搶先加入封測</h2>
+            <p>寄一封信給我們，告訴我們你主要跑步還是騎車、常用哪款手錶或碼錶，我們會寄 TestFlight 邀請給你。場館與跑團合作也歡迎來信。</p>
+          </div>
+          <div class="actions" style="margin-top:0">
+            <a class="btn btn-tg" href="mailto:support@onestepstudio.app?subject=%E7%94%B3%E8%AB%8B%E6%8B%93%E5%9F%9F%20TerraGrid%20TestFlight%20%E5%B0%81%E6%B8%AC">申請封測</a>
+            <a class="btn btn-outline" href="support/">支援</a>
+          </div>
+        </div>
+        <p class="disclaimer">拓域 TerraGrid 是休閒運動遊戲化 App，不提供醫療建議、診斷或治療。Apple、Apple Watch、Apple 健康、HealthKit、iPhone 與 TestFlight 是 Apple Inc. 的商標；Garmin 與 Garmin Connect 是 Garmin Ltd. 或其子公司的商標；Zwift、ROUVY、iGPSPORT 等名稱屬於各自的所有者。H3 是 Uber 的開源地理格網系統。拓域 TerraGrid 與上述公司沒有隸屬、贊助或背書關係。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div>
+        <a class="brand" href="../"><img src="../assets/studio/onestep-studio-icon.svg" width="36" height="36" alt=""><span><strong>步步工作室</strong><small>ONESTEP STUDIO</small></span></a>
+        <p class="note" style="margin-top:12px">拓域 TerraGrid 由步步工作室開發。</p>
+      </div>
+      <div>
+        <h4>拓域 TerraGrid</h4>
+        <ul>
+          <li><a href="support/">支援 Support</a></li>
+          <li><a href="privacy/">隱私權政策 Privacy Policy</a></li>
+          <li><a href="mailto:support@onestepstudio.app">support@onestepstudio.app</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>步步工作室</h4>
+        <ul>
+          <li><a href="../">工作室首頁</a></li>
+          <li><a href="../toeic900/">PrepStation 多益900衝刺</a></li>
+          <li><a href="../blendlex/">順口寫 BlendLex</a></li>
+        </ul>
+      </div>
+      <p class="copy">© 2026 步步工作室 OneStep Studio。</p>
+    </div>
+  </footer>
+</body>
+</html>

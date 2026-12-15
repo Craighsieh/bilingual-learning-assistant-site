@@ -11,6 +11,9 @@ describe('OneStep Studio marketing pages', () => {
     ['toeic900/quiz/index.html', 'toeic900/quiz/', '陷阱快測'],
     ['toeic900/support/index.html', 'toeic900/support/', '客服'],
     ['toeic900/privacy/index.html', 'toeic900/privacy/', '隱私權政策'],
+    ['terragrid/index.html', 'terragrid/', '拓域 TerraGrid'],
+    ['terragrid/support/index.html', 'terragrid/support/', '支援'],
+    ['terragrid/privacy/index.html', 'terragrid/privacy/', '隱私權政策'],
   ])('%s is canonical, styled and returns to the studio', (path, slug, name) => {
     const page = readPage(path);
     expect(page.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(base + slug);
@@ -54,5 +57,28 @@ describe('OneStep Studio marketing pages', () => {
     const optionLists = [...script.matchAll(/options: \[([^\]]+)\]/g)].map((m) => m[1].split("', '").length);
     expect(answers).toHaveLength(5);
     answers.forEach((answer, i) => expect(answer).toBeLessThan(optionLists[i]));
+  });
+  it('gives TerraGrid public support and privacy pages in Chinese and English for App Store and Garmin review', () => {
+    for (const path of ['terragrid/support/index.html', 'terragrid/privacy/index.html']) {
+      const page = readPage(path);
+      expect(page.querySelector('a[href^="mailto:support@onestepstudio.app"]'), path).not.toBeNull();
+      for (const lang of ['zh-Hant', 'en']) expect(page.querySelector(`section[lang="${lang}"]`), `${path} ${lang}`).not.toBeNull();
+      expect(page.querySelector('form, input, script:not([type="application/ld+json"])'), path).toBeNull();
+    }
+    const privacy = readPage('terragrid/privacy/index.html').body.textContent ?? '';
+    for (const term of ['Zero Raw GPS Storage', 'HealthKit & Third-Party Fitness Data Commitments', 'Non-Medical Disclaimer', 'Data Storage & Security', 'In-App Account Deletion & Disconnection', 'ap-northeast-1', 'Supabase Vault', 'APNs', '2026-12-15', '個人與設定', '刪除帳號與個人資料', '200–500 公尺', 'AI／機器學習模型', 'machine-learning model', '不提供任何醫療建議']) {
+      expect(privacy, term).toContain(term);
+    }
+    expect(readPage('terragrid/support/index.html').querySelector('#delete-account')?.textContent).toContain('刪除帳號與個人資料');
+  });
+
+  it('does not offer a TerraGrid App Store download before it is listed', () => {
+    for (const path of ['index.html', 'terragrid/index.html', 'terragrid/support/index.html', 'terragrid/privacy/index.html']) {
+      expect(readFileSync(path, 'utf8'), path).not.toMatch(/apps\.apple\.com|testflight\.apple\.com/);
+    }
+    const landing = readPage('terragrid/index.html');
+    expect(landing.body.textContent).toContain('TestFlight 封測中');
+    expect(landing.querySelector('a[href="support/"]')).not.toBeNull();
+    expect(landing.querySelector('a[href="privacy/"]')).not.toBeNull();
   });
 });

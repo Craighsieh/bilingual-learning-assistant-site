@@ -5,7 +5,7 @@ import { applyPortfolioLocale, readerRedirectTarget } from '../src/portfolio';
 const readPage = (path: string): Document => new DOMParser().parseFromString(readFileSync(path, 'utf8'), 'text/html');
 
 describe('OneStep Studio portfolio entry', () => {
-  it('lists BlendLex, PrepStation and DualCue, each with a short description, a support link and a privacy link, and no studio pitch', () => {
+  it('lists BlendLex, PrepStation, DualCue and TerraGrid, each with a short description, a support link and a privacy link, and no studio pitch', () => {
     const home = readPage('index.html');
     expect(home.title).toContain('步步工作室');
     const rows = [...home.querySelectorAll('.product-list > li')];
@@ -13,6 +13,7 @@ describe('OneStep Studio portfolio entry', () => {
       ['blendlex/', '順口寫', 'mailto:onesteplearning.support@gmail.com', 'blendlex/#privacy'],
       ['toeic900/', '多益900衝刺', 'toeic900/support/', 'toeic900/privacy/'],
       ['dualcue/', 'DualCue', 'faq.html', 'privacy.html'],
+      ['terragrid/', '拓域 TerraGrid', 'terragrid/support/', 'terragrid/privacy/'],
     ];
     expect(rows).toHaveLength(expected.length);
     expected.forEach(([page, name, support, privacy], i) => {
