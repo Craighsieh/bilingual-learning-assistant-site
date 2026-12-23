@@ -17,24 +17,7 @@ export function applyPortfolioLocale(locale: SiteLocale, root: ParentNode = docu
   }
 }
 
-/** Legacy bookmarks keep their query while moving to the reader on the same origin. */
-export function readerRedirectTarget(rawUrl: string): string | null {
-  const current = new URL(rawUrl);
-  if (current.hash !== '#reader') return null;
-  const reader = new URL('reader.html', current);
-  reader.search = current.search;
-  reader.hash = 'reader';
-  return reader.href;
-}
-
 if (document.body.hasAttribute('data-portfolio-page')) {
-  const redirectLegacyReader = (): void => {
-    if (document.body.dataset.portfolioPage !== 'home') return;
-    const target = readerRedirectTarget(window.location.href);
-    if (target) window.location.replace(target);
-  };
-  redirectLegacyReader();
-  window.addEventListener('hashchange', redirectLegacyReader);
   document.querySelectorAll<HTMLElement>('[data-showcase]').forEach(mountShowcase);
   initializeLocaleControls();
   applyPortfolioLocale(getSiteLocale());

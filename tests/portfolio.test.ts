@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-import { applyPortfolioLocale, readerRedirectTarget } from '../src/portfolio';
+import { describe, expect, it, vi } from 'vitest';
+import { applyPortfolioLocale } from '../src/portfolio';
+import { readerRedirectTarget } from '../src/reader-redirect';
 
 const readPage = (path: string): Document => new DOMParser().parseFromString(readFileSync(path, 'utf8'), 'text/html');
 
@@ -106,6 +107,30 @@ describe('OneStep Studio portfolio entry', () => {
     expect(document.activeElement).toBe(select);
     expect(select.value).toBe('ja');
     document.body.innerHTML = '';
+  });
+
+  it('runs the published bookmark redirect on arrival and on later homepage hash changes', async () => {
+    const home = readPage('index.html');
+    const script = home.querySelector('script[type="module"][src="dist/reader-redirect.js"]');
+    expect(script).not.toBeNull();
+    const location = { href: 'https://onestepstudio.app/?lang=ja#reader', replace: vi.fn() };
+    const tab = Object.assign(new EventTarget(), { location });
+    vi.stubGlobal('window', tab);
+    try {
+      await import('../dist/reader-redirect.js');
+      expect(location.replace).toHaveBeenCalledWith('https://onestepstudio.app/reader.html?lang=ja#reader');
+      for (const anchor of ['products', 'contact', 'reader-extra']) {
+        location.href = `https://onestepstudio.app/#${anchor}`;
+        tab.dispatchEvent(new Event('hashchange'));
+      }
+      expect(location.replace).toHaveBeenCalledTimes(1);
+      location.href = 'https://onestepstudio.app/#reader';
+      tab.dispatchEvent(new Event('hashchange'));
+      expect(location.replace).toHaveBeenCalledTimes(2);
+      expect(location.replace).toHaveBeenLastCalledWith('https://onestepstudio.app/reader.html#reader');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it.each([
