@@ -2,3 +2,10 @@ node_modules/
 .DS_Store
 coverage/
 .local/
+
+# Local notes and receipts. The repository root is the public site.
+handoff.md
+HANDOFF.md
+design-qa.md
+assets/studio/exam-icons-20261018/generation-prompts.json
+assets/studio/exam-icons-20261018/project-delivery-receipt.json
