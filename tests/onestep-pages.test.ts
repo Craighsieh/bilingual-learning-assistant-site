@@ -15,6 +15,8 @@ describe('OneStep Studio marketing pages', () => {
     ['terragrid/index.html', 'terragrid/', '拓域 TerraGrid'],
     ['terragrid/support/index.html', 'terragrid/support/', '支援'],
     ['terragrid/privacy/index.html', 'terragrid/privacy/', '隱私權政策'],
+    ['biztower/support/index.html', 'biztower/support/', '客服與支援'],
+    ['biztower/privacy/index.html', 'biztower/privacy/', '隱私權政策'],
   ])('%s is canonical, styled and returns to the studio', (path, slug, name) => {
     const page = readPage(path);
     expect(page.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(base + slug);
@@ -81,5 +83,20 @@ describe('OneStep Studio marketing pages', () => {
     expect(landing.body.textContent).toContain('TestFlight 封測中');
     expect(landing.querySelector('a[href="support/"]')).not.toBeNull();
     expect(landing.querySelector('a[href="privacy/"]')).not.toBeNull();
+  });
+
+  it('gives BizTower public support and privacy pages in three languages, without scripts or a store link before it is listed', () => {
+    for (const [path, other] of [['biztower/support/index.html', '../privacy/'], ['biztower/privacy/index.html', '../support/']]) {
+      const page = readPage(path);
+      expect(page.querySelector('a[href^="mailto:support@onestepstudio.app"]'), path).not.toBeNull();
+      expect(page.querySelector(`nav a[href="${other}"]`), path).not.toBeNull();
+      for (const lang of ['zh-Hant', 'en', 'zh-Hans']) expect(page.querySelector(`section[lang="${lang}"]`), `${path} ${lang}`).not.toBeNull();
+      expect(page.querySelector('form, input, iframe, script'), path).toBeNull();
+      expect(readFileSync(path, 'utf8'), path).not.toMatch(/apps\.apple\.com|testflight\.apple\.com/);
+    }
+    const privacy = readPage('biztower/privacy/index.html').body.textContent ?? '';
+    for (const term of ['2026-12-26', '不需要帳號，沒有伺服器', 'has no accounts and no server', '每次啟動時', 'each time it starts', '每次启动时', '已滿 13 歲', '13 or older', '已满 13 岁', 'GitHub Pages']) {
+      expect(privacy, term).toContain(term);
+    }
   });
 });
