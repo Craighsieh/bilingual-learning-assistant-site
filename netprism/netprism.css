@@ -1,0 +1,6 @@
+/* Keep language headings below the studio's sticky header, which wraps on phones. */
+html { scroll-padding-block-start: 5rem; }
+
+@media (max-width: 600px) {
+  html { scroll-padding-block-start: 7rem; }
+}

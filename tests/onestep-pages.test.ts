@@ -17,6 +17,8 @@ describe('OneStep Studio marketing pages', () => {
     ['terragrid/privacy/index.html', 'terragrid/privacy/', '隱私權政策'],
     ['biztower/support/index.html', 'biztower/support/', '客服與支援'],
     ['biztower/privacy/index.html', 'biztower/privacy/', '隱私權政策'],
+    ['netprism/support/index.html', 'netprism/support/', '客服與支援'],
+    ['netprism/privacy/index.html', 'netprism/privacy/', '隱私權政策'],
   ])('%s is canonical, styled and returns to the studio', (path, slug, name) => {
     const page = readPage(path);
     expect(page.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(base + slug);
@@ -97,6 +99,29 @@ describe('OneStep Studio marketing pages', () => {
     const privacy = readPage('biztower/privacy/index.html').body.textContent ?? '';
     for (const term of ['2026-12-26', '不需要帳號，沒有伺服器', 'has no accounts and no server', '每次啟動時', 'each time it starts', '每次启动时', '已滿 13 歲', '13 or older', '已满 13 岁', 'GitHub Pages']) {
       expect(privacy, term).toContain(term);
+    }
+  });
+
+  it.each(['support', 'privacy'])('serves the five NetPrism App languages on %s', (name) => {
+    const path = 'netprism/' + name + '/index.html';
+    const page = readPage(path);
+    const other = name === 'support' ? '../privacy/' : '../support/';
+    expect(page.querySelector('nav a[href="' + other + '"]')).not.toBeNull();
+    expect(page.querySelector('link[rel="icon"]')?.getAttribute('href')).toBe('../../assets/products/netprism-icon.png');
+    expect(readFileSync('assets/products/netprism-icon.png').readUInt32BE(0)).toBe(0x89504e47);
+    expect(page.querySelector('link[href="../netprism.css"]')).not.toBeNull();
+    const css = readFileSync('netprism/netprism.css', 'utf8');
+    expect(css).toContain('scroll-padding-block-start: 5rem');
+    expect(css).toContain('scroll-padding-block-start: 7rem');
+    expect(page.querySelector('form, input, iframe, script')).toBeNull();
+    expect(readFileSync(path, 'utf8')).not.toMatch(/apps\.apple\.com|testflight\.apple\.com/);
+    const locales = { 'zh-tw': 'zh-Hant', en: 'en', 'zh-cn': 'zh-Hans', ja: 'ja', ko: 'ko' };
+    for (const [id, lang] of Object.entries(locales)) {
+      const section = page.getElementById(id);
+      expect(section?.lang, id).toBe(lang);
+      expect(page.querySelector('.lang-nav a[href="#' + id + '"]')?.getAttribute('lang')).toBe(lang);
+      expect(section?.querySelector('a[href="mailto:support@onestepstudio.app?subject=NetPrism"]')).toBeTruthy();
+      if (name === 'support') expect(section?.querySelector('a[href="../privacy/#' + id + '"]')).toBeTruthy();
     }
   });
 });
